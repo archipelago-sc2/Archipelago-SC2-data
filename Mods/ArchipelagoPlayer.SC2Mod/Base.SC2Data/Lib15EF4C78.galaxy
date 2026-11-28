@@ -9938,6 +9938,27 @@ void lib15EF4C78_gt_CM_Mengsk_AcademyMarkTrainedUnit_Init () {
 }
 
 //--------------------------------------------------------------------------------------------------
+// Trigger: CM_Mengsk_EliteFreeBuildPlaced
+//--------------------------------------------------------------------------------------------------
+bool lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced_Func (bool testConds, bool runActions) {
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    if (AbilityCommandGetCommand(OrderGetAbilityCommand(EventUnitOrder())) < 3) {
+        UISetTargetingOrder(PlayerGroupSingle(EventPlayer()), null, null, false);
+    }
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced_Init () {
+    lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced = TriggerCreate("lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced_Func");
+    TriggerAddEventUnitOrder(lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced, null, AbilityCommand("AP_TerranBuildEliteFirstFree", 255));
+}
+
+//--------------------------------------------------------------------------------------------------
 // Trigger: CM_Mengsk_EliteFreeBuildStarted
 //--------------------------------------------------------------------------------------------------
 bool lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildStarted_Func (bool testConds, bool runActions) {
@@ -10920,6 +10941,7 @@ void lib15EF4C78_InitTriggers () {
     lib15EF4C78_gt_CM_Mengsk_VeterancyEarned_Init();
     lib15EF4C78_gt_CM_Mengsk_RegisterVeteranUnit_Init();
     lib15EF4C78_gt_CM_Mengsk_AcademyMarkTrainedUnit_Init();
+    lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced_Init();
     lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildStarted_Init();
     lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCancelled_Init();
     lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCompleted_Init();

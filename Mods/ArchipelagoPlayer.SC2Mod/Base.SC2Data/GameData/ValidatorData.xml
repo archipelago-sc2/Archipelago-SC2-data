@@ -25,10 +25,25 @@
         <Find value="1"/>
         <Value value="AP_HaveDisruptorPermanentCloak"/>
     </CValidatorPlayerRequirement>
-    <CValidatorPlayerRequirement id="AP_HaveMarineMengskResilientArmor">
+    <CValidatorUnitCompareVital id="AP_MarineMengskCasterInjured">
+        <WhichUnit Value="Caster"/>
+        <Compare value="LT"/>
+        <Value value="1"/>
+        <Type value="Fraction"/>
+    </CValidatorUnitCompareVital>
+    <CValidatorCombine id="AP_MarineMengskStimpackAutocast">
+        <Type value="Or"/>
+        <CombineArray value="AP_CasterIsFiringOrAnimatingWeapon"/>
+        <CombineArray value="AP_MarineMengskCasterInjured"/>
+    </CValidatorCombine>
+    <CValidatorPlayerRequirement id="AP_HaveMarineMengskRegalWeaponry">
         <Find value="1"/>
-        <Value value="AP_HaveMarineMengskResilientArmor"/>
+        <Value value="AP_HaveMarineMengskRegalWeaponry"/>
     </CValidatorPlayerRequirement>
+    <CValidatorCombine id="AP_NotHaveMarineMengskRegalWeaponry">
+        <Negate value="1"/>
+        <CombineArray value="AP_HaveMarineMengskRegalWeaponry"/>
+    </CValidatorCombine>
     <CValidatorPlayerRequirement id="AP_HaveMarineMengskVeterancyLevel3">
         <Find value="1"/>
         <Value value="AP_HaveMarineMengskVeterancyLevel3"/>
@@ -9321,6 +9336,21 @@
         <CombineArray value="IsNotConstructing"/>
         <CombineArray value="AP_RoyalGuardStationHasNoParent"/>
     </CValidatorCombine>
+    <CValidatorPlayerRequirement id="AP_ValidateEliteBarracksFirstFree">
+        <WhichPlayer Value="Caster"/>
+        <Find value="1"/>
+        <Value value="AP_BuildEliteBarracksFirstFree"/>
+    </CValidatorPlayerRequirement>
+    <CValidatorPlayerRequirement id="AP_ValidateEliteFactoryFirstFree">
+        <WhichPlayer Value="Caster"/>
+        <Find value="1"/>
+        <Value value="AP_BuildEliteFactoryFirstFree"/>
+    </CValidatorPlayerRequirement>
+    <CValidatorPlayerRequirement id="AP_ValidateEliteStarportFirstFree">
+        <WhichPlayer Value="Caster"/>
+        <Find value="1"/>
+        <Value value="AP_BuildEliteStarportFirstFree"/>
+    </CValidatorPlayerRequirement>
     <CValidatorUnitCompareBehaviorCount id="AP_RoyalGuardAcademyHasLink">
         <Compare value="GT"/>
         <Value value="0"/>

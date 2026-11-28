@@ -79332,6 +79332,7 @@
             <Item Type="Trigger" Library="15EF4C78" Id="ACADE1A0"/>
             <Item Type="Trigger" Library="15EF4C78" Id="F3047808"/>
             <Item Type="Trigger" Library="15EF4C78" Id="6C2F2F74"/>
+            <Item Type="Trigger" Library="15EF4C78" Id="C0DE5080"/>
             <Item Type="Trigger" Library="15EF4C78" Id="C0DE5040"/>
             <Item Type="Trigger" Library="15EF4C78" Id="C0DE5050"/>
             <Item Type="Trigger" Library="15EF4C78" Id="C0DE5060"/>
@@ -101073,7 +101074,7 @@
             <Value Type="Param" Library="15EF4C78" Id="ACADE101"/>
         </Element>
         <Element Type="Param" Id="ACADE101">
-            <Value>0.33</Value>
+            <Value>0.25</Value>
             <ValueType Type="fixed"/>
         </Element>
         <Element Type="FunctionDef" Id="ACADE102">
@@ -102607,6 +102608,34 @@
                 }
                 PlayerAddChargeUsed(lv_player, lv_charge, (0.0 - PlayerGetChargeUsed(lv_player, lv_charge)));
                 libNtve_gf_SetUpgradeLevelForPlayer(lv_player, lv_marker, 0);
+            </ScriptCode>
+        </Element>
+        <Element Type="Trigger" Id="C0DE5080">
+            <Identifier>CM_Mengsk_EliteFreeBuildPlaced</Identifier>
+            <Event Type="FunctionCall" Library="15EF4C78" Id="C0DE5081"/>
+            <Action Type="FunctionCall" Library="15EF4C78" Id="C0DE5084"/>
+        </Element>
+        <Element Type="FunctionCall" Id="C0DE5081">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="6D29DCBA"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="C0DE5082"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="C0DE5083"/>
+        </Element>
+        <Element Type="Param" Id="C0DE5082">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="E8C1A535"/>
+            <Preset Type="PresetValue" Library="Ntve" Id="C84C7A78"/>
+        </Element>
+        <Element Type="Param" Id="C0DE5083">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="427B2830"/>
+            <Value>AP_TerranBuildEliteFirstFree</Value>
+            <ValueType Type="abilcmd"/>
+            <ValueId Id="255"/>
+        </Element>
+        <Element Type="FunctionCall" Id="C0DE5084">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+            <ScriptCode>
+                if (AbilityCommandGetCommand(OrderGetAbilityCommand(EventUnitOrder())) &lt; 3) {
+                    UISetTargetingOrder(PlayerGroupSingle(EventPlayer()), null, null, false);
+                }
             </ScriptCode>
         </Element>
         <Element Type="Trigger" Id="C0DE5040">

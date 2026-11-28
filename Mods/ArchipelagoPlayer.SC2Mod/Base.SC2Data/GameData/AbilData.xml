@@ -696,19 +696,35 @@
         <AINotifyEffect value="Stimpack"/>
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
         <InfoTooltipPriority value="1"/>
-        <Flags index="AutoCast" value="1"/>
-        <Flags index="AutoCastOn" value="1"/>
         <Flags index="RequireTargetVision" value="0"/>
         <Flags index="Transient" value="1"/>
         <Flags index="PassengerAcquirePassengers" value="1"/>
         <Effect index="0" value="AP_MarineMengskRoyalStimpack"/>
         <Cost>
-            <Charge Link="Abil/AP_MarineMengskRoyalStimpack"/>
-            <Cooldown Link="Abil/AP_MarineMengskRoyalStimpack" Location="Unit" TimeUse="30"/>
+            <Vital index="Life" value="10"/>
+        </Cost>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MarineMengskRoyalStimpack" Requirements="AP_MarineMengskStimpackBaseline">
+            <Flags index="ToSelection" value="1"/>
+        </CmdButtonArray>
+    </CAbilEffectInstant>
+    <CAbilEffectInstant id="AP_MarineMengskRoyalStimpackUpgraded">
+        <AbilSetId value="Stimpack"/>
+        <AINotifyEffect value="Stimpack"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <InfoTooltipPriority value="1"/>
+        <Flags index="AutoCast" value="1"/>
+        <Flags index="AutoCastOn" value="1"/>
+        <Flags index="RequireTargetVision" value="0"/>
+        <Flags index="Transient" value="1"/>
+        <Flags index="PassengerAcquirePassengers" value="1"/>
+        <Effect index="0" value="AP_MarineMengskRoyalStimpackUpgradedSet"/>
+        <Cost>
+            <Cooldown Link="Abil/AP_MarineMengskRoyalStimpackUpgraded" Location="Unit" TimeUse="15"/>
         </Cost>
         <AutoCastRange value="7"/>
-        <AutoCastValidatorArray value="AP_CasterIsFiringOrAnimatingWeapon"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MarineMengskRoyalStimpack" Requirements="AP_HaveMarineMengskVeterancyLevel2">
+        <AutoCastFilters value="-;Missile,Stasis,Dead,Hidden"/>
+        <AutoCastValidatorArray value="AP_MarineMengskStimpackAutocast"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MarineMengskRoyalStimpackUpgraded" Requirements="AP_MarineMengskStimpackUpgraded">
             <Flags index="ToSelection" value="1"/>
         </CmdButtonArray>
     </CAbilEffectInstant>
@@ -10379,6 +10395,7 @@
                 <Location value="Player"/>
             </Charge>
             <Button DefaultButtonFace="AP_BarracksMengskFirstBuildFree" State="Restricted" Requirements="AP_BuildEliteBarracksFirstFree"/>
+            <ValidatorArray value="AP_ValidateEliteBarracksFirstFree"/>
         </InfoArray>
         <InfoArray index="Build2" Unit="AP_FactoryMengsk" Time="30">
             <Charge>
@@ -10390,6 +10407,7 @@
                 <Location value="Player"/>
             </Charge>
             <Button DefaultButtonFace="AP_FactoryMengskFirstBuildFree" State="Restricted" Requirements="AP_BuildEliteFactoryFirstFree"/>
+            <ValidatorArray value="AP_ValidateEliteFactoryFirstFree"/>
         </InfoArray>
         <InfoArray index="Build3" Unit="AP_StarportMengsk" Time="25">
             <Charge>
@@ -10401,6 +10419,7 @@
                 <Location value="Player"/>
             </Charge>
             <Button DefaultButtonFace="AP_StarportMengskFirstBuildFree" State="Restricted" Requirements="AP_BuildEliteStarportFirstFree"/>
+            <ValidatorArray value="AP_ValidateEliteStarportFirstFree"/>
         </InfoArray>
         <FidgetDelayMin value="5"/>
         <FidgetDelayMax value="10"/>

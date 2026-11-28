@@ -3131,6 +3131,7 @@
         <On Terms="Abil.AP_StimpackReaper.SourceCastStart" Send="Create"/>
         <On Terms="Abil.AP_StimpackPygalisk.SourceCastStart" Send="Create"/>
         <On Terms="Abil.AP_MarineMengskRoyalStimpack.SourceCastStart" Send="Create"/>
+        <On Terms="Abil.AP_MarineMengskRoyalStimpackUpgraded.SourceCastStart" Send="Create"/>
     </CActorSound>
     <CActorSound id="AP_Marauder_Stimpack" parent="SoundOneShot">
         <Sound value="Marauder_Stimpack"/>
@@ -3146,6 +3147,7 @@
         <On Terms="Abil.AP_StimpackHellbat.SourceCastStart" Send="Create"/>
         <On Terms="Abil.AP_StimpackPygalisk.SourceCastStart" Send="Create"/>
         <On Terms="Abil.AP_MarineMengskRoyalStimpack.SourceCastStart" Send="Create"/>
+        <On Terms="Abil.AP_MarineMengskRoyalStimpackUpgraded.SourceCastStart" Send="Create"/>
         <Model value="StimpackStartImpact"/>
         <Host Subject="_Selectable"/>
         <HostSiteOps Ops="SOpAttachOverhead"/>
@@ -6025,7 +6027,7 @@
         <DeathArray index="UnderConstruction" ModelLink="TerranBuildingDeath" SoundLink="Starport_Explode"/>
         <DeathCustoms index="5" ModelLink="AP_StarportMengskFlyDeath" SoundLink="Starport_Explode" Name="Flying"/>
         <PlacementModel value="AP_StarportMengskPlacement"/>
-        <PortraitModel value="AP_StarportMengskPortrait"/>
+        <PortraitModel value="AP_RoyalGuardAdjutantPortrait"/>
         <BarOffset value="155"/>
         <BarWidth value="160"/>
         <GroupIcon>
@@ -31869,7 +31871,7 @@
         <DeathArray index="UnderConstruction" ModelLink="TerranLargeBuildingDeath" SoundLink="Barracks_Explode"/>
         <DeathCustoms index="5" ModelLink="AP_BarracksMengskFlyDeath" SoundLink="Barracks_Explode" Name="Flying"/>
         <PlacementModel value="AP_BarracksMengskPlacement"/>
-        <PortraitModel value="BarracksPortrait"/>
+        <PortraitModel value="AP_RoyalGuardAdjutantPortrait"/>
         <BarOffset value="155"/>
         <BarWidth value="160"/>
         <GroupIcon>
@@ -42045,6 +42047,7 @@
 <!--        <On Terms="Behavior.ColonyInfestation.On" Send="Create InfestedVisual"/>-->
         <DeathArray index="UnderConstruction" ModelLink="TerranBuildingDeath" SoundLink="Factory_Explode"/>
         <DeathCustoms index="5" ModelLink="AP_FactoryMengskFlyDeath" SoundLink="Factory_Explode" Name="Flying"/>
+        <PortraitModel value="AP_RoyalGuardAdjutantPortrait"/>
         <BarOffset value="150"/>
         <BarWidth value="160"/>
         <GroupIcon>
@@ -49427,6 +49430,7 @@
         </Wireframe>
         <Model value="AP_RoyalGuardHealingStation"/>
         <PlacementModel value="AP_RoyalGuardHealingStationPlacement"/>
+        <PortraitModel value="AP_RoyalGuardAdjutantPortrait"/>
         <HeroIcon value="AP\Assets\Textures\btn-terran-royal-medbot.dds"/>
         <UnitIcon value="AP\Assets\Textures\btn-terran-royal-medbot.dds"/>
         <LookAtPriorityList value="AP_RoyalGuardStationTurret"/>
@@ -49505,11 +49509,19 @@
         <On Terms="UnitBirth.*.EditorPlaced; ValidateUnit AP_RoyalGuardAcademyHasLink" Send="StatusSet AcademyOnline 1"/>
         <On Terms="StatusOn.*.AcademyOnline" Send="AnimBracketStart AcademyOnline Stand,Work,Start Stand,Work Stand,Work,End ClosingFull"/>
         <On Terms="StatusOff.*.AcademyOnline" Send="AnimBracketStop AcademyOnline"/>
+        <On Terms="StatusOn.*.AcademyOnline; ValidateUnit NotDeadOrConstruction" Send="TimerSet 1.500000 AcademyPropagandaDelay"/>
+        <On Terms="UnitConstruction.AP_RoyalGuardAcademy.Finish; IsStatus AcademyOnline 1" Send="TimerSet 1.500000 AcademyPropagandaDelay"/>
+        <On Terms="Behavior.AP_RoyalGuardAcademyLink.Restore; IsStatus AcademyOnline 1; !ScopeContains AP_RoyalGuardAcademyPropaganda" Send="TimerSet 1.500000 AcademyPropagandaDelay"/>
+        <On Terms="Signal.*.AcademyPropagandaDone; IsStatus AcademyOnline 1" Send="TimerSet 15.000000 AcademyPropagandaDelay"/>
+        <On Terms="TimerExpired; TimerName AcademyPropagandaDelay; IsStatus AcademyOnline 1; ValidateUnit NotDeadOrConstruction; !ScopeContains AP_RoyalGuardAcademyPropaganda" Send="Create AP_RoyalGuardAcademyPropaganda"/>
+        <On Terms="StatusOff.*.AcademyOnline" Send="TimerKill AcademyPropagandaDelay"/>
+        <On Terms="StatusOff.*.AcademyOnline" Target="AP_RoyalGuardAcademyPropaganda" Send="Signal AcademyPropagandaStop"/>
+        <On Terms="UnitDeath" Target="AP_RoyalGuardAcademyPropaganda" Send="Destroy"/>
         <DeathArray index="Normal" ModelLink="TechLabDeath" SoundLink="TechLab_Explode"/>
         <DeathArray index="UnderConstruction" ModelLink="TerranBuildingDeath" SoundLink="TechLab_Explode"/>
         <PlacementModel value="AP_RoyalGuardAcademyPlacement"/>
         <PlacementSound value="Terran_BuildingPlacement"/>
-        <PortraitModel value="AdjutantPortrait"/>
+        <PortraitModel value="AP_RoyalGuardAdjutantPortrait"/>
         <BarOffset value="80"/>
         <BarWidth value="75"/>
         <GroupIcon>
@@ -49533,6 +49545,15 @@
             <Image value="AP\Assets\Textures\wireframe-terran-royal-indoctrinator.dds"/>
         </Wireframe>
     </CActorUnit>
+    <CActorSound id="AP_RoyalGuardAcademyPropaganda" parent="SoundOneShot">
+        <On Terms="SoundDone; SoundIsFinalSound; !HasStatus AcademyPropagandaStopping" Target="_Unit" Send="Signal AcademyPropagandaDone"/>
+        <On Terms="Signal.*.AcademyPropagandaStop; !HasStatus AcademyPropagandaStopping" Send="SoundSetVolume Logarithmic 0.000000@0.000000,-96.000000@750.000000"/>
+        <On Terms="Signal.*.AcademyPropagandaStop; !HasStatus AcademyPropagandaStopping" Send="TimerSet 0.750000 AcademyPropagandaFade"/>
+        <On Terms="Signal.*.AcademyPropagandaStop" Send="StatusSet AcademyPropagandaStopping 1"/>
+        <On Terms="TimerExpired; TimerName AcademyPropagandaFade" Send="Destroy"/>
+        <Host Subject="_Unit"/>
+        <Sound value="AP_RoyalGuardAcademyPropaganda"/>
+    </CActorSound>
     <CActorModel id="AP_RoyalGuardAcademyBuild" parent="AP_StarportTechLabBuild"/>
     <CActorModel id="AP_RoyalGuardAcademyBuildBody" parent="ModelConstruction">
         <Aliases value="_RoyalGuardAddonBuildBody"/>
