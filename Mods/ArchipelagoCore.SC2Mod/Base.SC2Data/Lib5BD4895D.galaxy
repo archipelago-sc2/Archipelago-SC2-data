@@ -918,14 +918,15 @@ bool auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_TriggerFunc (bool test
     lv_g = UnitGroupEmpty();
 
     // Implementation
-    lib5BD4895D_gv_aP_Core_MineralFieldFactor = lv_mineralFactor;
-    lib5BD4895D_gv_aP_Core_VespeneGeyserFactor = lv_vespeneFactor;
+    lib5BD4895D_gv_aP_Core_MineralFieldFactor = MaxF(lv_mineralFactor, 1.0);
+    lib5BD4895D_gv_aP_Core_VespeneGeyserFactor = MaxF(lv_vespeneFactor, 1.0);
     auto1852CC6F_at = 0;
     while (!((lib5BD4895D_gv_aP_Core_initFinished == true)) && auto1852CC6F_at <= 10.0) {
         Wait(0.0625, c_timeGame);
         auto1852CC6F_at = auto1852CC6F_at + 0.0625;
     }
     Wait(0.25, c_timeGame);
+    TriggerEnable(lib5BD4895D_gt_AP_Core_fixResourceFields, true);
     UnitGroupAddUnitGroup(lv_g, UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilter((1 << c_targetFilterRawResource), 0, 0, 0), 0));
     UnitGroupAddUnitGroup(lv_g, UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilter((1 << c_targetFilterHarvestableResource), 0, 0, 0), 0));
     UnitGroupAddUnitGroup(lv_g, UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilter((1 << c_targetFilterGround) | (1 << c_targetFilterStructure), 0, 0, 0), 0));
@@ -940,14 +941,14 @@ bool auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_TriggerFunc (bool test
 
         if ((lib5BD4895D_gf_AP_Core_IsMineralField(autoDD576E87_var) == true)) {
             lv_old = UnitGetPropertyInt(autoDD576E87_var, c_unitPropResources, c_unitPropCurrent);
-            lv_new = FixedToInt((lv_mineralFactor*lv_old));
+            lv_new = FixedToInt((lib5BD4895D_gv_aP_Core_MineralFieldFactor*lv_old));
             UnitSetPropertyFixed(autoDD576E87_var, c_unitPropResources, lv_new);
             DataTableSetBool(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(autoDD576E87_var))), true);
         }
 
         if ((lib5BD4895D_gf_AP_Core_IsVespeneGeyser(autoDD576E87_var) == true)) {
             lv_old = UnitGetPropertyInt(autoDD576E87_var, c_unitPropResources, c_unitPropCurrent);
-            lv_new = FixedToInt((lv_vespeneFactor*lv_old));
+            lv_new = FixedToInt((lib5BD4895D_gv_aP_Core_VespeneGeyserFactor*lv_old));
             UnitSetPropertyFixed(autoDD576E87_var, c_unitPropResources, lv_new);
             DataTableSetBool(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(autoDD576E87_var))), true);
         }
@@ -2869,9 +2870,18 @@ bool lib5BD4895D_gt_AP_Core_fixResourceFields_Func (bool testConds, bool runActi
     // Variable Declarations
     int lv_old;
     int lv_new;
+    unitgroup lv_stackedGeysers;
 
     // Automatic Variable Declarations
+    unitgroup auto2D433E24_g;
+    int auto2D433E24_u;
+    unit auto2D433E24_var;
+    unitgroup auto1340744E_g;
+    int auto1340744E_u;
+    unit auto1340744E_var;
+
     // Variable Initialization
+    lv_stackedGeysers = UnitGroupEmpty();
 
     // Conditions
     if (testConds) {
@@ -2889,8 +2899,33 @@ bool lib5BD4895D_gt_AP_Core_fixResourceFields_Func (bool testConds, bool runActi
         return true;
     }
 
-    if ((lib5BD4895D_gf_AP_Core_IsVespeneGeyser(EventUnit()) == true) && (DistanceSquaredBetweenPoints(UnitGetPosition(EventUnit()), lib5BD4895D_gv_aP_Core_PreviousVespeneBuildingLocation) <= 1)) {
-        return true;
+    if ((lib5BD4895D_gf_AP_Core_IsVespeneGeyser(EventUnit()) == true)) {
+        auto2D433E24_g = UnitGroup(null, c_playerAny, RegionCircle(UnitGetPosition(EventUnit()), 1.0), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+        auto2D433E24_u = UnitGroupCount(auto2D433E24_g, c_unitCountAll);
+        for (;; auto2D433E24_u -= 1) {
+            auto2D433E24_var = UnitGroupUnitFromEnd(auto2D433E24_g, auto2D433E24_u);
+            if (auto2D433E24_var == null) { break; }
+            if ((lib5BD4895D_gf_AP_Core_IsVespeneGeyser(auto2D433E24_var) == true)) {
+                UnitGroupAdd(lv_stackedGeysers, auto2D433E24_var);
+                if ((DataTableGetBool(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(auto2D433E24_var)))) == true)) {
+                    lv_new = UnitGetPropertyInt(auto2D433E24_var, c_unitPropResources, c_unitPropCurrent);
+                }
+
+            }
+
+        }
+        if ((lv_new > 0)) {
+            auto1340744E_g = lv_stackedGeysers;
+            auto1340744E_u = UnitGroupCount(auto1340744E_g, c_unitCountAll);
+            for (;; auto1340744E_u -= 1) {
+                auto1340744E_var = UnitGroupUnitFromEnd(auto1340744E_g, auto1340744E_u);
+                if (auto1340744E_var == null) { break; }
+                UnitSetPropertyFixed(auto1340744E_var, c_unitPropResources, lv_new);
+                DataTableSetBool(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(auto1340744E_var))), true);
+            }
+            return true;
+        }
+
     }
 
     lv_old = UnitGetPropertyInt(EventUnit(), c_unitPropResources, c_unitPropCurrent);
@@ -2902,16 +2937,13 @@ bool lib5BD4895D_gt_AP_Core_fixResourceFields_Func (bool testConds, bool runActi
     }
     UnitSetPropertyFixed(EventUnit(), c_unitPropResources, lv_new);
     DataTableSetBool(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(EventUnit()))), true);
-    if ((lib5BD4895D_gf_AP_Core_IsVespeneBuilding(EventUnit()) == true)) {
-        lib5BD4895D_gv_aP_Core_PreviousVespeneBuildingLocation = UnitGetPosition(EventUnit());
-    }
-
     return true;
 }
 
 //--------------------------------------------------------------------------------------------------
 void lib5BD4895D_gt_AP_Core_fixResourceFields_Init () {
     lib5BD4895D_gt_AP_Core_fixResourceFields = TriggerCreate("lib5BD4895D_gt_AP_Core_fixResourceFields_Func");
+    TriggerEnable(lib5BD4895D_gt_AP_Core_fixResourceFields, false);
     TriggerAddEventUnitRegion(lib5BD4895D_gt_AP_Core_fixResourceFields, null, RegionEntireMap(), true);
 }
 
