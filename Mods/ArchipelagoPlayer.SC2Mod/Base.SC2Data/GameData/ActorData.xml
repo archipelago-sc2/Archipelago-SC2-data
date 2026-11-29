@@ -49422,19 +49422,6 @@
         <EventDataSound Name="TerranExplosionLarge" Actor="UnitSound" Sound="Terran_ExplosionLarge"/>
     </CActorModel>
     <CActorUnit id="AP_RoyalGuardHealingStation" parent="AP_TechLabBase" unitName="AP_RoyalGuardHealingStation">
-        <GroupIcon>
-            <Image index="0" value="AP\Assets\Textures\wireframe-terran-royal-healbot.dds"/>
-        </GroupIcon>
-        <Wireframe>
-            <Image index="0" value="AP\Assets\Textures\wireframe-terran-royal-healbot.dds"/>
-        </Wireframe>
-        <Model value="AP_RoyalGuardHealingStation"/>
-        <PlacementModel value="AP_RoyalGuardHealingStationPlacement"/>
-        <PortraitModel value="AP_RoyalGuardAdjutantPortrait"/>
-        <HeroIcon value="AP\Assets\Textures\btn-terran-royal-medbot.dds"/>
-        <UnitIcon value="AP\Assets\Textures\btn-terran-royal-medbot.dds"/>
-        <LookAtPriorityList value="AP_RoyalGuardStationTurret"/>
-        <BuildModel value="Invisible"/>
         <On Terms="UnitConstruction.AP_RoyalGuardHealingStation.Start" Send="Create AP_RoyalGuardHealingStationBuildBody"/>
         <On Terms="TurretTarget.AP_RoyalGuardStationYaw.Set" Target="AP_RoyalGuardStationTurret" Send="LookAtEngage Continue"/>
         <On Terms="TurretTarget.AP_RoyalGuardStationYaw.Set" Send="TimerKill StationTurretReset"/>
@@ -49451,6 +49438,19 @@
         <On Terms="TimerExpired; TimerName StationAttachmentCheck; IsStatus StationDetached 1; ValidateUnit AP_RoyalGuardStationHasParent" Send="AnimBracketStop StationOffline"/>
         <On Terms="TimerExpired; TimerName StationAttachmentCheck; IsStatus StationDetached 1; ValidateUnit AP_RoyalGuardStationHasParent" Send="StatusSet StationDetached 0"/>
         <On Terms="TimerExpired; TimerName StationAttachmentCheck" Send="TimerSet 0.125000 StationAttachmentCheck"/>
+        <GroupIcon>
+            <Image index="0" value="AP\Assets\Textures\wireframe-terran-royal-healbot.dds"/>
+        </GroupIcon>
+        <Wireframe>
+            <Image index="0" value="AP\Assets\Textures\wireframe-terran-royal-healbot.dds"/>
+        </Wireframe>
+        <Model value="AP_RoyalGuardHealingStation"/>
+        <PlacementModel value="AP_RoyalGuardHealingStationPlacement"/>
+        <PortraitModel value="AP_RoyalGuardAdjutantPortrait"/>
+        <HeroIcon value="AP\Assets\Textures\btn-terran-royal-medbot.dds"/>
+        <UnitIcon value="AP\Assets\Textures\btn-terran-royal-medbot.dds"/>
+        <LookAtPriorityList value="AP_RoyalGuardStationTurret"/>
+        <BuildModel value="Invisible"/>
     </CActorUnit>
     <CActorModel id="AP_RoyalGuardHealingStationBuild" parent="AP_StarportTechLabBuild"/>
     <CActorLookAt id="AP_RoyalGuardStationTurret" parent="UnitTurret">
