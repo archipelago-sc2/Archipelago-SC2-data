@@ -298,6 +298,7 @@ Abil/Name/AP_RevitalizeShields=Revitalize Shields
 Abil/Name/AP_RoboticsFacilityTrain=Train (Robotics Facility)
 Abil/Name/AP_RoboticsFacilityWarpTrain=Robotics Facility Warp Train
 Abil/Name/AP_RogueGhostCloak=Cloak
+Abil/Name/AP_RoyalGuardStationHeal=Heal
 Abil/Name/AP_SCVHarvest=Gather (SCV)
 Abil/Name/AP_SIAdvancedBuild=Infested SCV - Build
 Abil/Name/AP_SIBarracksTrain=Barracks Train
@@ -631,6 +632,7 @@ Behavior/Name/AP_LockdownB=Lockdown
 Behavior/Name/AP_LurkerCarapace=Carapace
 Behavior/Name/AP_MarauderMengskAbsorb=Aegis Barrier
 Behavior/Name/AP_MarauderMengskAttackSpeedBoost=High-Grade Stimpacks
+Behavior/Name/AP_MarineMengskRoyalStimpack=Stimpack
 Behavior/Name/AP_MarauderMengskShrapnelSlow=Incapacitator Shells
 Behavior/Name/AP_MatrixOverloadTarget=Matrix Overload
 Behavior/Name/AP_MedicMengskDefensiveMatrixBuff=Defensive Matrix
@@ -725,6 +727,7 @@ Behavior/Name/AP_RavenShredderMissileArmorReductionUISubtruct=Armor Reduction
 Behavior/Name/AP_RavenShredderMissileTint=Anti-Armor Missile Targeting
 Behavior/Name/AP_ReaperPermanentCloak=Cloak
 Behavior/Name/AP_RoachCorpser=Roachling Infestation
+Behavior/Name/AP_RoyalGuardAcademyTraining=Inspired to Serve
 Behavior/Name/AP_SCVRepairBio=Cauterizer
 Behavior/Name/AP_SCVRepairFree=Resourceful
 Behavior/Name/AP_SIBunkerArmorUpgradeIndicator=Calcified Armor
@@ -983,6 +986,7 @@ Behavior/Tooltip/AP_LockOn=This unit has been targeted by a Cyclone's Lock On ab
 Behavior/Tooltip/AP_LurkerCarapace=This unit has temporary hitpoints
 Behavior/Tooltip/AP_MarauderMengskAbsorb=When active, this Aegis Barrier blocks all incoming damage, up to a maximum of <d ref="Behavior,AP_MarauderMengskAbsorb,DamageResponse.ModifyLimit"/>.
 Behavior/Tooltip/AP_MarauderMengskAttackSpeedBoost=This unit attacks more quickly while under the effects of High-Grade Stimpacks.
+Behavior/Tooltip/AP_MarineMengskRoyalStimpack=This unit moves and attacks more quickly while under the effects of Stimpack.
 Behavior/Tooltip/AP_MarauderMengskShrapnelSlow=Movement speed reduced by <d ref="(1-Behavior,AP_MarauderMengskShrapnelSlow,Modification.MoveSpeedMultiplier)*100" precision="0"/>%.
 Behavior/Tooltip/AP_MatrixOverloadTarget=This unit's movement and attack speed has been increased.
 Behavior/Tooltip/AP_MedicMengskDefensiveMatrixBuff=While active, Defensive Matrix absorbs up to <c val="#ColorTooltipNumber"><d ref="Behavior,AP_MedicMengskDefensiveMatrixBuff,DamageResponse.ModifyLimit"/></c> damage for <c val="#ColorTooltipNumber"><d ref="Behavior,AP_MedicMengskDefensiveMatrixBuff,Duration"/></c> seconds.
@@ -1061,6 +1065,7 @@ Behavior/Tooltip/AP_RavenShredderMissileArmorReductionUISubtruct=This unit has r
 Behavior/Tooltip/AP_RavenShredderMissileTint=This unit is being targeted by an Anti-Armor Missile.
 Behavior/Tooltip/AP_ReaperPermanentCloak=This unit is cloaked and will only be revealed by detectors or effects.
 Behavior/Tooltip/AP_RoachCorpser=When this unit dies, it will spawn two Roachlings.
+Behavior/Tooltip/AP_RoyalGuardAcademyTraining=This unit gains <c val="ffff8a">+25%</c> experience from all sources.
 Behavior/Tooltip/AP_SCVRepairBio=Can repair non-mechanical units.
 Behavior/Tooltip/AP_SCVRepairFree=Repairing no longer costs resources.
 Behavior/Tooltip/AP_SIBunkerArmorUpgradeIndicator=Infested Bunkers gain +3 armor.
@@ -1815,9 +1820,11 @@ Button/Name/AP_LarvaAdvancedMorphs=Advanced Morphs
 Button/Name/AP_LarvaBasicMorphs=Basic Morphs
 Button/Name/AP_LaserTargetingSystem=Laser Targeting System
 Button/Name/AP_LaunchBay=Warp In Launch Bay
+Button/Name/AP_LaunchBayEnhancedTargeting=Enhanced Targeting
 Button/Name/AP_LaunchBayGravitonCatapult=Graviton Catapult
 Button/Name/AP_LaunchBayIgnoreArmor=Focused Lens
 Button/Name/AP_LaunchBayInterceptor=Build Interceptor
+Button/Name/AP_LaunchBayOptimizedOrdnance=Optimized Ordnance
 Button/Name/AP_LeadFarmer=Hail of Lead
 Button/Name/AP_LeapAttack=Leap Attack
 Button/Name/AP_LegEnhancements=Leg Enhancements
@@ -1860,11 +1867,12 @@ Button/Name/AP_MarauderMengskSlow=Incapacitator Shells
 Button/Name/AP_MarauderMengskSovereignNeosteel=Sovereign Neosteel
 Button/Name/AP_Marine=Train Marine
 Button/Name/AP_MarineMengsk=Train Son of Korhal
-Button/Name/AP_MarineMengskBuildABoom=Build-A-Boom
+Button/Name/AP_MarineMengskRegalWeaponry=Regal Weaponry
 Button/Name/AP_MarineMengskCombatShield=Shield of the Dominion
 Button/Name/AP_MarineMengskProdigalSon=The Prodigal Son
-Button/Name/AP_MarineMengskSpiderMineLob=Toss Spider Mine
-Button/Name/AP_MarineMengskSpiderMines=Deploy Spider Mine
+Button/Name/AP_MarineMengskRoyalStimpack=Stimpack
+Button/Name/AP_MarineMengskRoyalStimpackUpgraded=Stimpack
+Button/Name/AP_MarineMengskTheGoodStuff=The Good Stuff
 Button/Name/AP_MatrixOverload=Matrix Overload
 Button/Name/AP_MatrixOverloadEnergizer=Matrix Overload
 Button/Name/AP_Medic=Train Medic
@@ -2132,6 +2140,7 @@ Button/Name/AP_ProbeHallucination=Summon 4 Probe Hallucinations
 Button/Name/AP_ProbePermanentCloak=Nerazim Coating
 Button/Name/AP_ProbeWarpin=Warp In Probe
 Button/Name/AP_ProjectileAccelerators=Projectile Accelerators
+Button/Name/AP_PromotionGranted=Promotion Granted
 Button/Name/AP_ProtossAcceleratedWarp=Accelerated Warp
 Button/Name/AP_ProtossAirArmorLevel4=Upgrade Air Armor Level 4
 Button/Name/AP_ProtossAirArmorLevel5=Upgrade Air Armor Level 5
@@ -2160,6 +2169,8 @@ Button/Name/AP_PsiDisruptionTerran=Sonic Disruption
 Button/Name/AP_PsiDisruptor=Build Psi Disrupter
 Button/Name/AP_PsiSpire=Warp In Psi Spire
 Button/Name/AP_PsiSpireCripple=Electromagnetic Disruption
+Button/Name/AP_PsiSpireEnhancedTargeting=Enhanced Targeting
+Button/Name/AP_PsiSpireOptimizedOrdnance=Optimized Ordnance
 Button/Name/AP_PsiSpireRange=Power Grid Stabilizer
 Button/Name/AP_PsiSpireStorm=Psionic Storm
 Button/Name/AP_PsiStorm=Psionic Storm
@@ -2234,7 +2245,10 @@ Button/Name/AP_RoachVilePassive=Roach
 Button/Name/AP_RoachWarren=Mutate into Roach Warren
 Button/Name/AP_RoboticsBay=Warp In Robotics Bay
 Button/Name/AP_RoboticsFacility=Warp In Robotics Facility
+Button/Name/AP_RoyalGuardAcademyBuild=Build Royal Indoctrinator
+Button/Name/AP_RoyalGuardHealingStationBuild=Build Royal Medbot
 Button/Name/AP_RoyalGuardMengsk=Royal Guard of the Dominion
+Button/Name/AP_RoyalGuardStationHeal=Heal
 Button/Name/AP_RuptureUpgrade=Rupture
 Button/Name/AP_SCVCliffJump=Construction Jump Jets
 Button/Name/AP_SCVRepairFree=Resourceful
@@ -2988,6 +3002,7 @@ Button/Tooltip/AP_Banshee_BlackOpsAirstrike=Deals <d ref="Effect,AP_Banshee_Blac
 Button/Tooltip/AP_Barracks=Infantry production facility. <n/><n/><c val="ffff8a">Enables:</c><n/>- Marines<n/>- Bunkers from SCVs
 Button/Tooltip/AP_BarracksFlying=Barracks must land to start unit production.
 Button/Tooltip/AP_BarracksMengsk=Elite infantry production facility.
+Button/Tooltip/AP_BarracksMengskFirstBuildFree=Elite infantry production facility.<n/><n/><c val="ffff8a">Your first Elite Barracks this mission costs no resources and builds twice as fast.</c>
 Button/Tooltip/AP_BarracksMengskFlying=Elite Barracks must land to start unit production.
 Button/Tooltip/AP_BatteryOvercharge=Empowers a Shield Battery, increasing its restoration speed by <c val="#ColorTooltipNumber"><d ref="(Behavior,AP_BatteryOvercharge,Modification.HealDealtMultiplier - 1) * 100"/>%</c> and allowing it to restore shields without consuming energy for <c val="#ColorTooltipNumber"><d ref="Behavior,AP_BatteryOvercharge,Duration"/></c> seconds.
 Button/Tooltip/AP_BatteryOverchargeInstall=<c val="#ColorTooltipNumber"><d ref="Abil,AP_BatteryOverchargeUpgrade,Cost[0].Vital"/></c> Energy<n/><c val="#ColorTooltipNumber"><d ref="Abil,AP_BatteryOverchargeUpgrade,Cost[0].Cooldown.TimeUse"/></c> second cooldown<n/>Empowers a Shield Battery, increasing its restoration speed by <c val="#ColorTooltipNumber"><d ref="(Behavior,AP_BatteryOvercharge,Modification.HealDealtMultiplier - 1) * 100"/>%</c> and allowing it to restore shields without consuming energy for <c val="#ColorTooltipNumber"><d ref="Behavior,AP_BatteryOvercharge,Duration"/></c> seconds.
@@ -3250,6 +3265,7 @@ Button/Tooltip/AP_FaceEmbraceUpgraded=Pulls target unit to the Viper. Enemy is s
 Button/Tooltip/AP_Factory=Vehicle-production facility. <n/><n/><c val="ffff8a">Enables:</c><n/>- Hellions
 Button/Tooltip/AP_FactoryFlying=Factory must land to start unit production.
 Button/Tooltip/AP_FactoryMengsk=Elite vehicle-production facility.
+Button/Tooltip/AP_FactoryMengskFirstBuildFree=Elite vehicle-production facility.<n/><n/><c val="ffff8a">Your first Elite Factory this mission costs no resources and builds twice as fast.</c>
 Button/Tooltip/AP_FastDelivery=A limited number of Mercenary calldowns can be used at the start of each mission.
 Button/Tooltip/AP_FastDeliveryAppend0=<n/><n/><c val="FF4040">Used all immediate Mercenary calldowns.</c>
 Button/Tooltip/AP_FastDeliveryAppend1=<n/><n/>The next Mercenary calldown can be used immediately.
@@ -3579,9 +3595,11 @@ Button/Tooltip/AP_LarvaAdvancedMorphs=See advanced strains that can be morphed f
 Button/Tooltip/AP_LarvaBasicMorphs=Return to basic strains that can be morphed from this larva.
 Button/Tooltip/AP_LaserTargetingSystem=Increases <c val="ffff8a">vision by +2</c> and <c val="ffff8a">weapon range by +1</c>.
 Button/Tooltip/AP_LaunchBay=Defensive Structure. Builds Interceptors that automatically attack the Launch Bay's target. Launch Bays may not attack without Interceptors.<n/><n/><c val="#ColorAttackInfo">Can attack ground and air units.</c>
+Button/Tooltip/AP_LaunchBayEnhancedTargeting=Interceptors can be launched +2 range further.
 Button/Tooltip/AP_LaunchBayGravitonCatapult=Makes the Launch Bay launch Interceptors more quickly.
 Button/Tooltip/AP_LaunchBayIgnoreArmor=Launch Bay Interceptor weapons ignore armor.
 Button/Tooltip/AP_LaunchBayInterceptor=Builds Interceptors that automatically attack the Launch Bay's target. Launch Bays may not attack without Interceptors.<n/><n/><c val="#ColorAttackInfo">Can attack ground and air units.</c>
+Button/Tooltip/AP_LaunchBayOptimizedOrdnance=Interceptors attack 25% faster.
 Button/Tooltip/AP_LeadFarmer=The Son of Korhal deals <c val="ffff8a">splash</c> damage in a small area around their target.
 Button/Tooltip/AP_LeapAttack=Jump on enemy units, dealing 20 damage and stunning them for 3 seconds.<n/><n/><c val="#ColorAttackInfo">Heroic units are stunned for 1 second.</c>
 Button/Tooltip/AP_LegEnhancements=Increases movement speed.
@@ -3641,18 +3659,22 @@ Button/Tooltip/AP_MarauderMengskSlow=Aegis Guard's attacks slow enemy units hit 
 Button/Tooltip/AP_MarauderMengskSovereignNeosteel=Increases Aegis Guard life by <c val="ffff8a">+<d ref="$UpgradeEffectArrayValue:AP_MarauderMengskSovereignNeosteel:Unit,AP_MarauderMengsk,LifeMax$"/></c> and life gained per rank by <c val="ffff8a">+<d ref="Behavior,AP_MarauderMengskSovereignNeosteelRankBonus,Modification.VitalMaxArray[Life]"/></c>.
 Button/Tooltip/AP_Marine=General-purpose infantry.<n/><n/><c val="#ColorAttackInfo">Can attack ground and air units.</c>
 Button/Tooltip/AP_MarineMengsk=Royal Guard general-purpose infantry.<n/><n/><c val="#ColorAttackInfo">Can attack ground and air units.</c>
-Button/Tooltip/AP_MarineMengskBuildABoom=Sons of Korhal start with <c val="ffff8a"><d ref="$UpgradeEffectArrayValue:AP_MarineMengskBuildABoom:Abil,AP_MarineMengskSpiderMines,Cost[0].Charge.CountStart$"/></c> additional Spider Mines and gain <c val="ffff8a"><d ref="Abil,AP_MarineMengskSpiderMines,Cost[0].Charge.CountUse"/></c> additional Spider Mine per rank.
-Button/Tooltip/AP_MarineMengskCombatDiagnosis=The stats for the Son of Korhal are listed below:<n/><n/><c val="ffff8a">Life:</c> <d ref="Unit,AP_MarineMengsk,LifeMax"/> (+<d ref="Behavior,AP_MengskVeterancyMarineMengsk,VeterancyLevelArray[1].Modification.VitalMaxArray[Life]"/> per rank)<n/><c val="ffff8a">Weapon Damage:</c> <d ref="Effect,AP_GaussRifleMengsk,Amount" player="0"/> (+2 per rank)
+Button/Tooltip/AP_MarineMengskRegalWeaponry=Son of Korhal weapons deal <c val="ffff8a">+<d ref="Upgrade,AP_MarineMengskRegalWeaponry,EffectArray[0].Value" precision="0"/></c> damage and gain an additional <c val="ffff8a">+1</c> damage per rank.
+Button/Tooltip/AP_MarineMengskCombatDiagnosis=The stats for the Son of Korhal are listed below:<n/><n/><c val="ffff8a">Life:</c> <d ref="Unit,AP_MarineMengsk,LifeMax"/> (+<d ref="Behavior,AP_MengskVeterancyMarineMengsk,VeterancyLevelArray[1].Modification.VitalMaxArray[Life]"/> per rank)
+Button/Tooltip/AP_MarineMengskCombatDiagnosisDamage=<n/><c val="ffff8a">Weapon Damage:</c> <d ref="Effect,AP_GaussRifleMengsk,Amount" player="0"/> (+2 per rank)
+Button/Tooltip/AP_MarineMengskCombatDiagnosisDamageRegalWeaponry=<n/><c val="ffff8a">Weapon Damage:</c> <d ref="Effect,AP_GaussRifleMengsk,Amount+Upgrade,AP_MarineMengskRegalWeaponry,EffectArray[0].Value" player="0"/> (+3 per rank)
 Button/Tooltip/AP_MarineMengskCombatShield=Increases Son of Korhal life by <c val="ffff8a">+<d ref="Upgrade,AP_MarineMengskCombatShield,EffectArray[0].Value"/></c>.
 Button/Tooltip/AP_MarineMengskProdigalSon=Upon reaching <c val="ffff8a">Rank 2</c>, Sons of Korhal gain <c val="ffff8a">+<d ref="Behavior,AP_MarineMengskProdigalSonRank2Bonus,Modification.WeaponRange"/></c> range.
-Button/Tooltip/AP_MarineMengskRank1=<n/><c val="ffff8a">Rank 1:</c> Gains the Spider Mines ability.
-Button/Tooltip/AP_MarineMengskRank1Preview=<n/><c val="777777">Rank 1: Gains the Spider Mines ability.</c>
-Button/Tooltip/AP_MarineMengskRank2=<n/><c val="ffff8a">Rank 2:</c> Increases attack speed by <c val="ffff8a"><d ref="Behavior,AP_MengskVeterancyMarineMengsk,VeterancyLevelArray[2].Modification.AdditiveAttackSpeedFactor*100" precision="0"/>%</c>.
-Button/Tooltip/AP_MarineMengskRank2Preview=<n/><c val="777777">Rank 2: Increases attack speed by <c val="ffff8a"><d ref="Behavior,AP_MengskVeterancyMarineMengsk,VeterancyLevelArray[2].Modification.AdditiveAttackSpeedFactor*100" precision="0"/>%</c>.</c>
+Button/Tooltip/AP_MarineMengskRank1=<n/><c val="ffff8a">Rank 1:</c> Gains the Stimpack ability.
+Button/Tooltip/AP_MarineMengskRank1Preview=<n/><c val="777777">Rank 1: Gains the Stimpack ability.</c>
+Button/Tooltip/AP_MarineMengskRank2=<n/><c val="ffff8a">Rank 2:</c> Stimpack also grants <c val="ffff8a">+<d ref="Behavior,AP_MarineMengskRoyalStimpackArmor,Modification.LifeArmorBonus" precision="0"/></c> armor while active.
+Button/Tooltip/AP_MarineMengskRank2Preview=<n/><c val="777777">Rank 2: Stimpack also grants <c val="ffff8a">+<d ref="Behavior,AP_MarineMengskRoyalStimpackArmor,Modification.LifeArmorBonus" precision="0"/></c> armor while active.</c>
 Button/Tooltip/AP_MarineMengskRank3=<n/><c val="ffff8a">Rank 3:</c> Gains Hail of Lead ability.
 Button/Tooltip/AP_MarineMengskRank3Preview=<n/><c val="777777">Rank 3: Gains Hail of Lead ability.</c>
-Button/Tooltip/AP_MarineMengskSpiderMineLob=Throws a Spider Mine at the target location, causing it to explode on impact for up to <c val="ffff8a"><d ref="Effect,AP_MarineMengskSpiderMineLobDamage,Amount"/></c> damage to enemy units. Does <c val="ffff8a">NOT</c> damage friendly units.
-Button/Tooltip/AP_MarineMengskSpiderMines=Spider Mines pursue enemy units that come in range, and detonate for <c val="ffff8a"><d ref="Effect,AP_MarineMengskSpiderMineLobDamage,Amount"/></c> damage. Buried Spider Mines can only be seen by enemy <c val="FFE303">Detectors</c>.<n/><n/><c val="ffff8a">Gain <d ref="Abil,AP_MarineMengskSpiderMines,Cost[0].Charge.CountUse"/> charge of Spider Mines per Rank.</c>
+Button/Tooltip/AP_MarineMengskRoyalStimpack=Increases attack speed and movement speed by <c val="ffff8a"><d ref="(Behavior,AP_MarineMengskRoyalStimpack,Modification.MoveSpeedMultiplier-1)*100" precision="0"/>%</c> for <c val="ffff8a"><d ref="Behavior,AP_MarineMengskRoyalStimpack,Duration" precision="0"/></c> seconds. Costs <c val="ffff8a"><d ref="Abil,AP_MarineMengskRoyalStimpack,Cost[0].Vital[Life]" precision="0"/></c> life.
+Button/Tooltip/AP_MarineMengskRoyalStimpackUpgraded=Restores up to <c val="ffff8a"><d ref="Effect,AP_MarineMengskRoyalStimpackHeal,VitalArray[Life].Change" precision="0"/></c> life and increases attack speed and movement speed by <c val="ffff8a"><d ref="(Behavior,AP_MarineMengskRoyalStimpack,Modification.MoveSpeedMultiplier-1)*100" precision="0"/>%</c> for <c val="ffff8a"><d ref="Behavior,AP_MarineMengskRoyalStimpack,Duration" precision="0"/></c> seconds.
+Button/Tooltip/AP_MarineMengskRoyalStimpackRank2= Stimpack also grants <c val="ffff8a">+<d ref="Behavior,AP_MarineMengskRoyalStimpackArmor,Modification.LifeArmorBonus" precision="0"/></c> armor while active.
+Button/Tooltip/AP_MarineMengskTheGoodStuff=Stimpack now restores <c val="ffff8a"><d ref="Effect,AP_MarineMengskRoyalStimpackHeal,VitalArray[Life].Change" precision="0"/></c> life on cast instead of costing life.
 Button/Tooltip/AP_MasteryMengskRoyalGuardMengskRanks=<n/><n/><c val="ffff8a">This unit will also unlock new abilities or passive bonuses with each Rank.</c><n/>
 Button/Tooltip/AP_MatrixOverload=All friendly units gain <d ref="Behavior,AP_MatrixOverloadTarget,Modification.MoveSpeedMultiplier*100-100"/>% movement speed and <d ref="Behavior,AP_MatrixOverloadTarget,Modification.AttackSpeedMultiplier*100-100"/>% attack speed within Pylon power fields. Effect lasts for up to <d ref="Behavior,AP_MatrixOverloadTarget,Duration"/> seconds after leaving.<n/><n/><c val="ffff8a">Passive ability.</c>
 Button/Tooltip/AP_MatrixOverloadEnergizer=All friendly units gain a <d ref="Behavior,AP_MatrixOverloadTarget,Modification.MoveSpeedMultiplier*100-100"/>% bonus to movement speed and a <d ref="Behavior,AP_MatrixOverloadTarget,Modification.AttackSpeedMultiplier*100-100"/>% bonus to attack speed while positioned within an Energizer's power field. Effect lasts for up to <d ref="Behavior,AP_MatrixOverloadTarget,Duration"/> seconds after leaving the power field.<n/><n/><c val="ffff8a">Passive ability.</c>
@@ -3940,6 +3962,7 @@ Button/Tooltip/AP_ProbeHallucination=These hallucinated copies function like the
 Button/Tooltip/AP_ProbePermanentCloak=Probes are permanently cloaked.
 Button/Tooltip/AP_ProbeWarpin=Warp in a basic worker unit instantly. Can gather resources and warp in Protoss structures.<n/><n/><c val="ffff8a">Can attack ground units.</c>
 Button/Tooltip/AP_ProjectileAccelerators=Increases the range of all units in the Bunker by 1.
+Button/Tooltip/AP_PromotionGranted=Enables this unit to earn EXP up to Rank 3, granting additional stats and bonuses upon reaching that Rank.
 Button/Tooltip/AP_ProtossAirArmorLevel4=Maximizes the armor of Protoss air units.
 Button/Tooltip/AP_ProtossAirArmorLevel5=Maximizes the armor of Protoss air units.
 Button/Tooltip/AP_ProtossAirWeaponsLevel4=Maximizes the damage dealt by Protoss air units.
@@ -3967,6 +3990,8 @@ Button/Tooltip/AP_PsiDisruptionTerran=Slows the attack and movement speeds of al
 Button/Tooltip/AP_PsiDisruptor=Defensive structure. Slows the attack and movement speeds of all nearby units for each race you have unlocked for it.<n/><n/><c val="#ColorAttackInfo">Heroic units are immune.</c></n></n><c val="FFE303">Affected Races:</c>
 Button/Tooltip/AP_PsiSpire=Defensive structure. Casts a Psionic Storm on enemies.<n/><n/><c val="ffff8a">Can attack ground and air units.</c>
 Button/Tooltip/AP_PsiSpireCripple=Enemy damage and speed is reduced by 30% while affected by Psi Storm.
+Button/Tooltip/AP_PsiSpireEnhancedTargeting=Psionic Storm gains +2 cast range.
+Button/Tooltip/AP_PsiSpireOptimizedOrdnance=Psionic Storm cooldown recovers 25% faster.
 Button/Tooltip/AP_PsiSpireRange=Psi Spires have +1 range and their storms cover a larger area.
 Button/Tooltip/AP_PsiSpireStorm=Creates a storm of psionic energy that lasts <d ref="(Effect,AP_PsiSpireStormCP,PeriodCount*Effect,AP_PsiSpireStormCP,PeriodicPeriodArray[0]) + Behavior,AP_PsiSpireStorm,Duration"/> seconds, causing up to <d ref=" (Effect,AP_PsiSpireStormCP,PeriodCount + 2) * Effect,AP_PsiSpireStormU,Amount / Effect,AP_PsiSpireStormCP,Period)"/> damage to all enemy units in the target area.
 Button/Tooltip/AP_PsiStorm=Creates a storm of psionic energy that lasts <d ref="(Effect,AP_HighArchonPsiStormPersistent,PeriodCount*Effect,AP_HighArchonPsiStormPersistent,PeriodicPeriodArray[0]) + Behavior,AP_HighArchonPsiStorm,Duration"/> seconds, causing up to <d ref="Effect,AP_HighArchonPsiStormDamageInitial,Amount + (Effect,AP_HighArchonPsiStormPersistent,PeriodCount * Behavior,AP_HighArchonPsiStorm,Duration * Effect,AP_HighArchonPsiStormDamage,Amount / Behavior,AP_HighArchonPsiStorm,Period)"/> damage to all enemy units in the target area. Does not damage friendly units.
@@ -4045,7 +4070,12 @@ Button/Tooltip/AP_RoachWarren=<c val="ffff8a">Enables:</c><n/>- Roaches from Lar
 Button/Tooltip/AP_RoboticsBay=Colossus tech structure.
 Button/Tooltip/AP_RoboticsFacility=Warps in Protoss robotic units.
 Button/Tooltip/AP_RoboticsFacilityWarp=Warps in Protoss robotic units.
+Button/Tooltip/AP_RoyalGuardAcademyBuild=Royal Guards trained from structures that have a Royal Indoctrinator permanently gain <c val="ffff8a">+25%</c> increased XP.
+Button/Tooltip/AP_RoyalGuardHealingStationBuild=Heals nearby injured Royal Guard units.
+Button/Tooltip/AP_RoyalGuardHealingStationBuildEfficient=Heals nearby injured Royal Guard units.
 Button/Tooltip/AP_RoyalGuardMengsk=Killing enemy units grants experience to nearby <c val="ffff8a">Royal Guards</c>. If there are no nearby Royal Guards when an enemy is killed, the experience is instead split between all Royal Guards in the mission. Experience allows this unit to gain <c val="ffff8a">Rank</c>, which improves its damage and health.
+Button/Tooltip/AP_RoyalGuardStationHeal=Heals a friendly injured Royal Guard.<n/><n/><c val="f078ff">Heals <d ref="Effect,AP_RoyalGuardStationHeal,RechargeVitalRate" precision="0"/> life per <d ref="Effect,AP_RoyalGuardStationHeal,RechargeVitalRate * Effect,AP_RoyalGuardStationHeal,DrainVitalCostFactor" precision="0"/> energy.</c>
+Button/Tooltip/AP_RoyalGuardStationHealEfficient=Heals an injured Royal Guard.<n/><n/><c val="f078ff">Heals <d ref="Effect,AP_RoyalGuardStationHeal,RechargeVitalRate" precision="0"/> life per second.
 Button/Tooltip/AP_RuptureUpgrade=Blast radius increased by 50%.
 Button/Tooltip/AP_SCV=Basic worker unit. Can gather resources, build Terran structures, and repair.<n/><n/><c val="#ColorAttackInfo">Can attack ground units.</c>
 Button/Tooltip/AP_SCVCliffJump=Allows SCVs to jump up and down cliffs.
@@ -4285,6 +4315,7 @@ Button/Tooltip/AP_StargateWarp=Enables warp in of Protoss air units.
 Button/Tooltip/AP_Starport=Air-unit production facility. <n/><n/><c val="ffff8a">Enables:</c><n/>- Vikings<n/>- Medivacs
 Button/Tooltip/AP_StarportFlying=Starport must land to start unit production.
 Button/Tooltip/AP_StarportMengsk=Elite air-unit production facility.
+Button/Tooltip/AP_StarportMengskFirstBuildFree=Elite air-unit production facility.<n/><n/><c val="ffff8a">Your first Elite Starport this mission costs no resources and builds twice as fast.</c>
 Button/Tooltip/AP_Stim=Injects the unit with powerful stimulants that greatly increase attack and movement speeds for a few seconds. Injures the unit for <d ref="Abil,AP_StimpackSmallBase,Cost[0].Vital[Life]"/> of the unit's life.
 Button/Tooltip/AP_StimLarge=Injects the unit with powerful stimulants that greatly increase attack and movement speeds for a few seconds. Injures the unit for <d ref="Abil,AP_StimpackLargeBase,Cost[0].Vital[Life]"/> of the unit's life.
 Button/Tooltip/AP_StimRedirect=Orders infantry inside of the Bunker to use Stimpacks. They will take damage and have increased attack speed as normal.
@@ -6952,6 +6983,8 @@ Unit/Name/AP_Roachling=Roachling
 Unit/Name/AP_RoboticsBay=Robotics Bay
 Unit/Name/AP_RoboticsFacility=Robotics Facility
 Unit/Name/AP_RoboticsFacilityWarp=Warp Robotics Facility
+Unit/Name/AP_RoyalGuardAcademy=Royal Indoctrinator
+Unit/Name/AP_RoyalGuardHealingStation=Royal Medbot
 Unit/Name/AP_SCV=SCV
 Unit/Name/AP_SIBarracks=Infested Barracks
 Unit/Name/AP_SICocoon=Infested Cocoon
@@ -7160,6 +7193,7 @@ Upgrade/Name/AP_AuxiliaryMedBots=Auxiliary Med-Bots
 Upgrade/Name/AP_BanelingBurrowMove=Tunneling Jaws
 Upgrade/Name/AP_BansheeCloak=Cloaking Field
 Upgrade/Name/AP_BansheeCloakedDamage=Cloaked Damage
+Upgrade/Name/AP_BansheeMengskRank3Training=Promotion Granted
 Upgrade/Name/AP_BaseTerranInfantryArmors=Terran Infantry Armors
 Upgrade/Name/AP_BaseTerranInfantryArmorsVanadiumPlating=Terran Infantry Armor Vanadium Plating
 Upgrade/Name/AP_BaseTerranInfantryWeapons=Terran Infantry Weapons
@@ -7205,6 +7239,7 @@ Upgrade/Name/AP_DualFusionWelders=Dual-Fusion Welders
 Upgrade/Name/AP_DurableMaterials=Durable Materials
 Upgrade/Name/AP_DynamicPowerRouting=Tomahawk Power Cells
 Upgrade/Name/AP_EchidnaWormOuroborosStrain=Ouroboros Strain
+Upgrade/Name/AP_EliteProductionFirstBuildFree=Mass Colonization
 Upgrade/Name/AP_ExpandedHull=Expanded Hull
 Upgrade/Name/AP_ExtendedThermalLance=Extended Thermal Lance
 Upgrade/Name/AP_ExtraMines=Extra Mines
@@ -7216,6 +7251,7 @@ Upgrade/Name/AP_GhostMengskNemesisRounds=Nemesis Rounds
 Upgrade/Name/AP_GhostMengskPhasingSuit=K'areshi Phasing Suit
 Upgrade/Name/AP_GhostMengskPsychicEnhancer=Psychic Enhancers
 Upgrade/Name/AP_GhostMoebiusReactor=Moebius Reactor
+Upgrade/Name/AP_GoliathMengskAntiAirCountermeasures=Anti-Air Countermeasures
 Upgrade/Name/AP_GraviticDrive=Gravitic Drive
 Upgrade/Name/AP_HALORockets=Ripwave Missiles
 Upgrade/Name/AP_HailstormMissilePods=Hellstorm Batteries
@@ -7334,10 +7370,10 @@ Upgrade/Name/AP_MarauderMengskAddictiveSupplements=Addictive Supplements
 Upgrade/Name/AP_MarauderMengskBolsteredBarrier=Bolstered Barrier
 Upgrade/Name/AP_MarauderMengskIncapacitatorShells=Incapacitator Shells
 Upgrade/Name/AP_MarauderMengskSovereignNeosteel=Sovereign Neosteel
-Upgrade/Name/AP_MarineMengskBuildABoom=Build-A-Boom
+Upgrade/Name/AP_MarineMengskRegalWeaponry=Regal Weaponry
 Upgrade/Name/AP_MarineMengskCombatShield=Shield of the Dominion
 Upgrade/Name/AP_MarineMengskProdigalSon=The Prodigal Son
-Upgrade/Name/AP_MarineMengskSpiderMineLob=Toss Spider Mine
+Upgrade/Name/AP_MarineMengskTheGoodStuff=The Good Stuff
 Upgrade/Name/AP_MarineStimpack=Stimpack
 Upgrade/Name/AP_MechanicalRebirth=Immortality Protocol
 Upgrade/Name/AP_MedicMengskHospiceCare=Hospice Care
@@ -7423,6 +7459,8 @@ Upgrade/Name/AP_ReinforcedSuperstructure=Titanium Housing
 Upgrade/Name/AP_RestoreShields=Restore Shields
 Upgrade/Name/AP_RoachCorpser=Roach Corpser
 Upgrade/Name/AP_RoachVile=HotS Roach Vile
+Upgrade/Name/AP_RoyalGuardExperienceBonus=Principal Proletariat
+Upgrade/Name/AP_RoyalMedbotEfficiency=First-Class Healthcare
 Upgrade/Name/AP_SIBunkerArmor=Calcified Armor
 Upgrade/Name/AP_SIBunkerLifeRegen=Regenerative Plating
 Upgrade/Name/AP_SIDiamondbackImprovedEnsnare=Saturated Cultures
@@ -7579,6 +7617,7 @@ Upgrade/Name/AP_UltraCapacitors=Ultra-Capacitors
 Upgrade/Name/AP_UltraliskBurrowChargeUpgrade=Evolve Burrow Charge
 Upgrade/Name/AP_UltrasonicPulse=Psionic Lash
 Upgrade/Name/AP_UnavailableInThisMission=Unavailable in this mission
+Upgrade/Name/AP_UnlockRoyalIndoctrinator=Royal Indoctrinator
 Upgrade/Name/AP_VanadiumPlating=Vanadium Plating
 Upgrade/Name/AP_VikingJotunBoosters=Jotun Boosters
 Upgrade/Name/AP_VoidCasualRallyBlock=Void Casual Rally Block
@@ -7961,16 +8000,3 @@ Upgrade/Name/AP_GhostMengskRank3Training=Promotion Granted
 Upgrade/Name/AP_GoliathMengskRank3Training=Promotion Granted
 Upgrade/Name/AP_SiegeTankMengskRank3Training=Promotion Granted
 Upgrade/Name/AP_ThorMengskRank3Training=Promotion Granted
-
-Button/Name/AP_PromotionGranted=Promotion Granted
-Button/Tooltip/AP_PromotionGranted=Enables this unit to earn EXP up to Rank 3, granting additional stats and bonuses upon reaching that Rank.
-Upgrade/Name/AP_BansheeMengskRank3Training=Promotion Granted
-Upgrade/Name/AP_GoliathMengskAntiAirCountermeasures=Anti-Air Countermeasures
-Button/Name/AP_LaunchBayEnhancedTargeting=Enhanced Targeting
-Button/Name/AP_LaunchBayOptimizedOrdnance=Optimized Ordnance
-Button/Name/AP_PsiSpireEnhancedTargeting=Enhanced Targeting
-Button/Name/AP_PsiSpireOptimizedOrdnance=Optimized Ordnance
-Button/Tooltip/AP_LaunchBayEnhancedTargeting=Interceptors can be launched +2 range further.
-Button/Tooltip/AP_LaunchBayOptimizedOrdnance=Interceptors attack 25% faster.
-Button/Tooltip/AP_PsiSpireEnhancedTargeting=Psionic Storm gains +2 cast range.
-Button/Tooltip/AP_PsiSpireOptimizedOrdnance=Psionic Storm cooldown recovers 25% faster.
