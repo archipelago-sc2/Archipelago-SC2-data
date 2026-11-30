@@ -28,9 +28,13 @@ static void UnlockBarracksAndShadowOps(int player) {
     UnlockShadowOps(player);
 }
 
-
 static void UnlockEngineeringBay(int player) {
     TechTreeUpgradeAddLevel(player, "AP_UnlockEngineeringBay" , 1);
+}
+
+static void UnlockBarracksAndEngineeringBay(int player) {
+    UnlockBarracks(player);
+    UnlockEngineeringBay(player);
 }
 
 static void UnlockPsiDisrupter(int player) {
@@ -206,11 +210,11 @@ static void RegisterTerranUnits() {
 
     // Buildings
     AP_RegisterTerranUnit(37, "AP_UnlockBunker", UnlockBarracks);
-    AP_RegisterTerranUnit(38, "AP_UnlockMissileTurret", UnlockEngineeringBay);
-    AP_RegisterTerranUnit(39, "AP_UnlockSensorTower", UnlockEngineeringBay);
+    AP_RegisterTerranUnit(38, "AP_UnlockMissileTurret", UnlockBarracksAndEngineeringBay);
+    AP_RegisterTerranUnit(39, "AP_UnlockSensorTower", UnlockBarracksAndEngineeringBay);
     AP_RegisterTerranUnit(40, "AP_UnlockDevastatorTurret", UnlockFactory);
-    AP_RegisterTerranUnit(57, "AP_UnlockPlanetaryFortress", UnlockEngineeringBay);
-    AP_RegisterTerranUnit(58, "AP_UnlockPerditionTurret", UnlockEngineeringBay);
+    AP_RegisterTerranUnit(57, "AP_UnlockPlanetaryFortress", UnlockBarracksAndEngineeringBay);
+    AP_RegisterTerranUnit(58, "AP_UnlockPerditionTurret", UnlockBarracksAndEngineeringBay);
 }
 
 // Terran Item Unlock Functions
