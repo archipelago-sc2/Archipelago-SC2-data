@@ -927,6 +927,7 @@ bool auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_TriggerFunc (bool test
     }
     Wait(0.25, c_timeGame);
     TriggerEnable(lib5BD4895D_gt_AP_Core_fixResourceFields, true);
+    TriggerEnable(lib5BD4895D_gt_AP_Core_fixResourceFieldChanges, true);
     UnitGroupAddUnitGroup(lv_g, UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilter((1 << c_targetFilterRawResource), 0, 0, 0), 0));
     UnitGroupAddUnitGroup(lv_g, UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilter((1 << c_targetFilterHarvestableResource), 0, 0, 0), 0));
     UnitGroupAddUnitGroup(lv_g, UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilter((1 << c_targetFilterGround) | (1 << c_targetFilterStructure), 0, 0, 0), 0));
@@ -935,7 +936,7 @@ bool auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_TriggerFunc (bool test
     for (;; autoDD576E87_u -= 1) {
         autoDD576E87_var = UnitGroupUnitFromEnd(autoDD576E87_g, autoDD576E87_u);
         if (autoDD576E87_var == null) { break; }
-        if ((DataTableGetBool(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(autoDD576E87_var)))) == true)) {
+        if ((DataTableGetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(autoDD576E87_var)))) > 0)) {
             continue;
         }
 
@@ -943,14 +944,14 @@ bool auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_TriggerFunc (bool test
             lv_old = UnitGetPropertyInt(autoDD576E87_var, c_unitPropResources, c_unitPropCurrent);
             lv_new = FixedToInt((lib5BD4895D_gv_aP_Core_MineralFieldFactor*lv_old));
             UnitSetPropertyFixed(autoDD576E87_var, c_unitPropResources, lv_new);
-            DataTableSetBool(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(autoDD576E87_var))), true);
+            DataTableSetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(autoDD576E87_var))), lv_new);
         }
 
         if ((lib5BD4895D_gf_AP_Core_IsVespeneGeyser(autoDD576E87_var) == true)) {
             lv_old = UnitGetPropertyInt(autoDD576E87_var, c_unitPropResources, c_unitPropCurrent);
             lv_new = FixedToInt((lib5BD4895D_gv_aP_Core_VespeneGeyserFactor*lv_old));
             UnitSetPropertyFixed(autoDD576E87_var, c_unitPropResources, lv_new);
-            DataTableSetBool(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(autoDD576E87_var))), true);
+            DataTableSetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(autoDD576E87_var))), lv_new);
         }
 
     }
@@ -2889,7 +2890,7 @@ bool lib5BD4895D_gt_AP_Core_fixResourceFields_Func (bool testConds, bool runActi
             return false;
         }
 
-        if (!((DataTableGetBool(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(EventUnit())))) == false))) {
+        if (!((DataTableGetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(EventUnit())))) == 0))) {
             return false;
         }
     }
@@ -2907,10 +2908,7 @@ bool lib5BD4895D_gt_AP_Core_fixResourceFields_Func (bool testConds, bool runActi
             if (auto2D433E24_var == null) { break; }
             if ((lib5BD4895D_gf_AP_Core_IsVespeneGeyser(auto2D433E24_var) == true)) {
                 UnitGroupAdd(lv_stackedGeysers, auto2D433E24_var);
-                if ((DataTableGetBool(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(auto2D433E24_var)))) == true)) {
-                    lv_new = UnitGetPropertyInt(auto2D433E24_var, c_unitPropResources, c_unitPropCurrent);
-                }
-
+                lv_new = MaxI(DataTableGetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(auto2D433E24_var)))), lv_new);
             }
 
         }
@@ -2921,7 +2919,7 @@ bool lib5BD4895D_gt_AP_Core_fixResourceFields_Func (bool testConds, bool runActi
                 auto1340744E_var = UnitGroupUnitFromEnd(auto1340744E_g, auto1340744E_u);
                 if (auto1340744E_var == null) { break; }
                 UnitSetPropertyFixed(auto1340744E_var, c_unitPropResources, lv_new);
-                DataTableSetBool(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(auto1340744E_var))), true);
+                DataTableSetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(auto1340744E_var))), lv_new);
             }
             return true;
         }
@@ -2936,7 +2934,7 @@ bool lib5BD4895D_gt_AP_Core_fixResourceFields_Func (bool testConds, bool runActi
         lv_new = FixedToInt((lib5BD4895D_gv_aP_Core_VespeneGeyserFactor*lv_old));
     }
     UnitSetPropertyFixed(EventUnit(), c_unitPropResources, lv_new);
-    DataTableSetBool(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(EventUnit()))), true);
+    DataTableSetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(EventUnit()))), lv_new);
     return true;
 }
 
@@ -2945,6 +2943,46 @@ void lib5BD4895D_gt_AP_Core_fixResourceFields_Init () {
     lib5BD4895D_gt_AP_Core_fixResourceFields = TriggerCreate("lib5BD4895D_gt_AP_Core_fixResourceFields_Func");
     TriggerEnable(lib5BD4895D_gt_AP_Core_fixResourceFields, false);
     TriggerAddEventUnitRegion(lib5BD4895D_gt_AP_Core_fixResourceFields, null, RegionEntireMap(), true);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Core_fixResourceFieldChanges
+//--------------------------------------------------------------------------------------------------
+bool lib5BD4895D_gt_AP_Core_fixResourceFieldChanges_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_old;
+    int lv_new;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Conditions
+    if (testConds) {
+        if (!((EventUnitPropertyChangeInt() < -20))) {
+            return false;
+        }
+
+        if (!(((lib5BD4895D_gf_AP_Core_IsMineralField(EventUnit()) == true) || (lib5BD4895D_gf_AP_Core_IsVespeneGeyser(EventUnit()) == true)))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    lv_old = UnitGetPropertyInt(EventUnit(), c_unitPropResources, c_unitPropCurrent);
+    lv_new = DataTableGetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(EventUnit()))));
+    UnitSetPropertyFixed(EventUnit(), c_unitPropResources, lv_new);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void lib5BD4895D_gt_AP_Core_fixResourceFieldChanges_Init () {
+    lib5BD4895D_gt_AP_Core_fixResourceFieldChanges = TriggerCreate("lib5BD4895D_gt_AP_Core_fixResourceFieldChanges_Func");
+    TriggerEnable(lib5BD4895D_gt_AP_Core_fixResourceFieldChanges, false);
+    TriggerAddEventUnitProperty(lib5BD4895D_gt_AP_Core_fixResourceFieldChanges, null, c_unitPropResources);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3051,6 +3089,7 @@ void lib5BD4895D_InitTriggers () {
     lib5BD4895D_gt_AP_Core_updateChatbox_Init();
     lib5BD4895D_gt_AP_Core_rainbowColorsInit_Init();
     lib5BD4895D_gt_AP_Core_fixResourceFields_Init();
+    lib5BD4895D_gt_AP_Core_fixResourceFieldChanges_Init();
     lib5BD4895D_gt_AP_Core_tradeStart_Init();
     lib5BD4895D_gt_AP_Core_objectiveTimerUpdate_Init();
 }
