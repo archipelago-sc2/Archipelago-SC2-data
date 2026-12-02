@@ -3512,7 +3512,7 @@ void lib15EF4C78_gf_CM_Mengsk_GrantRoyalAcademyXP (unit lp_unit) {
         return ;
     }
 
-    lib15EF4C78_gf_CM_Mengsk_AwardXPWithGlobalBonus(lp_unit, 900.0);
+    lib15EF4C78_gf_CM_Mengsk_GrantIndoctrinatorXP(lp_unit);
 }
 
 int lib15EF4C78_gf_CM_Mengsk_MarauderDisplayedRank (unit lp_unit) {
@@ -3730,41 +3730,75 @@ bool lib15EF4C78_gf_CM_Mengsk_AcademyIsAttached (unit lp_academy, unit lp_produc
     return false;
 }
 
-fixed lib15EF4C78_gf_CM_Mengsk_AcademyScaleXP (unit lp_recipient, fixed lp_xp) {
+void lib15EF4C78_gf_CM_Mengsk_GrantIndoctrinatorXP (unit lp_unit) {
     // Variable Declarations
-    unitgroup lv_cargo;
-    unit lv_passenger;
+    string lv_veterancy;
+    string lv_behavior;
     int lv_index;
+    fixed lv_rank1XP;
 
     // Automatic Variable Declarations
     // Variable Initialization
+    lv_veterancy = "";
+    lv_behavior = "";
     lv_index = 1;
 
     // Implementation
-    if ((UnitHasBehavior(lp_recipient, "AP_RoyalGuardAcademyTraining") == true)) {
-        return (lp_xp * (1.0 + lib15EF4C78_gv_cM_Mengsk_AcademyXPBonus));
+    if ((lp_unit == null)) {
+        return ;
     }
 
-    if (((UnitHasBehavior(lp_recipient, "AP_MengskVeterancyMedivac") == true) || (UnitHasBehavior(lp_recipient, "AP_MengskVeterancyMedivacRank2") == true))) {
-        lv_cargo = UnitCargoGroup(lp_recipient);
-        lv_passenger = UnitGroupUnit(lv_cargo, lv_index);
-        while ((lv_passenger != null)) {
-            if ((UnitGetType(lv_passenger) == "AP_SiegeTankMengskSiegedTransportable") && (UnitHasBehavior(lv_passenger, "AP_RoyalGuardAcademyTraining") == true)) {
-                return (lp_xp * (1.0 + lib15EF4C78_gv_cM_Mengsk_AcademyXPBonus));
-            }
-
-            lv_index = (lv_index + 1);
-            lv_passenger = UnitGroupUnit(lv_cargo, lv_index);
+    while ((lv_veterancy == "") && (lv_index <= UnitBehaviorCountAll(lp_unit))) {
+        lv_behavior = UnitBehaviorGet(lp_unit, lv_index);
+        if ((UnitXPGetCurrentLevel(lp_unit, lv_behavior) >= 1)) {
+            lv_veterancy = lv_behavior;
         }
+
+        lv_index = (lv_index + 1);
+    }
+    if ((lv_veterancy == "")) {
+        return ;
     }
 
-    return lp_xp;
+    lv_rank1XP = libNtve_gf_CatalogFieldValueGetAsReal(c_gameCatalogBehavior, lv_veterancy, "VeterancyLevelArray[1].MinVeterancyXP", UnitGetOwner(lp_unit));
+    if ((lv_veterancy == lib15EF4C78_gf_CM_Mengsk_LockedVeterancy(lp_unit))) {
+        lv_rank1XP = MinF(lv_rank1XP, MaxF(0.0, (libNtve_gf_CatalogFieldValueGetAsReal(c_gameCatalogBehavior, lv_veterancy, "VeterancyLevelArray[2].MinVeterancyXP", UnitGetOwner(lp_unit)) - UnitXPGetCurrentXP(lp_unit, lv_veterancy))));
+    }
+
+    if ((lv_rank1XP > 0.0)) {
+        UnitXPAddXP(lp_unit, lv_veterancy, lv_rank1XP);
+    }
+
+}
+
+fixed lib15EF4C78_gf_CM_Mengsk_DifficultyXPBonus (int lp_player) {
+    // Variable Declarations
+    int lv_difficulty;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Implementation
+    lv_difficulty = PlayerDifficulty(lp_player);
+    if ((lv_difficulty == 1)) {
+        return 1.0;
+    }
+
+    if ((lv_difficulty == 2)) {
+        return 0.5;
+    }
+
+    if ((lv_difficulty == 3)) {
+        return 0.2;
+    }
+
+    return 0.0;
 }
 
 void lib15EF4C78_gf_CM_Mengsk_AwardXP (unit lp_unit, fixed lp_xp) {
     // Automatic Variable Declarations
     // Implementation
-    lp_xp = lib15EF4C78_gf_CM_Mengsk_AcademyScaleXP(lp_unit, lp_xp);
+    lp_xp = (lp_xp * (1.0 + lib15EF4C78_gf_CM_Mengsk_DifficultyXPBonus(UnitGetOwner(lp_unit))));
     lib15EF4C78_gf_CM_Mengsk_AwardXPWithGlobalBonus(lp_unit, lp_xp);
 }
 
@@ -9933,7 +9967,7 @@ bool lib15EF4C78_gt_CM_Mengsk_AcademyMarkTrainedUnit_Func (bool testConds, bool 
 
     lv_producer = EventUnit();
     lv_trained = EventUnitProgressUnit();
-    if (((lv_producer == null) || (lv_trained == null) || (UnitIsAlive(lv_trained) == false) || (UnitHasBehavior(lv_trained, "AP_RoyalGuardHealingTarget") == false) || (UnitHasBehavior(lv_trained, "AP_RoyalGuardAcademyTraining") == true) || (UnitGetOwner(lv_trained) != UnitGetOwner(lv_producer)))) {
+    if (((lv_producer == null) || (lv_trained == null) || (UnitIsAlive(lv_trained) == false) || (UnitHasBehavior(lv_trained, "AP_RoyalGuardHealingTarget") == false) || (UnitGetOwner(lv_trained) != UnitGetOwner(lv_producer)))) {
         return true;
     }
 
@@ -9942,7 +9976,7 @@ bool lib15EF4C78_gt_CM_Mengsk_AcademyMarkTrainedUnit_Func (bool testConds, bool 
         return true;
     }
 
-    UnitBehaviorAdd(lv_trained, "AP_RoyalGuardAcademyTraining", lv_trained, 1);
+    lib15EF4C78_gf_CM_Mengsk_GrantIndoctrinatorXP(lv_trained);
     return true;
 }
 
@@ -9991,14 +10025,55 @@ void lib15EF4C78_gt_CM_Mengsk_VeteranDing_Init () {
 // Trigger: CM_Mengsk_EliteFreeBuildPlaced
 //--------------------------------------------------------------------------------------------------
 bool lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    unit lv_scv;
+    int lv_player;
+    int lv_command;
+    string lv_pendingUpgrade;
+    int lv_orderIndex;
+    bool lv_stillOrdered;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_pendingUpgrade = "";
+
     // Actions
     if (!runActions) {
         return true;
     }
 
-    if (AbilityCommandGetCommand(OrderGetAbilityCommand(EventUnitOrder())) < 3) {
-        UISetTargetingOrder(PlayerGroupSingle(EventPlayer()), null, null, false);
+    lv_command = AbilityCommandGetCommand(OrderGetAbilityCommand(EventUnitOrder()));
+    if ((lv_command < 0) || (lv_command > 2)) {
+        return true;
     }
+    UISetTargetingOrder(PlayerGroupSingle(EventPlayer()), null, null, false);
+    lv_scv = EventUnit();
+    lv_player = UnitGetOwner(lv_scv);
+    if (lv_command == 0) {
+        lv_pendingUpgrade = "AP_EliteBarracksFirstBuildPending";
+    }
+    else if (lv_command == 1) {
+        lv_pendingUpgrade = "AP_EliteFactoryFirstBuildPending";
+    }
+    else {
+        lv_pendingUpgrade = "AP_EliteStarportFirstBuildPending";
+    }
+    libNtve_gf_SetUpgradeLevelForPlayer(lv_player, lv_pendingUpgrade, 1);
+    lv_stillOrdered = true;
+    while (lv_stillOrdered == true) {
+        Wait(0.0625, c_timeGame);
+        lv_stillOrdered = false;
+        if (UnitIsAlive(lv_scv) == true) {
+            lv_orderIndex = 0;
+            while ((lv_stillOrdered == false) && (lv_orderIndex < UnitOrderCount(lv_scv))) {
+                if ((AbilityCommandGetAbility(OrderGetAbilityCommand(UnitOrder(lv_scv, lv_orderIndex))) == "AP_TerranBuildEliteFirstFree") && (AbilityCommandGetCommand(OrderGetAbilityCommand(UnitOrder(lv_scv, lv_orderIndex))) == lv_command)) {
+                    lv_stillOrdered = true;
+                }
+                lv_orderIndex = (lv_orderIndex + 1);
+            }
+        }
+    }
+    libNtve_gf_SetUpgradeLevelForPlayer(lv_player, lv_pendingUpgrade, 0);
     return true;
 }
 

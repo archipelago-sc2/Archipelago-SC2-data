@@ -9839,9 +9839,20 @@
         <OperandArray value="AP_BuildEliteBarracksFirstFree"/>
         <Tooltip value="Unit/Name/AP_CommandCenter"/>
     </CRequirementAnd>
+    <CRequirementCountUpgrade id="AP_EliteBarracksFirstBuildPending">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="AP_EliteBarracksFirstBuildPending" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotEliteBarracksFirstBuildPending">
+        <OperandArray index="0" value="AP_EliteBarracksFirstBuildPending"/>
+    </CRequirementNot>
+    <CRequirementOr id="AP_EliteBarracksPaidSlotOpen">
+        <OperandArray value="AP_NotEliteBarracksFirstBuildFreeAvailable"/>
+        <OperandArray value="AP_EliteBarracksFirstBuildPending"/>
+    </CRequirementOr>
     <CRequirementAnd id="AP_BuildEliteBarracksPaid">
         <OperandArray value="AP_UnlockEliteBarracks"/>
-        <OperandArray value="AP_NotEliteBarracksFirstBuildFreeAvailable"/>
+        <OperandArray value="AP_EliteBarracksPaidSlotOpen"/>
     </CRequirementAnd>
     <CRequirementCountUpgrade id="AP_EliteFactoryFirstBuildSpent">
         <Flags index="TechTreeCheat" value="0"/>
@@ -9866,9 +9877,20 @@
         <OperandArray value="AP_BuildEliteFactoryFirstFree"/>
         <Tooltip value="Unit/Name/AP_CommandCenter"/>
     </CRequirementAnd>
+    <CRequirementCountUpgrade id="AP_EliteFactoryFirstBuildPending">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="AP_EliteFactoryFirstBuildPending" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotEliteFactoryFirstBuildPending">
+        <OperandArray index="0" value="AP_EliteFactoryFirstBuildPending"/>
+    </CRequirementNot>
+    <CRequirementOr id="AP_EliteFactoryPaidSlotOpen">
+        <OperandArray value="AP_NotEliteFactoryFirstBuildFreeAvailable"/>
+        <OperandArray value="AP_EliteFactoryFirstBuildPending"/>
+    </CRequirementOr>
     <CRequirementAnd id="AP_BuildEliteFactoryPaid">
         <OperandArray value="AP_UnlockEliteFactory"/>
-        <OperandArray value="AP_NotEliteFactoryFirstBuildFreeAvailable"/>
+        <OperandArray value="AP_EliteFactoryPaidSlotOpen"/>
     </CRequirementAnd>
     <CRequirementCountUpgrade id="AP_EliteStarportFirstBuildSpent">
         <Flags index="TechTreeCheat" value="0"/>
@@ -9893,9 +9915,20 @@
         <OperandArray value="AP_BuildEliteStarportFirstFree"/>
         <Tooltip value="Unit/Name/AP_CommandCenter"/>
     </CRequirementAnd>
+    <CRequirementCountUpgrade id="AP_EliteStarportFirstBuildPending">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="AP_EliteStarportFirstBuildPending" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotEliteStarportFirstBuildPending">
+        <OperandArray index="0" value="AP_EliteStarportFirstBuildPending"/>
+    </CRequirementNot>
+    <CRequirementOr id="AP_EliteStarportPaidSlotOpen">
+        <OperandArray value="AP_NotEliteStarportFirstBuildFreeAvailable"/>
+        <OperandArray value="AP_EliteStarportFirstBuildPending"/>
+    </CRequirementOr>
     <CRequirementAnd id="AP_BuildEliteStarportPaid">
         <OperandArray value="AP_UnlockEliteStarport"/>
-        <OperandArray value="AP_NotEliteStarportFirstBuildFreeAvailable"/>
+        <OperandArray value="AP_EliteStarportPaidSlotOpen"/>
     </CRequirementAnd>
     <CRequirementCountBehavior id="AP_CountRoyalGuardStationLinkAtUnit">
         <Count Link="AP_RoyalGuardStationLink" State="CompleteOnlyAtUnit"/>
