@@ -1,9 +1,9 @@
 //==================================================================================================
-//
+// 
 // Generated Map Script
-//
+// 
 // Name:   Smash and Grab
-//
+// 
 //==================================================================================================
 include "TriggerLibs/NativeLib"
 include "TriggerLibs/LibertyLib"
@@ -148,6 +148,7 @@ trigger gt_Init04Music;
 trigger gt_Init05Environment;
 trigger gt_Init06Difficulties;
 trigger gt_Init07Help;
+trigger gt_DEBUGVictory;
 trigger gt_IntroSequence;
 trigger gt_StartGame;
 trigger gt_ArtifactRaceQ;
@@ -1252,6 +1253,48 @@ bool gt_Init07Help_Func (bool testConds, bool runActions) {
 //--------------------------------------------------------------------------------------------------
 void gt_Init07Help_Init () {
     gt_Init07Help = TriggerCreate("gt_Init07Help_Func");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: DEBUG: Victory
+//--------------------------------------------------------------------------------------------------
+bool gt_DEBUGVictory_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+
+        if (!((gv_gameOver == false))) {
+            return false;
+        }
+
+        if (!((libNtve_gf_PlayerInCinematicMode(EventPlayer()) == false))) {
+            return false;
+        }
+
+        if (!((TriggerIsEnabled(TriggerGetCurrent()) == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerEnable(TriggerGetCurrent(), false);
+    TriggerDebugOutput(1, TextExpressionAssemble("Param/Expression/DE760778"), true);
+    lib5BD4895D_gf_AP_Core_collectLocationUpdateObjective(lib5BD4895D_gv_aP_Core_locationVictory);
+    TriggerExecute(gt_VictoryArtifactGained, true, false);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_DEBUGVictory_Init () {
+    gt_DEBUGVictory = TriggerCreate("gt_DEBUGVictory_Func");
+    TriggerAddEventChatMessage(gt_DEBUGVictory, c_playerAny, "-win", true);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4659,7 +4702,7 @@ bool gt_Victory_Func (bool testConds, bool runActions) {
     VictoryPanelAddAchievement("TTychus01_1");
     VictoryPanelAddAchievement("TTychus01_2");
     VictoryPanelAddAchievement("TTychus01_3");
-    VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/045BAF2C"), IntToText(gv_statProtossKilledByPlayer));
+    VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/045BAF2C"), IntToText(PlayerScoreValueGetAsInt(1, "UnitsLostCount")));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/8ED4D537"), IntToText(gv_statZergKilledByPlayer));
     VictoryPanelAddTrackedStatistic("UnitsTotalCount");
     VictoryPanelAddTrackedStatistic("UnitsLostCount");
@@ -4668,7 +4711,6 @@ bool gt_Victory_Func (bool testConds, bool runActions) {
     VictoryPanelAddCustomStatisticLine(StringToText(""), StringToText(""));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/3F94A9B8"), (IntToText(gv_relicsFound) + StringExternal("Param/Value/1BB42988") + IntToText(gv_relicsNeeded)));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/9F2E56B5"), IntToText(gv_relicsFound));
-    GameOver(gv_p1_USER, c_gameOverVictory, false, false);
     return true;
 }
 
@@ -6009,7 +6051,6 @@ bool gt_VictoryCinematicEnd_Func (bool testConds, bool runActions) {
     CinematicFade(false, lv_fadeDuration, c_fadeStyleNormal, ColorWithAlpha(0.00, 0.00, 0.00, 0.00), 0.0, false);
     Wait(lv_fadeDuration, c_timeReal);
     UnitPauseAll(true);
-    GameOver(1, c_gameOverVictory, false, false);
     return true;
 }
 
@@ -6064,6 +6105,7 @@ void InitTriggers () {
     gt_Init05Environment_Init();
     gt_Init06Difficulties_Init();
     gt_Init07Help_Init();
+    gt_DEBUGVictory_Init();
     gt_IntroSequence_Init();
     gt_StartGame_Init();
     gt_ArtifactRaceQ_Init();
