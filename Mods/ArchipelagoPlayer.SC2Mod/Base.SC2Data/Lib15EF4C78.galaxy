@@ -3512,7 +3512,7 @@ void lib15EF4C78_gf_CM_Mengsk_GrantRoyalAcademyXP (unit lp_unit) {
         return ;
     }
 
-    lib15EF4C78_gf_CM_Mengsk_GrantIndoctrinatorXP(lp_unit);
+    lib15EF4C78_gf_CM_Mengsk_GrantRank1XP(lp_unit, 0.0);
 }
 
 int lib15EF4C78_gf_CM_Mengsk_MarauderDisplayedRank (unit lp_unit) {
@@ -3730,7 +3730,7 @@ bool lib15EF4C78_gf_CM_Mengsk_AcademyIsAttached (unit lp_academy, unit lp_produc
     return false;
 }
 
-void lib15EF4C78_gf_CM_Mengsk_GrantIndoctrinatorXP (unit lp_unit) {
+void lib15EF4C78_gf_CM_Mengsk_GrantRank1XP (unit lp_unit, fixed lp_maxXP) {
     // Variable Declarations
     string lv_veterancy;
     string lv_behavior;
@@ -3750,7 +3750,7 @@ void lib15EF4C78_gf_CM_Mengsk_GrantIndoctrinatorXP (unit lp_unit) {
 
     while ((lv_veterancy == "") && (lv_index <= UnitBehaviorCountAll(lp_unit))) {
         lv_behavior = UnitBehaviorGet(lp_unit, lv_index);
-        if ((UnitXPGetCurrentLevel(lp_unit, lv_behavior) >= 1)) {
+        if ((CatalogEntryClass(c_gameCatalogBehavior, lv_behavior) == CatalogEntryClass(c_gameCatalogBehavior, "AP_MengskVeterancyMarineMengsk"))) {
             lv_veterancy = lv_behavior;
         }
 
@@ -3761,6 +3761,10 @@ void lib15EF4C78_gf_CM_Mengsk_GrantIndoctrinatorXP (unit lp_unit) {
     }
 
     lv_rank1XP = libNtve_gf_CatalogFieldValueGetAsReal(c_gameCatalogBehavior, lv_veterancy, "VeterancyLevelArray[1].MinVeterancyXP", UnitGetOwner(lp_unit));
+    if ((lp_maxXP > 0.0)) {
+        lv_rank1XP = MinF(lv_rank1XP, lp_maxXP);
+    }
+
     if ((lv_veterancy == lib15EF4C78_gf_CM_Mengsk_LockedVeterancy(lp_unit))) {
         lv_rank1XP = MinF(lv_rank1XP, MaxF(0.0, (libNtve_gf_CatalogFieldValueGetAsReal(c_gameCatalogBehavior, lv_veterancy, "VeterancyLevelArray[2].MinVeterancyXP", UnitGetOwner(lp_unit)) - UnitXPGetCurrentXP(lp_unit, lv_veterancy))));
     }
@@ -3769,6 +3773,12 @@ void lib15EF4C78_gf_CM_Mengsk_GrantIndoctrinatorXP (unit lp_unit) {
         UnitXPAddXP(lp_unit, lv_veterancy, lv_rank1XP);
     }
 
+}
+
+void lib15EF4C78_gf_CM_Mengsk_GrantIndoctrinatorXP (unit lp_unit) {
+    // Automatic Variable Declarations
+    // Implementation
+    lib15EF4C78_gf_CM_Mengsk_GrantRank1XP(lp_unit, 1500.0);
 }
 
 fixed lib15EF4C78_gf_CM_Mengsk_DifficultyXPBonus (int lp_player) {
