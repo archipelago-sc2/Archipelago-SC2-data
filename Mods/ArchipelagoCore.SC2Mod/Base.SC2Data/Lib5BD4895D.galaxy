@@ -213,7 +213,8 @@ string lib5BD4895D_gf_AP_Core_getUserFaction () {
 void lib5BD4895D_gf_AP_Core_StartNextMap (string lp_path) {
     // Automatic Variable Declarations
     // Implementation
-    TriggerDebugOutput(1, StringExternal("Param/Value/lib_5BD4895D_4A4A4771"), true);
+    TextExpressionSetToken("Param/Expression/lib_5BD4895D_4A4A4771", "A", StringToText(lp_path));
+    TriggerDebugOutput(1, TextExpressionAssemble("Param/Expression/lib_5BD4895D_4A4A4771"), false);
     GameSetNextMap(lp_path);
     lib5BD4895D_gf_AP_Core_bankUpdate(lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_NEXT);
     GameOver(lib5BD4895D_gf_AP_Core_getUser(), c_gameOverVictory, false, false);
@@ -1775,6 +1776,12 @@ void lib5BD4895D_gf_AP_Core_setObjectiveVisibility (int lp_objective, bool lp_vi
         lib5BD4895D_gf_AP_Core_objectiveThreadedWriteout(lv_categoryindex, lv_objectiveindex, false);
     }
     lib5BD4895D_gf_AP_Core_resizeObjectivePanel();
+}
+
+void lib5BD4895D_gf_AP_Core_showHideObjectivePanel (bool lp_visibility) {
+    // Automatic Variable Declarations
+    // Implementation
+    DialogControlSetVisible(lib5BD4895D_gv_aP_Core_objectivePanel.lv_dialogPanel, PlayerGroupAll(), lp_visibility);
 }
 
 trigger auto_lib5BD4895D_gf_AP_Core_objectiveThreadedWriteout_Trigger = null;
