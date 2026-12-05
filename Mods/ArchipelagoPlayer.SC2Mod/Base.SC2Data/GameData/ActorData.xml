@@ -42051,7 +42051,7 @@
         <BarOffset value="150"/>
         <BarWidth value="160"/>
         <GroupIcon>
-            <Image value="Assets\Textures\Wireframe-Terran-Factory.dds"/>
+            <Image value="AP\Assets\Textures\Wireframe-Terran-Factory-mengsk.dds"/>
         </GroupIcon>
         <HeroIcon value="Assets\Textures\btn-building-terran-Factorymengsk.dds"/>
         <NameOffset value="110"/>
@@ -49432,7 +49432,6 @@
         <On Terms="UnitConstruction.AP_RoyalGuardHealingStation.Finish; ValidateUnit AP_RoyalGuardStationHasParent" Send="AnimPlay StationReattach Stand,Work,End 0 0.000000"/>
         <On Terms="UnitConstruction.AP_RoyalGuardHealingStation.Finish; ValidateUnit AP_RoyalGuardStationHasNoParent" Send="AnimBracketStart StationOffline Stand,Work Stand,Work Stand,Work,End ClosingFull"/>
         <On Terms="UnitConstruction.AP_RoyalGuardHealingStation.Finish; ValidateUnit AP_RoyalGuardStationHasNoParent" Send="StatusSet StationDetached 1"/>
-        <On Terms="UnitConstruction.AP_RoyalGuardHealingStation.Finish" Send="TimerSet 0.125000 StationAttachmentCheck"/>
         <On Terms="TimerExpired; TimerName StationAttachmentCheck; IsStatus StationDetached 0; ValidateUnit AP_RoyalGuardStationShowDetached" Send="AnimBracketStart StationOffline Stand,Work,Start Stand,Work Stand,Work,End ClosingFull"/>
         <On Terms="TimerExpired; TimerName StationAttachmentCheck; IsStatus StationDetached 0; ValidateUnit AP_RoyalGuardStationShowDetached" Send="StatusSet StationDetached 1"/>
         <On Terms="TimerExpired; TimerName StationAttachmentCheck; IsStatus StationDetached 1; ValidateUnit AP_RoyalGuardStationHasParent" Send="AnimBracketStop StationOffline"/>
@@ -49506,7 +49505,6 @@
     <CActorUnit id="AP_RoyalGuardAcademy" parent="TerranBuilding" unitName="AP_RoyalGuardAcademy">
         <Model value="AP_RoyalGuardAcademy"/>
         <BuildModel value="Invisible"/>
-        <Macros value="BuildingFlattenTerrainMacro"/>
         <On Terms="UnitConstruction.AP_RoyalGuardAcademy.Start" Send="Create AP_RoyalGuardAcademyBuildBody"/>
         <On Terms="Abil.BuildInProgress.Attach; IsStatus AcademyOnline 0" Send="StatusSet AcademyOnline 1"/>
         <On Terms="Abil.BuildInProgress.Reattach; IsStatus AcademyOnline 0" Send="StatusSet AcademyOnline 1"/>
@@ -49560,23 +49558,19 @@
         <Sound value="AP_RoyalGuardAcademyPropaganda"/>
     </CActorSound>
     <CActorModel id="AP_RoyalGuardAcademyBuild" parent="AP_StarportTechLabBuild"/>
-    <CActorModel id="AP_RoyalGuardAcademyBuildBody" parent="ModelConstruction">
+    <CActorModel default="1" id="AP_RoyalGuardAddonBuildBody" parent="ModelConstruction">
         <Aliases value="_RoyalGuardAddonBuildBody"/>
         <On Terms="ActorCreation" Send="Create AP_RoyalGuardAddonConstruction"/>
         <Remove Terms="UnitConstruction.*.Finish" Send="Destroy"/>
         <On Terms="UnitConstruction.*.Finish" Send="TimerSet 0.250000 RoyalGuardBodyHandoff"/>
         <On Terms="TimerExpired; TimerName RoyalGuardBodyHandoff" Send="Destroy"/>
-        <Model value="AP_RoyalGuardAcademy"/>
         <HostSiteOps Ops="SOpShadow TerranBuildingFacing"/>
     </CActorModel>
-    <CActorModel id="AP_RoyalGuardHealingStationBuildBody" parent="ModelConstruction">
-        <Aliases value="_RoyalGuardAddonBuildBody"/>
-        <On Terms="ActorCreation" Send="Create AP_RoyalGuardAddonConstruction"/>
-        <Remove Terms="UnitConstruction.*.Finish" Send="Destroy"/>
-        <On Terms="UnitConstruction.*.Finish" Send="TimerSet 0.250000 RoyalGuardBodyHandoff"/>
-        <On Terms="TimerExpired; TimerName RoyalGuardBodyHandoff" Send="Destroy"/>
+    <CActorModel id="AP_RoyalGuardAcademyBuildBody" parent="AP_RoyalGuardAddonBuildBody">
+        <Model value="AP_RoyalGuardAcademy"/>
+    </CActorModel>
+    <CActorModel id="AP_RoyalGuardHealingStationBuildBody" parent="AP_RoyalGuardAddonBuildBody">
         <Model value="AP_RoyalGuardHealingStation"/>
-        <HostSiteOps Ops="SOpShadow TerranBuildingFacing"/>
     </CActorModel>
     <CActorProgress id="AP_RoyalGuardAddonConstruction">
         <On Terms="UnitConstruction.*.Finish" Send="Destroy"/>
