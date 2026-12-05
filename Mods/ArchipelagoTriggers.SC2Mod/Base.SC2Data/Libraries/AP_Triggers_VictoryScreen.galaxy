@@ -21,6 +21,7 @@ static const string HOOKUP_LOAD_BUTTON = "$AP_VictoryScreen/LoadButton";
 static const string HOOKUP_NEXT_MISSION_BUTTON = "$AP_VictoryScreen/NextMissionButton";
 static const string HOOKUP_NEXT_MISSION_FRAME_CONFIRM = "$GameUI/UIContainer/ConfirmNextMission";
 static const string HOOKUP_STATS = "$AP_VictoryScreen/StatisticsContainer/Stat";
+static const string HOOKUP_MENU_BAR = "$GameUI_MenuBar";
 
 static const string TEXTURE_FAIL = "Assets/Textures/ui_objectives_checkbox_failed.dds";
 static const string TEXTURE_CHECK = "Assets/Textures/ui_glue_checkboxmark_terran.dds";
@@ -36,6 +37,7 @@ static const string BUTTON_HOVER_PROT = "Assets/Textures/UI_Battlenet_Glue_Dropd
 static int User;
 static playergroup UserGroup;
 static int FrameVictoryScreen;
+static int FrameMenuBar;
 static int ButtonQuit;
 static int ButtonRestart;
 static int ButtonLoad;
@@ -292,7 +294,16 @@ void AP_VictoryScreenOpen() {
     TransmissionClearAll();
     lib15EF4C78_gf_ShowSpearofAdunUI(false, c_transitionDurationDefault);
     CinematicFade(false, 0.5, c_fadeStyleNormal, black, 0.0, false);
-    libNtve_gf_CinematicMode(true, UserGroup, 0.5);
+    // libNtve_gf_CinematicMode(true, UserGroup, 0.5);
+    UISetFrameVisible(UserGroup, c_syncFrameTypeMinimapPanel, false);
+    UISetFrameVisible(UserGroup, c_syncFrameTypeCommandPanel, false);
+    UISetFrameVisible(UserGroup, c_syncFrameTypeResourcePanel, false);
+    UISetFrameVisible(UserGroup, c_syncFrameTypeIdleWorkerButton, false);
+    UISetFrameVisible(UserGroup, c_syncFrameTypeArmyButton, false);
+    UISetFrameVisible(UserGroup, c_syncFrameTypeAllianceButton, false);
+    UISetFrameVisible(UserGroup, c_syncFrameTypeControlGroupPanel, false);
+    UISetFrameVisible(UserGroup, c_syncFrameTypeMissionTimePanel, false);
+    DialogControlSetPosition(FrameMenuBar, UserGroup, c_anchorBottomRight, 30, 30);
     lib5BD4895D_gf_AP_Core_showHideChatbox(User, false);
     lib5BD4895D_gf_AP_Core_bankUpdate("Finished");
     while (lib5BD4895D_gv_aP_Core_NextMapNames[0] == "") {
@@ -337,8 +348,7 @@ bool AP_VictoryScreen_triggerOnButtonPressedFunc (bool testConds, bool runAction
         nextMap = GameMapPath();
     }
     if (EventDialogControl() == ButtonLoad) {
-        UIShowStandardMenu(UserGroup);
-        // Layout will click the Load button
+        // Handled in the Layout
     }
     for (i = 0; i < NEXT_MAX_COUNT; i += 1) {
         if (EventDialogControl() == ButtonNextMission[i]) {
@@ -423,6 +433,7 @@ static void Setup() {
     ButtonRestartConfirmYes = DialogControlHookup(FrameRestartConfirm, c_triggerControlTypeButton, "Button");
     ButtonRestartConfirmNo = DialogControlHookup(FrameRestartConfirm, c_triggerControlTypeButton, "SecondButton");
     ButtonLoad = DialogControlHookupStandard(c_triggerControlTypeButton, HOOKUP_LOAD_BUTTON);
+    FrameMenuBar = DialogControlHookupStandard(c_triggerControlTypePanel, HOOKUP_MENU_BAR);
     for (i = 0; i < NEXT_MAX_COUNT; i += 1) {
         s = HOOKUP_NEXT_MISSION_BUTTON + IntToString(i + 1);
         ButtonNextMission[i] = DialogControlHookupStandard(c_triggerControlTypeButton, s);
