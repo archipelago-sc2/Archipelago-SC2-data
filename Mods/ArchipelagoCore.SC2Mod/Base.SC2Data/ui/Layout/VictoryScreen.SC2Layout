@@ -337,7 +337,19 @@
                 <Width val="200"/>
                 <Text val="Load Save"/>
                 <Tooltip val="Load a saved game."/>
+                <Animation name="LoadMenu">
+                    <Event event="OnClick" frame="$this" action="Reset,Play"/>
+                    <Controller type="Event" frame="$layer/$parent/GameMenuDialogTemplate/MainPanel/LoadButton/Button" end="Pause">
+                        <Key type="Event" time="0.0625" event="ControlClickRequest"/>
+                    </Controller>
+                </Animation>
             </Frame>
+            <Animation name="F10Menu">
+                <Event event="OnShown" frame="$layer/$parent/GameMenuDialogTemplate/MainPanel" action="Reset,Play"/>
+                <Controller type="Property" frame="$layer/$parent/GameMenuDialogTemplate/MainPanel/QuitButton" property="Visible" end="Pause">
+                    <Key type="Property" time="0.001" value="False"/>
+                </Controller>
+            </Animation>
             <Frame type="Frame" name="StatisticsContainer">
                 <Anchor side="Bottom" relative="$parent/RestartButton" pos="Min" offset="-30"/>
                 <Anchor side="Left" relative="$parent/RestartButton" pos="Min" offset="0"/>
