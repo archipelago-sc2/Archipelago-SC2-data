@@ -21,7 +21,7 @@ static const string HOOKUP_LOAD_BUTTON = "$AP_VictoryScreen/LoadButton";
 static const string HOOKUP_NEXT_MISSION_BUTTON = "$AP_VictoryScreen/NextMissionButton";
 static const string HOOKUP_NEXT_MISSION_FRAME_CONFIRM = "$GameUI/UIContainer/ConfirmNextMission";
 static const string HOOKUP_STATS = "$AP_VictoryScreen/StatisticsContainer/Stat";
-static const string HOOKUP_MENU_BAR = "$GameUI_MenuBar";
+static const string HOOKUP_MENU_BAR = "$GameUI/UIContainer/FullscreenUpperContainer/MenuBar";
 
 static const string TEXTURE_FAIL = "Assets/Textures/ui_objectives_checkbox_failed.dds";
 static const string TEXTURE_CHECK = "Assets/Textures/ui_glue_checkboxmark_terran.dds";
@@ -78,7 +78,10 @@ static color grey = ColorWithAlpha(100, 100, 100, 75);
 static color darkgrey = ColorWithAlpha(100, 100, 100, 50);
 static color black = Color(0, 0, 0);
 
+static unitfilter UnitFilterStandard = UnitFilter(0, 0, (1 << c_targetFilterMissile),
+    (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)));
 // Functions
+
 static void log(string s) {
     TriggerDebugOutput(1, StringToText("Victory Screen: " + s), false);
 }
@@ -279,6 +282,7 @@ static void AdjustGameMenu(bool gameOver) {
 }
 
 void AP_VictoryScreenOpen() {
+    int i;
     int victoryPanel = FrameVictoryScreen;
     int victoryImage = DialogControlHookupStandard(c_triggerControlTypeImage,"$AP_VictoryScreen/VictoryImage");
     int locationContainer = DialogControlHookupStandard(c_triggerControlTypePanel,"$AP_VictoryScreen/LocationContainer");
@@ -287,14 +291,24 @@ void AP_VictoryScreenOpen() {
     int chatboxHideButton = lib5BD4895D_gv_aP_Core_chatbox.lv_hidebutton;
     string hook = "$ap_Chatbox/ChatboxContainer/BottomAnchorBox/BottomAnchorFrame/Image";
     int chatboxScrollArrow = DialogControlHookupStandard(c_triggerControlTypeImage, hook);
+    unit u;
+    unitgroup g;
     lib5BD4895D_gv_aP_Core_gameOver = true;
+    g = UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilterStandard, 0);
+    for (i = 1; i <= UnitGroupCount(g, c_unitCountAll); i += 1) {
+        u = UnitGroupUnit(g, i);
+        UnitSetState(u, c_unitStateHidden, true);
+    }
+    UnitClearSelection(User);
+    AITimePause(true);
+    GameSetMissionTimePaused(true);
     AdjustGameMenu(true);
     TriggerQueuePause(true);
     TriggerQueueClear(c_triggerQueueRemove);
     TransmissionClearAll();
     lib15EF4C78_gf_ShowSpearofAdunUI(false, c_transitionDurationDefault);
     CinematicFade(false, 0.5, c_fadeStyleNormal, black, 0.0, false);
-    // libNtve_gf_CinematicMode(true, UserGroup, 0.5);
+    libNtve_gf_CinematicMode(false, UserGroup, 0.5);
     UISetFrameVisible(UserGroup, c_syncFrameTypeMinimapPanel, false);
     UISetFrameVisible(UserGroup, c_syncFrameTypeCommandPanel, false);
     UISetFrameVisible(UserGroup, c_syncFrameTypeResourcePanel, false);
@@ -303,7 +317,11 @@ void AP_VictoryScreenOpen() {
     UISetFrameVisible(UserGroup, c_syncFrameTypeAllianceButton, false);
     UISetFrameVisible(UserGroup, c_syncFrameTypeControlGroupPanel, false);
     UISetFrameVisible(UserGroup, c_syncFrameTypeMissionTimePanel, false);
-    DialogControlSetPosition(FrameMenuBar, UserGroup, c_anchorBottomRight, 30, 30);
+    UISetFrameVisible(UserGroup, c_syncFrameTypeMenuBar, false);
+    lib15EF4C78_gf_SetHeroPanelUnit(1, null, User);
+    lib15EF4C78_gf_SetHeroPanelUnit(2, null, User);
+    lib15EF4C78_gf_SetHeroPanelUnit(3, null, User);
+    lib5BD4895D_gf_AP_Core_showHideObjectivePanel(false);
     lib5BD4895D_gf_AP_Core_showHideChatbox(User, false);
     lib5BD4895D_gf_AP_Core_bankUpdate("Finished");
     while (lib5BD4895D_gv_aP_Core_NextMapNames[0] == "") {
