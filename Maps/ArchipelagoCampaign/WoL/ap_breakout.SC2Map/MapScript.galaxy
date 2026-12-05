@@ -1057,10 +1057,10 @@ bool gt_Init01Technology_Func (bool testConds, bool runActions) {
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("MindBlast", 0), false);
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("Consumption", 0), false);
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("VoodooShield", 0), false);
-    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("ZeratulOrbitalStrike", 0), false);
-    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("ShadowBlade", 0), false);
-    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("PrologueVoidArmor", 0), false);
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("ZeratulStun", 0), false);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_ShadowBlade", 0), false);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_PrologueVoidArmor", 0), false);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_ZeratulOrbitalStrike", 0), false);
     gf_UpgradeForAllies(1, "AP_TerranInfantryArmorsPreplacedNoBuild");
     gf_UpgradeForAllies(1, "SiegeTech");
     libABFE498B_gf_AP_Triggers_giveTerranDefaultTech(gv_p12_ALLIED_CELLBLOCK_B);
@@ -1637,6 +1637,8 @@ bool gt_DEBUGSection1_Func (bool testConds, bool runActions) {
     }
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("MindBlast", 0), true);
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("VoodooShield", 0), true);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_ShadowBlade", 0), true);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_PrologueVoidArmor", 0), true);
     return true;
 }
 
@@ -1702,8 +1704,8 @@ bool gt_DEBUGSection2_Func (bool testConds, bool runActions) {
     UnitSetPosition(gv_tosh, PointFromId(414), false);
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("MindBlast", 0), true);
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("VoodooShield", 0), true);
-    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("ShadowBlade", 0), true);
-    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("PrologueVoidArmor", 0), true);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_ShadowBlade", 0), true);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_PrologueVoidArmor", 0), true);
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("ZeratulStun", 0), true);
     return true;
 }
@@ -1792,8 +1794,8 @@ bool gt_DEBUGSection3_Func (bool testConds, bool runActions) {
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("MindBlast", 0), true);
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("VoodooShield", 0), true);
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("Consumption", 0), true);
-    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("ShadowBlade", 0), true);
-    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("PrologueVoidArmor", 0), true);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_ShadowBlade", 0), true);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_PrologueVoidArmor", 0), true);
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("ZeratulStun", 0), true);
     return true;
 }
@@ -1939,7 +1941,7 @@ bool gt_DEBUGNuke_Func (bool testConds, bool runActions) {
     UnitMagazineArm(gv_shadowOps, AbilityCommand("HeroArmNuke", 0), libNtve_gf_DifficultyValueInt(5, 5, 4, 4));
     UnitAbilityAddChargeUsed(gv_tosh, "ZeratulOrbitalStrike", "Abil/ZeratulOrbitalStrike", -4.0);
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("HeroNuclearStrike", 0), true);
-    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("ZeratulOrbitalStrike", 0), true);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_ZeratulOrbitalStrike", 0), true);
     return true;
 }
 
@@ -2863,9 +2865,9 @@ bool gt_GiveMindBlast_Func (bool testConds, bool runActions) {
     }
 
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("MindBlast", 0), true);
-    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("ShadowBlade", 0), true);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_ShadowBlade", 0), true);
     UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("MindBlast", 0), true);
-    UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("ShadowBlade", 0), true);
+    UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("AP_ShadowBlade", 0), true);
     gv_flashMindblast = true;
     return true;
 }
@@ -2897,9 +2899,9 @@ bool gt_GivePsiShield_Func (bool testConds, bool runActions) {
     }
 
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("VoodooShield", 0), true);
-    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("PrologueVoidArmor", 0), true);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_PrologueVoidArmor", 0), true);
     UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("VoodooShield", 0), true);
-    UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("PrologueVoidArmor", 0), true);
+    UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("AP_PrologueVoidArmor", 0), true);
     gv_flashPsiShield = true;
     return true;
 }
@@ -2956,9 +2958,9 @@ bool gt_TIPNukeReadyFirstQ_Func (bool testConds, bool runActions) {
         SoundPlay(SoundLink("Alert_TerranNukeReady", -1), PlayerGroupAll(), 100.0, 0.0);
     }
     TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("HeroNuclearStrike", 0), true);
-    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("ZeratulOrbitalStrike", 0), true);
+    TechTreeAbilityAllow(gv_p1_USER, AbilityCommand("AP_ZeratulOrbitalStrike", 0), true);
     UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("HeroNuclearStrike", 0), true);
-    UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("ZeratulOrbitalStrike", 0), true);
+    UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("AP_ZeratulOrbitalStrike", 0), true);
     gv_flashNuke = true;
     UnitMagazineArm(gv_shadowOps, AbilityCommand("HeroArmNuke", 0), libNtve_gf_DifficultyValueInt(5, 5, 4, 4));
     libCamp_gf_SetAllSoundChannelVolumesCampaign(libNtve_ge_VolumeChannelMode_Game);
@@ -5990,7 +5992,7 @@ bool gt_ButtonFlashTurnoffMindblast_Func (bool testConds, bool runActions) {
 
     TriggerEnable(TriggerGetCurrent(), false);
     UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("MindBlast", 0), false);
-    UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("ShadowBlade", 0), false);
+    UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("AP_ShadowBlade", 0), false);
     Wait(2.0, c_timeGame);
     libNtve_gf_KillModel(gv_actorMindblastIndicator);
     TextTagDestroy(gv_textTagMindBlast);
@@ -6001,7 +6003,7 @@ bool gt_ButtonFlashTurnoffMindblast_Func (bool testConds, bool runActions) {
 void gt_ButtonFlashTurnoffMindblast_Init () {
     gt_ButtonFlashTurnoffMindblast = TriggerCreate("gt_ButtonFlashTurnoffMindblast_Func");
     TriggerAddEventButtonPressed(gt_ButtonFlashTurnoffMindblast, c_playerAny, "MindBlast");
-    TriggerAddEventButtonPressed(gt_ButtonFlashTurnoffMindblast, c_playerAny, "ZeratulShadowBlade");
+    TriggerAddEventButtonPressed(gt_ButtonFlashTurnoffMindblast, c_playerAny, "AP_ZeratulShadowBlade");
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6051,7 +6053,7 @@ bool gt_ButtonFlashTurnoffPsiShield_Func (bool testConds, bool runActions) {
 
     TriggerEnable(TriggerGetCurrent(), false);
     UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("VoodooShield", 0), false);
-    UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("PrologueVoidArmor", 0), false);
+    UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("AP_PrologueVoidArmor", 0), false);
     return true;
 }
 
@@ -6059,7 +6061,7 @@ bool gt_ButtonFlashTurnoffPsiShield_Func (bool testConds, bool runActions) {
 void gt_ButtonFlashTurnoffPsiShield_Init () {
     gt_ButtonFlashTurnoffPsiShield = TriggerCreate("gt_ButtonFlashTurnoffPsiShield_Func");
     TriggerAddEventButtonPressed(gt_ButtonFlashTurnoffPsiShield, c_playerAny, "VoodooShield");
-    TriggerAddEventButtonPressed(gt_ButtonFlashTurnoffPsiShield, c_playerAny, "ZeratulVoidArmor");
+    TriggerAddEventButtonPressed(gt_ButtonFlashTurnoffPsiShield, c_playerAny, "AP_ZeratulVoidArmor");
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6081,7 +6083,7 @@ bool gt_ButtonFlashTurnoffNuke_Func (bool testConds, bool runActions) {
 
     TriggerEnable(TriggerGetCurrent(), false);
     UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("HeroNuclearStrike", 0), false);
-    UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("ZeratulOrbitalStrike", 0), false);
+    UISetButtonHighlighted(PlayerGroupActive(), AbilityCommand("AP_ZeratulOrbitalStrike", 0), false);
     return true;
 }
 
@@ -6089,7 +6091,7 @@ bool gt_ButtonFlashTurnoffNuke_Func (bool testConds, bool runActions) {
 void gt_ButtonFlashTurnoffNuke_Init () {
     gt_ButtonFlashTurnoffNuke = TriggerCreate("gt_ButtonFlashTurnoffNuke_Func");
     TriggerAddEventButtonPressed(gt_ButtonFlashTurnoffNuke, c_playerAny, "HeroNukeCalldown");
-    TriggerAddEventButtonPressed(gt_ButtonFlashTurnoffNuke, c_playerAny, "ZeratulOrbitalStrike");
+    TriggerAddEventButtonPressed(gt_ButtonFlashTurnoffNuke, c_playerAny, "AP_ZeratulOrbitalStrike");
 }
 
 //--------------------------------------------------------------------------------------------------

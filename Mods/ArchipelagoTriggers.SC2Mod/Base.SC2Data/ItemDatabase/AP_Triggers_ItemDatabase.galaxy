@@ -16,11 +16,11 @@ static void log(string s) {
 
 // Terran Building Unlock Functions
 static void UnlockBarracks(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockBarracks" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockBarracks", 1);
 }
 
 static void UnlockShadowOps(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockShadowOps" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockShadowOps", 1);
 }
 
 static void UnlockBarracksAndShadowOps(int player) {
@@ -28,13 +28,17 @@ static void UnlockBarracksAndShadowOps(int player) {
     UnlockShadowOps(player);
 }
 
-
 static void UnlockEngineeringBay(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockEngineeringBay" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockEngineeringBay", 1);
+}
+
+static void UnlockBarracksAndEngineeringBay(int player) {
+    UnlockBarracks(player);
+    UnlockEngineeringBay(player);
 }
 
 static void UnlockPsiDisrupter(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockPsiDisrupter" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockPsiDisrupter", 1);
 }
 
 static void UnlockPsiDisrupterAndEngineeringBay (int player) {
@@ -43,7 +47,7 @@ static void UnlockPsiDisrupterAndEngineeringBay (int player) {
 }
 
 static void UnlockHiveMindEmulator(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockHiveMindEmulator" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockHiveMindEmulator", 1);
 }
 
 static void UnlockHiveMindEmulatorAndEngineeringBay(int player) {
@@ -52,11 +56,11 @@ static void UnlockHiveMindEmulatorAndEngineeringBay(int player) {
 }
 
 static void UnlockFactory(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockFactory" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockFactory", 1);
 }
 
 static void UnlockArmory(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockArmory" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockArmory", 1);
 }
 
 static void UnlockFactoryAndArmory(int player) {
@@ -77,11 +81,11 @@ static void UnlockGhostSpectreNuke(int player) {
 }
 
 static void UnlockStarport(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockStarport" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockStarport", 1);
 }
 
 static void UnlockFusionCore(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockFusionCore" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockFusionCore", 1);
 }
 
 static void UnlockStarportAndFusionCore(int player) {
@@ -90,15 +94,15 @@ static void UnlockStarportAndFusionCore(int player) {
 }
 
 static void UnlockEliteBarracks(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockEliteBarracks" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockEliteBarracks", 1);
 }
 
 static void UnlockEliteFactory(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockEliteFactory" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockEliteFactory", 1);
 }
 
 static void UnlockEliteStarport(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockEliteStarport" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockEliteStarport", 1);
 }
 
 static void UnlockEliteStarportAndFusionCore(int player) {
@@ -107,18 +111,18 @@ static void UnlockEliteStarportAndFusionCore(int player) {
 }
 
 static void UnlockMercInfantry(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockMercCompound" , 1);
-    TechTreeUpgradeAddLevel(player, "AP_MercCompoundInfantry" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockMercCompound", 1);
+    TechTreeUpgradeAddLevel(player, "AP_MercCompoundInfantry", 1);
 }
 
 static void UnlockMercVehicles(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockMercCompound" , 1);
-    TechTreeUpgradeAddLevel(player, "AP_MercCompoundVehicles" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockMercCompound", 1);
+    TechTreeUpgradeAddLevel(player, "AP_MercCompoundVehicles", 1);
 }
 
 static void UnlockMercShips(int player) {
-    TechTreeUpgradeAddLevel(player, "AP_UnlockMercCompound" , 1);
-    TechTreeUpgradeAddLevel(player, "AP_MercCompoundStarships" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_UnlockMercCompound", 1);
+    TechTreeUpgradeAddLevel(player, "AP_MercCompoundStarships", 1);
 }
 
 // Terran Unit Unlock Functions
@@ -206,11 +210,11 @@ static void RegisterTerranUnits() {
 
     // Buildings
     AP_RegisterTerranUnit(37, "AP_UnlockBunker", UnlockBarracks);
-    AP_RegisterTerranUnit(38, "AP_UnlockMissileTurret", UnlockEngineeringBay);
-    AP_RegisterTerranUnit(39, "AP_UnlockSensorTower", UnlockEngineeringBay);
+    AP_RegisterTerranUnit(38, "AP_UnlockMissileTurret", UnlockBarracksAndEngineeringBay);
+    AP_RegisterTerranUnit(39, "AP_UnlockSensorTower", UnlockBarracksAndEngineeringBay);
     AP_RegisterTerranUnit(40, "AP_UnlockDevastatorTurret", UnlockFactory);
-    AP_RegisterTerranUnit(57, "AP_UnlockPlanetaryFortress", UnlockEngineeringBay);
-    AP_RegisterTerranUnit(58, "AP_UnlockPerditionTurret", UnlockEngineeringBay);
+    AP_RegisterTerranUnit(57, "AP_UnlockPlanetaryFortress", UnlockBarracksAndEngineeringBay);
+    AP_RegisterTerranUnit(58, "AP_UnlockPerditionTurret", UnlockBarracksAndEngineeringBay);
 }
 
 // Terran Item Unlock Functions
@@ -509,7 +513,7 @@ static void TerranInfantryWeaponFunc (int player, int level) {
         index += 1;
         modifier = -1;
     }
-    AP_HandleTerranUpgrade(player, level , index, modifier);
+    AP_HandleTerranUpgrade(player, level, index, modifier);
 }
 
 static void TerranInfantryArmorFunc (int player, int level) {
@@ -582,6 +586,7 @@ static void RegisterTerranItems() {
     AP_RegisterTerranItem(19, "AP_MagrailMunitionsMarine");
     AP_RegisterTerranItem(20, "AP_FastBuildMarine");
     AP_RegisterTerranItem(242, "AP_SuperStimpackMarine"); // Med Pack
+    AP_RegisterTerranItem(306, "AP_MarineU238Shells");
 
     // Medic
     AP_RegisterTerranItem(8, "AP_AdvancedMedicTraining");
@@ -659,7 +664,7 @@ static void RegisterTerranItems() {
     // ********************** //
 
     // Hellion
-    AP_RegisterTerranItem(38, "AP_TwinLinkedFlameThrowers");
+    AP_RegisterTerranItem(38, "AP_HellbatHellArmor");
     AP_RegisterTerranItemFunc(53, "AP_HellbatAspect", UnlockFactory);
     AP_RegisterTerranItem(54, "AP_MultiTaskMAFServosHellion"); // Smart Servos
     AP_RegisterTerranItem(55, "AP_FastBuildHellion");
@@ -702,7 +707,7 @@ static void RegisterTerranItems() {
     AP_RegisterTerranItemFunc(44, "AP_ResourceEfficiencySiegeTank", SelfSufficientFix);
     AP_RegisterTerranItem(66, "AP_HoverSiegeTank"); // Jump Jets
     AP_RegisterTerranItem(67, "AP_SiegeSpiderMines");
-    AP_RegisterTerranItem(68, "AP_MultiTaskMAFServosSiegeTank"); // Smart Servos
+    AP_RegisterTerranItem(68, "AP_SiegeTankSmartServos"); // Smart Servos
     AP_RegisterTerranItemFunc(69, "AP_SiegeTankSiegeModeProgressiveRangeIncease", GraduatingRangeFunc); // Typo intended for now
     AP_RegisterTerranItem(70, "AP_LaserTargetingSystemSiegeTank");
     AP_RegisterTerranItem(71, "AP_RaynorImprovedSiegeMode"); // Advanced Siege Tech
@@ -711,6 +716,7 @@ static void RegisterTerranItems() {
     AP_RegisterTerranItem(88, "AP_SiegeTankEnhancedCombustionEngines"); // All-Terrain Treads
     AP_RegisterTerranItem(104, "AP_MaelstromRounds");
     AP_RegisterTerranItem(105, "AP_SiegeTankShapedBlast");
+    AP_RegisterTerranItem(307, "AP_SiegeTankServoCoolant");
 
     // Thor
     AP_RegisterTerranItem(91, "AP_ThorRapidReload");
@@ -984,7 +990,7 @@ static void RegisterTerranItems() {
     AP_RegisterTerranItem(192, "AP_AutoHarvester");
 
     // Tech Reactor
-    AP_RegisterTerranItem(194 , "AP_TechReactor");
+    AP_RegisterTerranItem(194, "AP_TechReactor");
 
     // ********************** //
     // *        Nova        * //
@@ -1041,7 +1047,7 @@ static void RegisterTerranItems() {
     AP_RegisterTerranItemFunc(198, "AP_CellularReactors", CellularReactorFunc);
     AP_RegisterTerranItem(201, "AP_TerranBuildingArmor");
     AP_RegisterTerranItem(202, "AP_HiSecAutoTracking");
-    AP_RegisterTerranItemFunc(203, "AP_SwannCommanderVehicleWeaponRange ", AdvancedOpticsFunc);
+    AP_RegisterTerranItemFunc(203, "AP_SwannCommanderVehicleWeaponRange", AdvancedOpticsFunc);
     AP_RegisterTerranItem(205, "AP_MechanicalKnowHow");
     AP_RegisterTerranItem(206, "AP_MercenaryMunitions");
     AP_RegisterTerranItem(214, "AP_JuggernautThrusters");
@@ -1154,17 +1160,17 @@ static void UnlockNydusNetwork (int player) {
 
 static void UnlockMercSC2(int player) {
     TechTreeUpgradeAddLevel(player, "AP_UnlockPredatorNest", 1);
-    TechTreeUpgradeAddLevel(player, "AP_ZergMercCompoundSC2" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_ZergMercCompoundSC2", 1);
 }
 
 static void UnlockMercBroodWar(int player) {
     TechTreeUpgradeAddLevel(player, "AP_UnlockPredatorNest", 1);
-    TechTreeUpgradeAddLevel(player, "AP_ZergMercCompoundBroodWar" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_ZergMercCompoundBroodWar", 1);
 }
 
 static void UnlockMercInfested(int player) {
     TechTreeUpgradeAddLevel(player, "AP_UnlockPredatorNest", 1);
-    TechTreeUpgradeAddLevel(player, "AP_ZergMercCompoundInfested" , 1);
+    TechTreeUpgradeAddLevel(player, "AP_ZergMercCompoundInfested", 1);
 }
 
 // Zerg Unit Unlock Functions
@@ -1494,6 +1500,8 @@ static void RegisterZergItems() {
     // Infestor
     AP_RegisterZergItem(66, "AP_InfestorInfestedTerran");
     AP_RegisterZergItem(67, "AP_InfestorMicrobialShroud");
+    AP_RegisterZergItem(213, "AP_InfestorConsume");
+    AP_RegisterZergItem(214, "AP_InfestorNeuralParasite");
 
     // Ultralisk
     AP_RegisterZergItem(18, "AP_HotSUltraliskBurrowCharge");
@@ -2223,6 +2231,7 @@ static void RegisterProtossItems() {
     // Colossus
     AP_RegisterProtossItem(50, "AP_ColossusRapidIgnition"); // Pacification Protocols
     AP_RegisterProtossItem(191, "AP_ColossusFireLance");
+    AP_RegisterProtossItem(283, "AP_ColossusExtendedThermalLance");
 
     // Wrathwalker
     AP_RegisterProtossItem(51, "AP_AlarakColossusChargedBlastChargeTime");
