@@ -2962,6 +2962,44 @@ void libABFE498B_gt_AP_Triggers_Debug_openVictoryScreen_Init () {
 }
 
 //--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_speed
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_speed_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    fixed lv_speedfactor;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    lv_speedfactor = StringToFixed(StringWord(EventChatMessage(false), 2));
+    if ((lv_speedfactor <= 0.0)) {
+        lv_speedfactor = 1.4;
+    }
+
+    if ((lv_speedfactor == 1.4)) {
+        TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_E1560F00"), true);
+    }
+    else {
+        TextExpressionSetToken("Param/Expression/lib_ABFE498B_087127C2", "A", FixedToText(lv_speedfactor, 2));
+        TextExpressionSetToken("Param/Expression/lib_ABFE498B_087127C2", "B", FixedToText((lv_speedfactor / 1.4), 2));
+        TriggerDebugOutput(1, TextExpressionAssemble("Param/Expression/lib_ABFE498B_087127C2"), true);
+    }
+    ConsoleCommand(("speed " + FixedToString(lv_speedfactor, c_fixedPrecisionAny)), true, true);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_speed_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_speed = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_speed_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_speed, c_playerAny, "-speed", false);
+}
+
+//--------------------------------------------------------------------------------------------------
 // Trigger: AP_Triggers_Debug_god
 //--------------------------------------------------------------------------------------------------
 bool libABFE498B_gt_AP_Triggers_Debug_god_Func (bool testConds, bool runActions) {
@@ -4546,6 +4584,7 @@ void libABFE498B_InitTriggers () {
     libABFE498B_gt_AP_Triggers_Debug_grantTech_Init();
     libABFE498B_gt_AP_Triggers_Debug_printMapPath_Init();
     libABFE498B_gt_AP_Triggers_Debug_openVictoryScreen_Init();
+    libABFE498B_gt_AP_Triggers_Debug_speed_Init();
     libABFE498B_gt_AP_Triggers_Debug_god_Init();
     libABFE498B_gt_AP_Triggers_Debug_gimme_Init();
     libABFE498B_gt_AP_Triggers_Debug_food_Init();
