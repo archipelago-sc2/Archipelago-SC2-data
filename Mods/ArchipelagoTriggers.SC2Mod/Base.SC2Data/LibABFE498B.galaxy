@@ -3197,15 +3197,55 @@ void libABFE498B_gt_AP_Triggers_Debug_upgrade_Init () {
 }
 
 //--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_effect
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_effect_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    string lv_type;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_type = StringWord(EventChatMessage(false), 2);
+
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_40E320F5"), true);
+    if ((lv_type == "")) {
+        lv_type = "NukeDamage";
+    }
+
+    PlayerCreateEffectPoint(EventPlayer(), (lv_type), CameraGetTarget(EventPlayer()));
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_effect_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_effect = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_effect_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_effect, c_playerAny, "-effect", false);
+}
+
+//--------------------------------------------------------------------------------------------------
 // Trigger: AP_Triggers_Debug_makeunit
 //--------------------------------------------------------------------------------------------------
 bool libABFE498B_gt_AP_Triggers_Debug_makeunit_Func (bool testConds, bool runActions) {
     // Variable Declarations
     int lv_player;
     int lv_count;
+    string lv_type;
 
     // Automatic Variable Declarations
     // Variable Initialization
+    lv_type = StringWord(EventChatMessage(false), 2);
 
     // Conditions
     if (testConds) {
@@ -3223,7 +3263,11 @@ bool libABFE498B_gt_AP_Triggers_Debug_makeunit_Func (bool testConds, bool runAct
     TechTreeUpgradeAddLevel(EventPlayer(), (StringWord(EventChatMessage(false), 2)), 1);
     lv_count = MaxI(StringToInt(StringWord(EventChatMessage(false), 3)), 1);
     lv_player = MinI(MaxI(StringToInt(StringWord(EventChatMessage(false), 4)), 1), 16);
-    UnitCreate(lv_count, (StringWord(EventChatMessage(false), 2)), 0, lv_player, CameraGetTarget(EventPlayer()), 270.0);
+    if ((lv_type == "")) {
+        lv_type = "AP_Marine";
+    }
+
+    UnitCreate(lv_count, (lv_type), 0, lv_player, CameraGetTarget(EventPlayer()), 270.0);
     return true;
 }
 
@@ -4592,6 +4636,7 @@ void libABFE498B_InitTriggers () {
     libABFE498B_gt_AP_Triggers_Debug_showmap_Init();
     libABFE498B_gt_AP_Triggers_Debug_fastbuild_Init();
     libABFE498B_gt_AP_Triggers_Debug_upgrade_Init();
+    libABFE498B_gt_AP_Triggers_Debug_effect_Init();
     libABFE498B_gt_AP_Triggers_Debug_makeunit_Init();
     libABFE498B_gt_AP_Triggers_Debug_makeHero_Init();
     libABFE498B_gt_AP_Triggers_Debug_reviveHeroes_Init();
