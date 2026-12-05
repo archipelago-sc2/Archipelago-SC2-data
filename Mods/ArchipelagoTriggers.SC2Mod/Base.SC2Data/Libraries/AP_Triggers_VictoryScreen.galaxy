@@ -255,15 +255,15 @@ static void AdjustGameMenu(bool gameOver) {
     // UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogEndGameButton, false);
     // UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogExitButton, false);
     // UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogQuitButton, false);
-    // quit buttons cannot be hidden unfortunately
+    // quit buttons are hidden with some layout dark magic
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogRestartButton, false);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogLoadReplayButton, false);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogRestartDifficultyPulldown, false);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogGenericButton1, true);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogGenericButton2, true);
-    t = StringToText("<c val=\"FFFFFF\">C</c>lose Starcraft II");
+    t = StringToText("<c val=\"FFFFFF\">Q</c>uit");
     UISetGameMenuItemText(UserGroup, c_gameMenuDialogGenericButton1, t);
-    t = StringExternalHotkey("MenuButton/Hotkey/CloseSCII");
+    t = StringExternalHotkey("MenuButton/Hotkey/Quit");
     UISetGameMenuItemShortcut(UserGroup, c_gameMenuDialogGenericButton1, t);
     t = StringToText("<c val=\"FFFFFF\">R</c>estart");
     UISetGameMenuItemText(UserGroup, c_gameMenuDialogGenericButton2, t);
@@ -338,6 +338,7 @@ bool AP_VictoryScreen_triggerOnButtonPressedFunc (bool testConds, bool runAction
     }
     if (EventDialogControl() == ButtonLoad) {
         UIShowStandardMenu(UserGroup);
+        // Layout will click the Load button
     }
     for (i = 0; i < NEXT_MAX_COUNT; i += 1) {
         if (EventDialogControl() == ButtonNextMission[i]) {
