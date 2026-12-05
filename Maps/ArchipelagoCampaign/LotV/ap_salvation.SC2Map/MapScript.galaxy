@@ -1,9 +1,9 @@
 //==================================================================================================
-// 
+//
 // Generated Map Script
-// 
+//
 // Name:   Salvation
-// 
+//
 //==================================================================================================
 include "TriggerLibs/NativeLib"
 include "TriggerLibs/LibertyLib"
@@ -715,7 +715,7 @@ void gf_EnableDisableSpearTier (bool lp_enableDisable, string lp_powerSlot) {
     // Implementation
     autoB586D847_ai = 1;
     autoB586D847_ae = UserDataInstanceCount("CampaignPerk")+1;
-    while (autoB586D847_ai < autoB586D847_ae) {    
+    while (autoB586D847_ai < autoB586D847_ae) {
         lv_indexPower = UserDataInstance("CampaignPerk", autoB586D847_ai);
         autoB586D847_ai = autoB586D847_ai+1;
         if( libVoiC_gf_PC_PerkGroupOfPerk(lv_indexPower) == lp_powerSlot ) {
@@ -723,7 +723,7 @@ void gf_EnableDisableSpearTier (bool lp_enableDisable, string lp_powerSlot) {
                 libVoiC_gf_EnableDisableSpearofAdunAbility(lp_enableDisable, lv_indexPower);
             }
 
-        }    
+        }
     }
 }
 
@@ -6386,7 +6386,7 @@ bool gt_Victory_Func (bool testConds, bool runActions) {
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/07D8DB2B"), TextExpressionAssemble("Param/Expression/720A81E0"));
     TextExpressionSetToken("Param/Expression/F7A1EAD8", "A", IntToText(gv_alliedNexusesLost));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/17A7F50A"), TextExpressionAssemble("Param/Expression/F7A1EAD8"));
-    GameOver(gv_pLAYER_01_USER, c_gameOverVictory, false, false);
+    AP_VictoryScreenOpen();
     return true;
 }
 

@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <Frame type="Label" name="LocationTemplate">
+        <Height val="30"/>
+        <Text val="Victory"/>
+        <Style val="StandardListItemSubtitle_Large_Equipped_Selected"/>
+        <Color val="ffffff"/>
+        <Frame type="Image" name="CheckboxEmpty">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Min" offset="-10"/>
+            <Height val="25"/>
+            <Width val="25"/>
+            <Texture val="Assets\Textures\ui_objectives_checkbox_completed.dds"/>
+            <Unclipped val="true"/>
+        </Frame>
+        <Frame type="Image" name="CheckboxFill">
+            <Anchor side="Top" relative="$parent/CheckboxEmpty" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/CheckboxEmpty" pos="Mid" offset="0"/>
+            <Anchor side="Left" relative="$parent/CheckboxEmpty" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent/CheckboxEmpty" pos="Mid" offset="0"/>
+            <Height val="40"/>
+            <Width val="40"/>
+            <Texture val="Assets\Textures\ui_objectives_checkbox_failed.dds"/>
+            <Unclipped val="true"/>
+        </Frame>
+        <Frame type="Image" name="CheckboxFillAnim">
+            <RenderPriority val="513"/>
+            <Anchor side="Top" relative="$parent/CheckboxEmpty" pos="Mid" offset="0"/>
+            <Anchor side="Bottom" relative="$parent/CheckboxEmpty" pos="Mid" offset="0"/>
+            <Anchor side="Left" relative="$parent/CheckboxEmpty" pos="Mid" offset="0"/>
+            <Anchor side="Right" relative="$parent/CheckboxEmpty" pos="Mid" offset="0"/>
+            <Height val="50"/>
+            <Width val="50"/>
+            <Texture val="Assets\Textures\ui_glue_checkboxmark_terran.dds"/>
+            <Unclipped val="true"/>
+            <Visible val="False"/>
+            <Animation name="FadeIn">
+                <Event event="OnShown" action="Reset"/>
+                <Event event="OnShown" action="Play"/>
+                <Controller type="Fade" end="Pause">
+                    <Key type="Curve" time="0" value="0" out="Slow"/>
+                    <Key type="Curve" time="0.25" value="255" in="Slow" out="Slow"/>
+                    <Key type="Curve" time="0.5" value="0" in="Slow"/>
+                </Controller>
+            </Animation>
+        </Frame>
+    </Frame>
+    <Frame type="Button" name="VictoryScreenButtonTemplate" template="StandardTemplates/StandardButtonTemplate">
+        <Height val="75"/>
+        <Frame type="Image" name="NormalImage">
+            <Texture val="@@UI/StandardPulldown"/>
+        </Frame>
+        <Frame type="Image" name="HoverImage">
+            <Texture val="@@UI/StandardPulldownHover"/>
+        </Frame>
+    </Frame>
+    <Frame type="Button" name="NextMissionButtonTemplate" template="VictoryScreen/VictoryScreenButtonTemplate">
+        <Height val="100"/>
+        <Width val="500"/>
+        <Tooltip val="Start the next mission."/>
+    </Frame>
+    <Frame type="Label" name="StatTemplate">
+        <Style val="StandardListItemSubtitle_Large_Equipped_Selected"/>
+        <Color val="ffffff"/>
+        <Width val="450"/>
+        <Frame type="Label" name="Value">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="300"/>
+            <Text val="286"/>
+            <Style val="StandardListItemSubtitle_Large_Equipped_Selected"/>
+            <Color val="ffffff"/>
+        </Frame>
+    </Frame>
+    <Frame type="Frame" name="GameUI/UIContainer" file="GameUI">
+        <Frame type="Frame" name="AP_VictoryScreen">
+            <Handle val="AP_VictoryScreen"/>
+            <Visible val="false"/>
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <RenderPriority val="510"/>
+            <Animation name="FadeIn">
+                <Event event="OnShown" action="Reset"/>
+                <Event event="OnShown" action="Play"/>
+                <Controller type="Fade" end="Pause">
+                    <Key type="Curve" time="0" value="0" out="Slow"/>
+                    <Key type="Curve" time="0.25" value="255" in="Slow"/>
+                </Controller>
+            </Animation>
+            <Frame type="Image" name="Blackground">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Color val="000000"/>
+                <RenderPriority val="300"/>
+            </Frame>
+            <Frame type="Image" name="Background">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                <Texture val="Assets\Textures\ui_multiplayerload_avatarborder_gold.dds"/>
+                <TextureType val="NineSlice"/>
+            </Frame>
+            <Frame type="Image" name="TopLeft">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="-20"/>
+                <Width val="1136"/>
+                <Height val="588"/>
+                <Texture val="Assets\Textures\ui_battlenet_glue_campaign_purchase_logo_campaigncollection.dds"/>
+                <TextureType val="Normal"/>
+            </Frame>
+            <Frame type="Image" name="SC2Logo">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="100"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="100"/>
+                <Texture val="Assets\Textures\ui_battlenet_glues_home_logo_sc.dds"/>
+                <Width val="460"/>
+                <Height val="200"/>
+                <TextureType val="Normal"/>
+            </Frame>
+            <Frame type="Image" name="SC2LogoII">
+                <Anchor side="Top" relative="$parent/SC2Logo" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent/SC2Logo" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/SC2Logo" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent/SC2Logo" pos="Max" offset="0"/>
+                <Texture val="Assets\Textures\ui_battlenet_glues_home_logo_sc_ii.dds"/>
+                <TextureType val="Normal"/>
+                <RenderPriority val="511"/>
+            </Frame>
+            <Frame type="Image" name="ArchipelagoLogo">
+                <Anchor side="Top" relative="$parent/SC2Logo" pos="Max" offset="0"/>
+                <Anchor side="Right" relative="$parent/SC2Logo" pos="Mid" offset="0"/>
+                <Anchor side="Left" relative="$parent/SC2Logo" pos="Mid" offset="0"/>
+                <Width val="500"/>
+                <Height val="100"/>
+                <Texture val="AP\Assets\Textures\Archipelago-logo.png"/>
+            </Frame>
+            <Frame type="Button" name="NextMissionButton1" template="VictoryScreen/NextMissionButtonTemplate">
+                <Anchor side="Top" relative="$parent" pos="Min" offset="20"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-20"/>
+            </Frame>
+            <Frame type="Button" name="NextMissionButton2" template="VictoryScreen/NextMissionButtonTemplate">
+                <Anchor side="Top" relative="$parent/NextMissionButton1" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/NextMissionButton1" pos="Min" offset="0"/>
+            </Frame>
+            <Frame type="Button" name="NextMissionButton3" template="VictoryScreen/NextMissionButtonTemplate">
+                <Anchor side="Top" relative="$parent/NextMissionButton2" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/NextMissionButton1" pos="Min" offset="0"/>
+            </Frame>
+            <Frame type="Button" name="NextMissionButton4" template="VictoryScreen/NextMissionButtonTemplate">
+                <Anchor side="Top" relative="$parent/NextMissionButton3" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/NextMissionButton1" pos="Min" offset="0"/>
+            </Frame>
+            <Frame type="Button" name="NextMissionButton5" template="VictoryScreen/NextMissionButtonTemplate">
+                <Anchor side="Top" relative="$parent/NextMissionButton4" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/NextMissionButton1" pos="Min" offset="0"/>
+            </Frame>
+            <Frame type="Button" name="NextMissionButton6" template="VictoryScreen/NextMissionButtonTemplate">
+                <Anchor side="Top" relative="$parent/NextMissionButton5" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/NextMissionButton1" pos="Min" offset="0"/>
+            </Frame>
+            <Frame type="Button" name="NextMissionButton7" template="VictoryScreen/NextMissionButtonTemplate">
+                <Anchor side="Top" relative="$parent/NextMissionButton6" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/NextMissionButton1" pos="Min" offset="0"/>
+            </Frame>
+            <Frame type="Button" name="NextMissionButton8" template="VictoryScreen/NextMissionButtonTemplate">
+                <Anchor side="Top" relative="$parent/NextMissionButton7" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/NextMissionButton1" pos="Min" offset="0"/>
+            </Frame>
+            <Frame type="Button" name="NextMissionButton9" template="VictoryScreen/NextMissionButtonTemplate">
+                <Anchor side="Top" relative="$parent/NextMissionButton8" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/NextMissionButton1" pos="Min" offset="0"/>
+            </Frame>
+            <Frame type="Button" name="NextMissionButton10" template="VictoryScreen/NextMissionButtonTemplate">
+                <Anchor side="Top" relative="$parent/NextMissionButton9" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/NextMissionButton1" pos="Min" offset="0"/>
+            </Frame>
+            <Frame type="Frame" name="LocationContainer">
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-50"/>
+                <Anchor side="Left" relative="$parent" pos="Min" offset="50"/>
+                <Width val="700"/>
+                <Height val="550"/>
+                <Frame type="Image" name="LocationBackground">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                    <Texture val="Assets\Textures\ui_techpurchasebutton_disabled.dds"/>
+                    <TextureType val="NineSlice"/>
+                </Frame>
+                <Frame type="Label" name="LocationTitle">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="50"/>
+                    <Height val="75"/>
+                    <Width val="200"/>
+                    <Text val="Locations"/>
+                    <Style val="TutorialMenuTitle"/>
+                    <Color val="ffffff"/>
+                </Frame>
+                <Frame type="Label" name="Location0" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/LocationTitle" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/LocationTitle" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location1" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location0" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location0" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location2" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location1" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location1" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location3" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location2" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location2" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location4" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location3" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location3" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location5" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location4" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location4" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location6" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location5" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location5" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location7" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location6" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location6" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location8" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location7" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location7" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location9" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location8" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location8" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location10" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location9" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location9" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location11" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location10" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location10" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location12" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location11" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location11" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location13" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location12" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location12" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location14" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location13" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location13" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location15" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location14" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location14" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location16" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location15" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location15" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location17" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location16" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location16" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location18" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location17" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location17" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location19" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location18" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location18" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location20" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location19" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location19" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location21" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location20" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location20" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location22" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location21" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location21" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location23" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location22" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location22" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location24" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location23" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location23" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location25" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location24" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location24" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location26" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location25" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location25" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location27" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location26" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location26" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Location28" template="VictoryScreen/LocationTemplate">
+                    <Anchor side="Top" relative="$parent/Location27" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent/Location27" pos="Min" offset="0"/>
+                </Frame>
+            </Frame>
+            <Frame type="Button" name="QuitButton" template="VictoryScreen/VictoryScreenButtonTemplate">
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-30"/>
+                <Anchor side="Right" relative="$parent/NextMissionButton1" pos="Min" offset="-50"/>
+                <Width val="200"/>
+                <Text val="Quit"/>
+                <Tooltip val="Close Starcraft II immediately&lt;n/&gt;and return to Desktop."/>
+            </Frame>
+            <Frame type="Button" name="RestartButton" template="VictoryScreen/VictoryScreenButtonTemplate">
+                <Anchor side="Top" relative="$parent/QuitButton" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent/QuitButton" pos="Min" offset="0"/>
+                <Width val="300"/>
+                <Text val="Restart Mission"/>
+                <Tooltip val="Start the current mission again."/>
+            </Frame>
+            <Frame type="Button" name="LoadButton" template="VictoryScreen/VictoryScreenButtonTemplate">
+                <Anchor side="Top" relative="$parent/RestartButton" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent/RestartButton" pos="Min" offset="0"/>
+                <Width val="200"/>
+                <Text val="Load Save"/>
+                <Tooltip val="Load a saved game."/>
+                <Animation name="LoadMenu">
+                    <Event event="OnClick" frame="$this" action="Reset,Play"/>
+                    <Controller type="Event" frame="$GameUI_MenuBar/MenuButton" end="Pause">
+                        <Key type="Event" time="0" event="ControlClickRequest"/>
+                    </Controller>
+                    <Controller type="Event" frame="$layer/$parent/GameMenuDialogTemplate/MainPanel/LoadButton/Button" end="Pause">
+                        <Key type="Event" time="0" event="ControlClickRequest"/>
+                    </Controller>
+                </Animation>
+            </Frame>
+            <Animation name="F10Menu">
+                <Event event="OnShown" frame="$layer/$parent/GameMenuDialogTemplate/MainPanel" action="Reset,Play"/>
+                <Controller type="Property" frame="$layer/$parent/GameMenuDialogTemplate/MainPanel/QuitButton" property="Visible" end="Pause">
+                    <Key type="Property" time="0.001" value="False"/>
+                </Controller>
+            </Animation>
+            <Frame type="Frame" name="StatisticsContainer">
+                <Anchor side="Bottom" relative="$parent/RestartButton" pos="Min" offset="-30"/>
+                <Anchor side="Left" relative="$parent/RestartButton" pos="Min" offset="0"/>
+                <Width val="500"/>
+                <Height val="300"/>
+                <Frame type="Image" name="Background">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+                    <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+                    <Texture val="Assets\Textures\ui_leaderpanel_buttonhover_zerg.dds"/>
+                    <TextureType val="NineSlice"/>
+                </Frame>
+                <Frame type="Label" name="Stat0" template="VictoryScreen/StatTemplate">
+                    <Anchor side="Top" relative="$parent" pos="Min" offset="40"/>
+                    <Anchor side="Left" relative="$parent" pos="Min" offset="30"/>
+                </Frame>
+                <Frame type="Label" name="Stat1" template="VictoryScreen/StatTemplate">
+                    <Anchor side="Top" relative="$parent/Stat0" pos="Max" offset="20"/>
+                    <Anchor side="Left" relative="$parent/Stat0" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Stat3" template="VictoryScreen/StatTemplate">
+                    <!-- anchored to bottom, irregular order intentional -->
+                    <Anchor side="Bottom" relative="$parent" pos="Max" offset="-40"/>
+                    <Anchor side="Left" relative="$parent/Stat1" pos="Min" offset="0"/>
+                </Frame>
+                <Frame type="Label" name="Stat2" template="VictoryScreen/StatTemplate">
+                    <Anchor side="Bottom" relative="$parent/Stat3" pos="Min" offset="-20"/>
+                    <Anchor side="Left" relative="$parent/Stat3" pos="Min" offset="0"/>
+                </Frame>
+            </Frame>
+            <Frame type="Label" name="VictoryLabel">
+                <Anchor side="Bottom" relative="$parent/StatisticsContainer" pos="Min" offset="-100"/>
+                <Anchor side="Left" relative="$parent/StatisticsContainer" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent/StatisticsContainer" pos="Max" offset="0"/>
+                <Text val="Victory!"/>
+                <Style val="VictoryPanelVictory"/>
+                <Color val="ffffff"/>
+            </Frame>
+            <Frame type="Image" name="VictoryImage">
+                <Anchor side="Top" relative="$parent/VictoryLabel" pos="Min" offset="0"/>
+                <Anchor side="Bottom" relative="$parent/VictoryLabel" pos="Max" offset="0"/>
+                <Anchor side="Left" relative="$parent/VictoryLabel" pos="Min" offset="0"/>
+                <Anchor side="Right" relative="$parent/VictoryLabel" pos="Max" offset="0"/>
+                <Width val="392"/>
+                <Height val="159"/>
+                <Texture val="@@UI/InGameFrameRaceImage"/>
+                <RenderPriority val="510"/>
+            </Frame>
+            <Frame type="Label" name="InfoLabel">
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-50"/>
+                <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
+                <Height val="100"/>
+                <Width val="480"/>
+                <Style val="StandardListItemSubtitle_Large_Equipped_Selected"/>
+                <Text val="While this screen is open, you can also start a new mission directly from the AP client."/>
+                <Color val="ffffff"/>
+            </Frame>
+        </Frame>
+        <Frame type="Frame" name="ConfirmNextMission" template="StandardDialog/ConfirmationDialogTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Visible val="false"/>
+            <Frame type="Label" name="TitleLabel">
+                <Text val="Confirm Next Map&#xA;"/>
+            </Frame>
+            <Frame type="Label" name="MessageLabel">
+                <Text val="Start next mission?"/>
+            </Frame>
+            <Frame type="Button" name="Button">
+                <Shortcut val="Enter"/>
+            </Frame>
+            <Frame type="Button" name="SecondButton">
+                <Shortcut val="Escape"/>
+            </Frame>
+        </Frame>
+        <Frame type="Frame" name="ConfirmRestart" template="StandardDialog/ConfirmationDialogTemplate">
+            <Anchor side="Top" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Bottom" relative="$parent" pos="Max" offset="0"/>
+            <Anchor side="Left" relative="$parent" pos="Min" offset="0"/>
+            <Anchor side="Right" relative="$parent" pos="Max" offset="0"/>
+            <Visible val="false"/>
+            <Frame type="Label" name="TitleLabel">
+                <Text val="Confirm Restart&#xA;"/>
+            </Frame>
+            <Frame type="Label" name="MessageLabel">
+                <Text val="Are you sure you want to restart this mission?"/>
+            </Frame>
+            <Frame type="Button" name="Button">
+                <Shortcut val="Enter"/>
+            </Frame>
+            <Frame type="Button" name="SecondButton">
+                <Shortcut val="Escape"/>
+            </Frame>
+        </Frame>
+    </Frame>
+</Desc>
