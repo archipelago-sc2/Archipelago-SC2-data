@@ -38,6 +38,11 @@ static void VisibilityToggle(bool visible) {
     DialogControlSetVisible(ButtonToggleOn, user, visible != true);
 }
 
+void AP_MutatorUI_showHide(bool visible, bool hideButton) {
+    DialogControlSetVisible(FrameMain, user, !hideButton);
+    VisibilityToggle(visible);
+}
+
 static void UISetSlot(int mutator, int slot) {
     int dialogItemIconBackground;
     int dialogItemIcon;
