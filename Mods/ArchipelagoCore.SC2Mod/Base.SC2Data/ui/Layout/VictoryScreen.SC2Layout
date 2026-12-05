@@ -339,8 +339,11 @@
                 <Tooltip val="Load a saved game."/>
                 <Animation name="LoadMenu">
                     <Event event="OnClick" frame="$this" action="Reset,Play"/>
+                    <Controller type="Event" frame="$GameUI_MenuBar/MenuButton" end="Pause">
+                        <Key type="Event" time="0" event="ControlClickRequest"/>
+                    </Controller>
                     <Controller type="Event" frame="$layer/$parent/GameMenuDialogTemplate/MainPanel/LoadButton/Button" end="Pause">
-                        <Key type="Event" time="0.0625" event="ControlClickRequest"/>
+                        <Key type="Event" time="0" event="ControlClickRequest"/>
                     </Controller>
                 </Animation>
             </Frame>
@@ -400,7 +403,7 @@
                 <RenderPriority val="510"/>
             </Frame>
             <Frame type="Label" name="InfoLabel">
-                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-30"/>
+                <Anchor side="Bottom" relative="$parent" pos="Max" offset="-50"/>
                 <Anchor side="Right" relative="$parent" pos="Max" offset="-30"/>
                 <Height val="100"/>
                 <Width val="480"/>
