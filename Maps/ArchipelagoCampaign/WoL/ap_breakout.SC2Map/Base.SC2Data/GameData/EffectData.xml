@@ -18,4 +18,92 @@
         <InitialDelay value="8"/>
         <ExpireDelay value="8"/>
     </CEffectCreatePersistent>
+    <CEffectApplyBehavior id="AP_PrologueVoidArmorAB">
+        <EditorCategories value="Race:Protoss"/>
+        <Behavior value="AP_PrologueVoidArmor"/>
+    </CEffectApplyBehavior>
+    <CEffectEnumArea id="AP_PrologueVoidArmorSearch">
+        <EditorCategories value="Race:Protoss"/>
+        <SearchFilters value="-;Neutral,Enemy,Structure,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <AreaArray Radius="8" Effect="AP_PrologueVoidArmorSet"/>
+    </CEffectEnumArea>
+    <CEffectModifyUnit id="AP_PrologueVoidArmorMiniboost">
+        <EditorCategories value="Race:Protoss"/>
+        <VitalArray index="Shields">
+            <Change value="0.5"/>
+        </VitalArray>
+    </CEffectModifyUnit>
+    <CEffectSet id="AP_PrologueVoidArmorSet">
+        <EffectArray value="AP_PrologueVoidArmorMiniboost"/>
+        <EffectArray value="AP_PrologueVoidArmorAB"/>
+    </CEffectSet>
+    <CEffectSet id="AP_ShadowBlade">
+        <EffectArray value="AP_ShadowBladeCP"/>
+        <EffectArray value="AP_ShadowBladeAB"/>
+        <EffectArray value="AP_ShadowBladeTeleport"/>
+        <EffectArray value="AP_ShadowBladeDamage"/>
+    </CEffectSet>
+    <CEffectTeleport id="AP_ShadowBladeTeleport">
+        <EditorCategories value=""/>
+        <WhichUnit Value="Caster"/>
+        <TargetLocation Value="TargetUnit"/>
+    </CEffectTeleport>
+    <CEffectTeleport id="AP_ShadowBladeTeleportBack">
+        <WhichUnit Value="Caster"/>
+        <TargetLocation Value="TargetPoint"/>
+    </CEffectTeleport>
+    <CEffectCreatePersistent id="AP_ShadowBladeCP">
+        <WhichLocation Value="SourcePoint"/>
+        <PeriodCount value="1"/>
+        <PeriodicEffectArray value="AP_ShadowBladeTeleportBack"/>
+        <PeriodicPeriodArray value="0.25"/>
+    </CEffectCreatePersistent>
+    <CEffectDamage id="AP_ShadowBladeDamage">
+        <ImpactLocation Value="TargetUnit"/>
+        <Amount value="150"/>
+        <AreaArray Radius="0.75" Fraction="0.5"/>
+        <AreaArray Radius="1.5" Fraction="0.25"/>
+        <SearchFilters value="-;Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <ResponseFlags index="Acquire" value="1"/>
+        <ResponseFlags index="Flee" value="1"/>
+        <ExcludeArray Value="Target"/>
+    </CEffectDamage>
+    <CEffectApplyBehavior id="AP_ShadowBladeAB">
+        <WhichUnit Value="Caster"/>
+        <Behavior value="AP_ShadowBlade"/>
+    </CEffectApplyBehavior>
+    <CEffectCreatePersistent id="AP_ZeratulOrbitalStrike">
+        <EditorCategories value=""/>
+        <Flags index="Channeled" value="1"/>
+        <PeriodCount value="1"/>
+        <PeriodicEffectArray value="AP_ZeratulOrbitalStrikeDelayImpact"/>
+        <PeriodicPeriodArray value="5"/>
+        <RevealRadius value="8"/>
+        <RevealFlags index="Unfog" value="1"/>
+    </CEffectCreatePersistent>
+    <CEffectDamage id="AP_ZeratulOrbitalStrikeDamage">
+        <EditorCategories value=""/>
+        <AINotifyFlags index="HurtFriend" value="1"/>
+        <AINotifyFlags index="HurtEnemy" value="1"/>
+        <ResponseFlags index="Acquire" value="1"/>
+        <ResponseFlags index="Flee" value="1"/>
+        <AttributeBonus index="Structure" value="200"/>
+        <Amount value="750"/>
+        <AreaArray Radius="4" Fraction="1"/>
+        <AreaArray Radius="6" Fraction="0.5"/>
+        <AreaArray Radius="8" Fraction="0.25"/>
+        <SearchFilters value="-;Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <SearchFlags index="CallForHelp" value="1"/>
+        <SearchFlags index="SameCliff" value="0"/>
+        <Death value="Blast"/>
+    </CEffectDamage>
+    <CEffectCreatePersistent id="AP_ZeratulOrbitalStrikeDelayImpact">
+        <EditorCategories value=""/>
+        <ExpireDelay value="8"/>
+        <PeriodCount value="1"/>
+        <PeriodicEffectArray value="AP_ZeratulOrbitalStrikeDamage"/>
+        <PeriodicPeriodArray value="1"/>
+        <RevealRadius value="8"/>
+        <RevealFlags index="Unfog" value="1"/>
+    </CEffectCreatePersistent>
 </Catalog>

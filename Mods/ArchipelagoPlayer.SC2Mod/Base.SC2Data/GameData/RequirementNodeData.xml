@@ -23,14 +23,27 @@
         <Flags index="TechTreeCheat" value="0"/>
         <Count Link="AP_MarineMengskProdigalSon" State="CompleteOnly"/>
     </CRequirementCountUpgrade>
-    <CRequirementCountUpgrade id="AP_CountUpgradeMarineMengskSpiderMineLobCompleteOnly">
+    <CRequirementCountUpgrade id="AP_CountUpgradeMarineMengskRegalWeaponryCompleteOnly">
         <Flags index="TechTreeCheat" value="0"/>
-        <Count Link="AP_MarineMengskSpiderMineLob" State="CompleteOnly"/>
+        <Count Link="AP_MarineMengskRegalWeaponry" State="CompleteOnly"/>
     </CRequirementCountUpgrade>
-    <CRequirementCountUpgrade id="AP_CountUpgradeMarineMengskBuildABoomCompleteOnly">
+    <CRequirementCountUpgrade id="AP_CountUpgradeMarineMengskTheGoodStuffCompleteOnly">
         <Flags index="TechTreeCheat" value="0"/>
-        <Count Link="AP_MarineMengskBuildABoom" State="CompleteOnly"/>
+        <Count Link="AP_MarineMengskTheGoodStuff" State="CompleteOnly"/>
     </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotCountUpgradeMarineMengskTheGoodStuffCompleteOnly">
+        <OperandArray index="0" value="AP_CountUpgradeMarineMengskTheGoodStuffCompleteOnly"/>
+    </CRequirementNot>
+    <CRequirementAnd id="AP_AndNotTheGoodStuffGTECountBehaviorMengskVeterancyMarineMengskCompleteOnlyAtUnit2">
+        <OperandArray value="AP_NotCountUpgradeMarineMengskTheGoodStuffCompleteOnly"/>
+        <OperandArray value="AP_GTECountBehaviorMengskVeterancyMarineMengskCompleteOnlyAtUnit2"/>
+        <Tooltip value="RequirementNode/Tooltip/AP_GTECountBehaviorMengskVeterancyMarineMengskCompleteOnlyAtUnit2"/>
+    </CRequirementAnd>
+    <CRequirementAnd id="AP_AndTheGoodStuffGTECountBehaviorMengskVeterancyMarineMengskCompleteOnlyAtUnit2">
+        <OperandArray value="AP_CountUpgradeMarineMengskTheGoodStuffCompleteOnly"/>
+        <OperandArray value="AP_GTECountBehaviorMengskVeterancyMarineMengskCompleteOnlyAtUnit2"/>
+        <Tooltip value="RequirementNode/Tooltip/AP_GTECountBehaviorMengskVeterancyMarineMengskCompleteOnlyAtUnit2"/>
+    </CRequirementAnd>
     <CRequirementCountUpgrade id="AP_CountUpgradeMarineMengskCombatShieldCompleteOnly">
         <Flags index="TechTreeCheat" value="0"/>
         <Count Link="AP_MarineMengskCombatShield" State="CompleteOnly"/>
@@ -93,6 +106,25 @@
         <Flags index="TechTreeCheat" value="0"/>
         <Count Link="AP_LaserTargetingSystemMarine" State="CompleteOnly"/>
     </CRequirementCountUpgrade>
+    <CRequirementCountUpgrade id="AP_CountUpgradeMarineU238ShellsCompleteOnly">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="AP_MarineU238Shells" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotHaveMarineU238Shells">
+        <OperandArray index="0" value="AP_CountUpgradeMarineU238ShellsCompleteOnly"/>
+    </CRequirementNot>
+    <CRequirementCountUpgrade id="AP_CountUpgradeMarineRangeNerfCompleteOnly">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="AP_MarineRangeNerf" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementAnd id="AP_HaveMarineNerfAndNotHaveMarineU238Shells">
+        <OperandArray value="AP_CountUpgradeMarineRangeNerfCompleteOnly"/>
+        <OperandArray value="AP_NotHaveMarineU238Shells"/>
+    </CRequirementAnd>
+    <CRequirementAnd id="AP_HaveMarineU238ShellsAndNotHideGeneralNerfs">
+        <OperandArray value="AP_NotHideGeneralNerfs"/>
+        <OperandArray value="AP_CountUpgradeMarineU238ShellsCompleteOnly"/>
+    </CRequirementAnd>
     <CRequirementCountUpgrade id="AP_CountUpgradeBearclawNozzlesCompleteOnly">
         <Flags index="TechTreeCheat" value="0"/>
         <Count Link="AP_BearclawNozzles" State="CompleteOnly"/>
@@ -313,6 +345,13 @@
         <Flags index="TechTreeCheat" value="0"/>
         <Count Link="AP_SiegeSpiderMines" State="CompleteOnly"/>
     </CRequirementCountUpgrade>
+    <CRequirementCountUpgrade id="AP_CountUpgradeSiegeTankServoCoolantCompleteOnly">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="AP_SiegeTankServoCoolant" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotHaveSiegeTankServoCoolant">
+        <OperandArray index="0" value="AP_CountUpgradeSiegeTankServoCoolantCompleteOnly"/>
+    </CRequirementNot>
     <CRequirementCountUpgrade id="AP_CountUpgradeAdvancedHealingAICompleteOnly">
         <Flags index="TechTreeCheat" value="0"/>
         <Count Link="AP_AdvancedHealingAI" State="CompleteOnly"/>
@@ -2995,9 +3034,9 @@
         <Flags index="TechTreeCheat" value="0"/>
         <Count Link="AP_MultiTaskMAFServosHellion" State="CompleteOnly"/>
     </CRequirementCountUpgrade>
-    <CRequirementCountUpgrade id="AP_CountUpgradeMultiTaskMAFServosSiegeTankCompleteOnly">
+    <CRequirementCountUpgrade id="AP_CountUpgradeSiegeTankSmartServosCompleteOnly">
         <Flags index="TechTreeCheat" value="0"/>
-        <Count Link="AP_MultiTaskMAFServosSiegeTank" State="CompleteOnly"/>
+        <Count Link="AP_SiegeTankSmartServos" State="CompleteOnly"/>
     </CRequirementCountUpgrade>
     <CRequirementCountUpgrade id="AP_CountUpgradeMultiTaskMAFServosVikingCompleteOnly">
         <Flags index="TechTreeCheat" value="0"/>
@@ -6036,6 +6075,13 @@
         <Count Link="AP_WarCouncilNerfs" State="CompleteOnly"/>
         <Flags index="TechTreeCheat" value="0"/>
     </CRequirementCountUpgrade>
+    <CRequirementCountUpgrade id="AP_CountUpgradeHideGeneralNerfsCompleteOnly">
+        <Count Link="AP_HideGeneralNerfs" State="CompleteOnly"/>
+        <Flags index="TechTreeCheat" value="0"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotHideGeneralNerfs">
+        <OperandArray index="0" value="AP_CountUpgradeHideGeneralNerfsCompleteOnly"/>
+    </CRequirementNot>
     <CRequirementCountUpgrade id="AP_CountUpgradeGraviticDriveCompleteOnly">
         <Count Link="AP_GraviticDrive" State="CompleteOnly"/>
         <Flags index="TechTreeCheat" value="0"/>
@@ -6135,6 +6181,17 @@
         <Count Link="AP_ColossusFireLance" State="CompleteOnly"/>
         <Flags index="TechTreeCheat" value="0"/>
     </CRequirementCountUpgrade>
+    <CRequirementCountUpgrade id="AP_CountUpgradeColossusExtendedThermalLanceCompleteOnly">
+        <Count Link="AP_ColossusExtendedThermalLance" State="CompleteOnly"/>
+        <Flags index="TechTreeCheat" value="0"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotHaveColossusExtendedThermalLance">
+        <OperandArray index="0" value="AP_CountUpgradeColossusExtendedThermalLanceCompleteOnly"/>
+    </CRequirementNot>
+    <CRequirementAnd id="AP_HaveColossusExtendedThermalLanceAndNotHideGeneralNerfs">
+        <OperandArray value="AP_NotHideGeneralNerfs"/>
+        <OperandArray value="AP_CountUpgradeColossusExtendedThermalLanceCompleteOnly"/>
+    </CRequirementAnd>
     <CRequirementCountUpgrade id="AP_CountUpgradeAlarakColossusChargedBlastChargeTimeCompleteOnly">
         <Count Link="AP_AlarakColossusChargedBlastChargeTime" State="CompleteOnly"/>
         <Flags index="TechTreeCheat" value="0"/>
@@ -6473,6 +6530,21 @@
         <Count Link="AP_MutaliskRange" State="CompleteOnly"/>
         <Flags index="TechTreeCheat" value="0"/>
     </CRequirementCountUpgrade>
+    <CRequirementCountUpgrade id="AP_CountUpgradeInfestorConsumeCompleteOnly">
+        <Count Link="AP_InfestorConsume" State="CompleteOnly"/>
+        <Flags index="TechTreeCheat" value="0"/>
+    </CRequirementCountUpgrade>
+    <CRequirementCountUpgrade id="AP_CountUpgradeInfestorNeuralParasiteCompleteOnly">
+        <Count Link="AP_InfestorNeuralParasite" State="CompleteOnly"/>
+        <Flags index="TechTreeCheat" value="0"/>
+    </CRequirementCountUpgrade>
+    <CRequirementAnd id="AP_HaveInfestorConsumeAndNeuralParasite">
+        <OperandArray value="AP_CountUpgradeInfestorConsumeCompleteOnly"/>
+        <OperandArray value="AP_CountUpgradeInfestorNeuralParasiteCompleteOnly"/>
+    </CRequirementAnd>
+    <CRequirementNot id="AP_NotHaveInfestorConsumeAndNeuralParasite">
+        <OperandArray index="0" value="AP_HaveInfestorConsumeAndNeuralParasite"/>
+    </CRequirementNot>
     <CRequirementCountUpgrade id="AP_CountUpgradeInfestorInfestedTerranCompleteOnly">
         <Count Link="AP_InfestorInfestedTerran" State="CompleteOnly"/>
         <Flags index="TechTreeCheat" value="0"/>
@@ -7620,10 +7692,6 @@
         <OperandArray index="0" value="AP_CountBehaviorMengskVeterancyMarineMengskCompleteOnlyAtUnit"/>
         <OperandArray index="1" value="3"/>
     </CRequirementGTE>
-    <CRequirementAnd id="AP_AndCountUpgradeMarineMengskSpiderMineLobCompleteOnlyGTECountBehaviorMengskVeterancyMarineMengskCompleteOnlyAtUnit3">
-        <OperandArray value="AP_CountUpgradeMarineMengskSpiderMineLobCompleteOnly"/>
-        <OperandArray value="AP_GTECountBehaviorMengskVeterancyMarineMengskCompleteOnlyAtUnit3"/>
-    </CRequirementAnd>
     <CRequirementGTE id="AP_GTECountBehaviorMengskVeterancyMarineMengskCompleteOnlyAtUnit4">
         <OperandArray index="0" value="AP_CountBehaviorMengskVeterancyMarineMengskCompleteOnlyAtUnit"/>
         <OperandArray index="1" value="4"/>
@@ -9952,4 +10020,128 @@
         <OperandArray index="0" value="AP_BattlecruiserMengskTacticalJumpCount"/>
         <OperandArray index="1" value="AP_GTECountBehaviorMengskVeterancyBattlecruiserMengskCompleteOnlyAtUnit2"/>
     </CRequirementAnd>
+    <CRequirementCountUpgrade id="AP_UnlockRoyalIndoctrinator">
+        <Count Link="AP_UnlockRoyalIndoctrinator" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementCountUpgrade id="AP_RoyalMedbotEfficiency">
+        <Count Link="AP_RoyalMedbotEfficiency" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementCountUpgrade id="AP_EliteProductionFirstBuildFree">
+        <Count Link="AP_EliteProductionFirstBuildFree" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementCountUpgrade id="AP_EliteBarracksFirstBuildSpent">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="AP_EliteBarracksFirstBuildSpent" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotEliteBarracksFirstBuildSpent">
+        <OperandArray index="0" value="AP_EliteBarracksFirstBuildSpent"/>
+    </CRequirementNot>
+    <CRequirementAnd id="AP_EliteBarracksFirstBuildFreeAvailable">
+        <OperandArray value="AP_EliteProductionFirstBuildFree"/>
+        <OperandArray value="AP_NotEliteBarracksFirstBuildSpent"/>
+    </CRequirementAnd>
+    <CRequirementNot id="AP_NotEliteBarracksFirstBuildFreeAvailable">
+        <OperandArray index="0" value="AP_EliteBarracksFirstBuildFreeAvailable"/>
+    </CRequirementNot>
+    <CRequirementAnd id="AP_BuildEliteBarracksFirstFree">
+        <OperandArray value="AP_UnlockEliteBarracks"/>
+        <OperandArray value="AP_EliteBarracksFirstBuildFreeAvailable"/>
+    </CRequirementAnd>
+    <CRequirementAnd id="AP_UseEliteBarracksFirstFree">
+        <OperandArray value="CountUnitAlias_CommandCenterCompleteOnly1610623376TechTreeCheat"/>
+        <OperandArray value="AP_BuildEliteBarracksFirstFree"/>
+    </CRequirementAnd>
+    <CRequirementCountUpgrade id="AP_EliteBarracksFirstBuildPending">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="AP_EliteBarracksFirstBuildPending" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotEliteBarracksFirstBuildPending">
+        <OperandArray index="0" value="AP_EliteBarracksFirstBuildPending"/>
+    </CRequirementNot>
+    <CRequirementOr id="AP_EliteBarracksPaidSlotOpen">
+        <OperandArray value="AP_NotEliteBarracksFirstBuildFreeAvailable"/>
+        <OperandArray value="AP_EliteBarracksFirstBuildPending"/>
+    </CRequirementOr>
+    <CRequirementAnd id="AP_BuildEliteBarracksPaid">
+        <OperandArray value="AP_UnlockEliteBarracks"/>
+        <OperandArray value="AP_EliteBarracksPaidSlotOpen"/>
+    </CRequirementAnd>
+    <CRequirementCountUpgrade id="AP_EliteFactoryFirstBuildSpent">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="AP_EliteFactoryFirstBuildSpent" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotEliteFactoryFirstBuildSpent">
+        <OperandArray index="0" value="AP_EliteFactoryFirstBuildSpent"/>
+    </CRequirementNot>
+    <CRequirementAnd id="AP_EliteFactoryFirstBuildFreeAvailable">
+        <OperandArray value="AP_EliteProductionFirstBuildFree"/>
+        <OperandArray value="AP_NotEliteFactoryFirstBuildSpent"/>
+    </CRequirementAnd>
+    <CRequirementNot id="AP_NotEliteFactoryFirstBuildFreeAvailable">
+        <OperandArray index="0" value="AP_EliteFactoryFirstBuildFreeAvailable"/>
+    </CRequirementNot>
+    <CRequirementAnd id="AP_BuildEliteFactoryFirstFree">
+        <OperandArray value="AP_UnlockEliteFactory"/>
+        <OperandArray value="AP_EliteFactoryFirstBuildFreeAvailable"/>
+    </CRequirementAnd>
+    <CRequirementAnd id="AP_UseEliteFactoryFirstFree">
+        <OperandArray value="CountUnitAlias_CommandCenterCompleteOnly1610623376TechTreeCheat"/>
+        <OperandArray value="AP_BuildEliteFactoryFirstFree"/>
+    </CRequirementAnd>
+    <CRequirementCountUpgrade id="AP_EliteFactoryFirstBuildPending">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="AP_EliteFactoryFirstBuildPending" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotEliteFactoryFirstBuildPending">
+        <OperandArray index="0" value="AP_EliteFactoryFirstBuildPending"/>
+    </CRequirementNot>
+    <CRequirementOr id="AP_EliteFactoryPaidSlotOpen">
+        <OperandArray value="AP_NotEliteFactoryFirstBuildFreeAvailable"/>
+        <OperandArray value="AP_EliteFactoryFirstBuildPending"/>
+    </CRequirementOr>
+    <CRequirementAnd id="AP_BuildEliteFactoryPaid">
+        <OperandArray value="AP_UnlockEliteFactory"/>
+        <OperandArray value="AP_EliteFactoryPaidSlotOpen"/>
+    </CRequirementAnd>
+    <CRequirementCountUpgrade id="AP_EliteStarportFirstBuildSpent">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="AP_EliteStarportFirstBuildSpent" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotEliteStarportFirstBuildSpent">
+        <OperandArray index="0" value="AP_EliteStarportFirstBuildSpent"/>
+    </CRequirementNot>
+    <CRequirementAnd id="AP_EliteStarportFirstBuildFreeAvailable">
+        <OperandArray value="AP_EliteProductionFirstBuildFree"/>
+        <OperandArray value="AP_NotEliteStarportFirstBuildSpent"/>
+    </CRequirementAnd>
+    <CRequirementNot id="AP_NotEliteStarportFirstBuildFreeAvailable">
+        <OperandArray index="0" value="AP_EliteStarportFirstBuildFreeAvailable"/>
+    </CRequirementNot>
+    <CRequirementAnd id="AP_BuildEliteStarportFirstFree">
+        <OperandArray value="AP_UnlockEliteStarport"/>
+        <OperandArray value="AP_EliteStarportFirstBuildFreeAvailable"/>
+    </CRequirementAnd>
+    <CRequirementAnd id="AP_UseEliteStarportFirstFree">
+        <OperandArray value="CountUnitAlias_CommandCenterCompleteOnly1610623376TechTreeCheat"/>
+        <OperandArray value="AP_BuildEliteStarportFirstFree"/>
+    </CRequirementAnd>
+    <CRequirementCountUpgrade id="AP_EliteStarportFirstBuildPending">
+        <Flags index="TechTreeCheat" value="0"/>
+        <Count Link="AP_EliteStarportFirstBuildPending" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementNot id="AP_NotEliteStarportFirstBuildPending">
+        <OperandArray index="0" value="AP_EliteStarportFirstBuildPending"/>
+    </CRequirementNot>
+    <CRequirementOr id="AP_EliteStarportPaidSlotOpen">
+        <OperandArray value="AP_NotEliteStarportFirstBuildFreeAvailable"/>
+        <OperandArray value="AP_EliteStarportFirstBuildPending"/>
+    </CRequirementOr>
+    <CRequirementAnd id="AP_BuildEliteStarportPaid">
+        <OperandArray value="AP_UnlockEliteStarport"/>
+        <OperandArray value="AP_EliteStarportPaidSlotOpen"/>
+    </CRequirementAnd>
+    <CRequirementCountBehavior id="AP_CountRoyalGuardStationLinkAtUnit">
+        <Count Link="AP_RoyalGuardStationLink" State="CompleteOnlyAtUnit"/>
+        <Tooltip value="Requirement/Tooltip/AP_CountRoyalGuardStationLinkAtUnit"/>
+    </CRequirementCountBehavior>
 </Catalog>

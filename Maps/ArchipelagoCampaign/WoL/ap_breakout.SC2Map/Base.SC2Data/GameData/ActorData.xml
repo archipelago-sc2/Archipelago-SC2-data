@@ -1,48 +1,184 @@
-<?xml version="1.0" encoding="us-ascii"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Catalog>
+    <CActorSplat id="AP_ShadowBladeCursor" parent="ProtossCursorSplat" abil="AP_ShadowBlade">
+        <Model value="AP_VoidProtossAOECursorSplat"/>
+    </CActorSplat>
     <CActorDoodad id="AvernusBarrier">
         <Footprint value="FootprintDoodad1x1"/>
     </CActorDoodad>
     <CActorUnit id="ExplosivesFodder1" parent="DestructibleUnitStandard">
         <EditorCategories value=""/>
         <DeathArray index="Normal" VoiceLink=""/>
-        <SoundArray index="Birth" value=""/>
-        <SoundArray index="Ready" value=""/>
-        <SoundArray index="Help" value=""/>
-        <SoundArray index="What" value=""/>
-        <SoundArray index="Yes" value=""/>
-        <SoundArray index="Attack" value=""/>
-        <SoundArray index="Pissed" value=""/>
-        <SoundArray index="Movement" value=""/>
-        <SoundArray index="Turning" value=""/>
-        <SoundArray index="Board" value=""/>
-        <SoundArray index="Click" value=""/>
-        <SoundArray index="ClickError" value=""/>
-        <SoundArray index="Highlight" value=""/>
-        <GroupSoundArray index="What" value=""/>
-        <GroupSoundArray index="Yes" value=""/>
-        <GroupSoundArray index="Attack" value=""/>
-        <GroupSoundArray index="Board" value=""/>
     </CActorUnit>
     <CActorUnit id="ExplosivesFodder2" parent="DestructibleUnitStandard">
         <EditorCategories value=""/>
         <DeathArray index="Normal" VoiceLink=""/>
-        <SoundArray index="Birth" value=""/>
-        <SoundArray index="Ready" value=""/>
-        <SoundArray index="Help" value=""/>
-        <SoundArray index="What" value=""/>
-        <SoundArray index="Yes" value=""/>
-        <SoundArray index="Attack" value=""/>
-        <SoundArray index="Pissed" value=""/>
-        <SoundArray index="Movement" value=""/>
-        <SoundArray index="Turning" value=""/>
-        <SoundArray index="Board" value=""/>
-        <SoundArray index="Click" value=""/>
-        <SoundArray index="ClickError" value=""/>
-        <SoundArray index="Highlight" value=""/>
-        <GroupSoundArray index="What" value=""/>
-        <GroupSoundArray index="Yes" value=""/>
-        <GroupSoundArray index="Attack" value=""/>
-        <GroupSoundArray index="Board" value=""/>
     </CActorUnit>
+    <CActorSound id="AP_ShadowBladeAttackSound" parent="SoundOneShot">
+        <EditorCategories value=""/>
+        <!--On Terms="Abil.AP_ShadowBlade.SourceCastStart" Send="Create"/-->
+        <On Terms="Effect.AP_ShadowBladeDamage.Start" Send="Create"/>
+        <Sound value="AP_ShadowBladeImpact"/>
+    </CActorSound>
+    <CActorSound id="AP_ShadowBladeImpactSound" parent="SoundOneShot">
+        <EditorCategories value=""/>
+        <On Terms="Abil.AP_ShadowBlade.TargetCastStart" Send="Create"/>
+        <Sound value="AP_ShadowBladeCast"/>
+    </CActorSound>
+    <CActorSound id="AP_ShadowBladeImpactSound2" parent="SoundOneShot">
+        <EditorCategories value=""/>
+        <On Terms="Effect.AP_ShadowBladeDamage.Start" Send="Create"/>
+        <Sound value="AP_ShadowBladeExplosion"/>
+    </CActorSound>
+    <CActorModel id="AP_ShadowBladeCastEffect" parent="ModelAnimationStyleOneShot">
+        <On Terms="Abil.AP_ShadowBlade.SourceCastStart" Send="Create"/>
+        <Host Subject="_Unit"/>
+        <HostSiteOps Ops="SOpAttachCenter"/>
+    </CActorModel>
+    <CActorRange id="AP_ShadowBladeRange" parent="RangeAbil" abil="AP_ShadowBlade">
+        <EditorCategories value=""/>
+    </CActorRange>
+    <CActorModel id="AP_ShadowBladeWeaponAttach" parent="ModelAnimationStyleContinuous">
+        <On Terms="ActorCreation" Send="SetTintColor {21,162,64 3.000000}"/>
+        <Host Subject="_Unit"/>
+        <HostSiteOps Ops="SOpAttachWeapon"/>
+        <Model value="MindSiphonWeapon"/>
+    </CActorModel>
+    <CActorModel id="AP_ShadowBladeExplosion" parent="ModelAnimationStyleOneShot">
+        <On Terms="ActorCreation" Send="SetTintColor {21,162,64 3.000000}"/>
+        <On Terms="Abil.AP_ShadowBlade.TargetCastStart" Send="Create"/>
+        <HostSiteOps Ops="SOpAttachCenter"/>
+        <ModelFlags index="AutomateGlobalLoops" value="1"/>
+    </CActorModel>
+    <CActorModel id="TemporalFieldImpactModel">
+        <On Terms="ActorCreation; ValidateUnit IsCarrier" Send="SetScale 0.400000"/>
+        <On Terms="ActorCreation; ValidateUnit IsStalker" Send="SetScale 0.500000"/>
+        <On Terms="ActorCreation; ValidateUnit IsColossus" Send="SetScale 0.600000"/>
+        <On Terms="ActorCreation; ValidateUnit IsImmortal" Send="SetScale 0.700000"/>
+        <On Terms="ActorCreation; ValidateUnit IsArchon" Send="SetScale 0.800000"/>
+        <On Terms="ActorCreation; ValidateUnit IsWarpPrism" Send="SetScale 0.500000"/>
+        <On Terms="ActorCreation; ValidateUnit IsWarpPrismPhasing" Send="SetScale 0.500000"/>
+        <On Terms="ActorCreation; ValidateUnit IsPhoenix" Send="SetScale 0.600000"/>
+        <On Terms="ActorCreation; ValidateUnit IsVoidRay" Send="SetScale 0.600000"/>
+        <On Terms="ActorCreation; ValidateUnit IsBattlecruiser" Send="SetScale 0.600000"/>
+        <On Terms="ActorCreation; ValidateUnit IsSiegeTank" Send="SetScale 0.500000"/>
+        <On Terms="ActorCreation; ValidateUnit IsThor" Send="SetScale 0.400000"/>
+        <On Terms="ActorCreation; ValidateUnit IsBanshee" Send="SetScale 0.600000"/>
+        <On Terms="ActorCreation; ValidateUnit IsViking" Send="SetScale 0.700000"/>
+        <On Terms="ActorCreation; ValidateUnit IsHellion" Send="SetScale 0.700000"/>
+        <On Terms="ActorCreation; ValidateUnit IsHellionTank" Send="SetScale 0.700000"/>
+        <On Terms="ActorCreation; ValidateUnit IsMedivac" Send="SetScale 0.700000"/>
+        <On Terms="ActorCreation; ValidateUnit IsRaven" Send="SetScale 0.700000"/>
+        <On Terms="ActorCreation; ValidateUnit IsUltralisk" Send="SetScale 0.500000"/>
+        <On Terms="ActorCreation; ValidateUnit IsUltraliskBurrowed" Send="SetScale 0.500000"/>
+        <On Terms="ActorCreation; ValidateUnit IsQueen" Send="SetScale 0.500000"/>
+        <On Terms="ActorCreation; ValidateUnit IsQueenBurrowed" Send="SetScale 0.500000"/>
+        <On Terms="ActorCreation; ValidateUnit IsOverseer" Send="SetScale 0.500000"/>
+        <On Terms="ActorCreation; ValidateUnit IsOverlord" Send="SetScale 0.500000"/>
+        <On Terms="ActorCreation; ValidateUnit IsBroodLord" Send="SetScale 0.700000"/>
+        <On Terms="ActorCreation; ValidateUnit IsInfestor" Send="SetScale 0.700000"/>
+        <On Terms="ActorCreation; ValidateUnit IsInfestorBurrowed" Send="SetScale 0.700000"/>
+        <On Terms="ActorCreation; ValidateUnit IsHydralisk" Send="SetScale 0.700000"/>
+        <On Terms="ActorCreation; ValidateUnit IsHydraliskBurrowed" Send="SetScale 0.700000"/>
+    </CActorModel>
+    <CActorModel id="AP_PrologueVoidArmor">
+        <Inherits index="BaseModelScale" value="1"/>
+        <Inherits index="Scale" value="1"/>
+        <On Terms="ActorCreation" Send="TimerSet 0.600000 DelayAnim"/>
+        <On Terms="ActorCreation" Send="StatusSet FailSafe 1"/>
+        <On Terms="TimerExpired; TimerName DelayAnim" Send="AnimBracketStart BSD Birth Stand Death"/>
+        <On Terms="TimerExpired; TimerName DelayAnim" Send="StatusSet FailSafe 0"/>
+        <On Terms="ActorOrphan" Send="Destroy"/>
+        <On Terms="AnimBracketState.*.AfterClosing; !AnimBracketExitReason ModelSwap; AnimName BSD" Send="Destroy"/>
+        <On Terms="Behavior.AP_PrologueVoidArmor.On" Send="Create"/>
+        <On Terms="Behavior.AP_PrologueVoidArmor.Off; IsStatus FailSafe 1" Send="Destroy"/>
+        <On Terms="Behavior.AP_PrologueVoidArmor.Off; IsStatus FailSafe 0" Send="AnimBracketStop BSD"/>
+        <On Terms="ActorCreation" Send="Create AP_PrologueVoidArmorStartSound"/>
+        <On Terms="Behavior.AP_PrologueVoidArmor.Off" Send="Create AP_PrologueVoidArmorEndSound"/>
+        <Host Subject="_Selectable"/>
+        <HostSiteOps Ops="SOpAttachCenter"/>
+        <AutoScaleFactor value="1.000000"/>
+        <ModelFlags index="AutomateGlobalLoops" value="1"/>
+    </CActorModel>
+    <CActorModel id="AP_PrologueVoidArmorLaunch" parent="ModelAnimationStyleOneShot">
+        <On Terms="Effect.AP_PrologueVoidArmorSearch.Start" Send="Create"/>
+        <On Terms="ActorCreation" Send="Create AP_PrologueVoidArmorLaunchSound"/>
+        <Host Subject="_Selectable"/>
+        <HostSiteOps Ops="SOpAttachCenter SOp2DRotation" HoldPosition="1" HoldRotation="1"/>
+    </CActorModel>
+    <CActorSound id="AP_PrologueVoidArmorStartSound" parent="SoundOneShot"/>
+    <CActorSound id="AP_PrologueVoidArmorEndSound" parent="SoundOneShot"/>
+    <CActorSound id="AP_PrologueVoidArmorLaunchSound" parent="SoundOneShot"/>
+    <!--                                                                                         -->
+    <!-- Zeratul ............................................................................... -->
+    <!--                                                                                         -->
+    <CActorUnit id="Zeratul">
+        <!-- Override -->
+        <On Terms="UnitMovementUpdate.*.Walk" Send="AnimClear Spell"/>
+        <On Terms="Abil.AP_ShadowBlade.SourceCastStart" Send="$Spell 0 -1.000000 -1.000000 1.200000 AsDuration"/>
+        <On Terms="Abil.AP_ShadowBlade.SourceCastStart" Target="_Unit" Send="Create TemporalFieldImpactModel"/>
+        <On Terms="Abil.AP_ShadowBlade.SourceCastStart" Send="Create AP_ShadowBladeWeaponAttach"/>
+        <On Terms="Abil.AP_ShadowBlade.SourceFinishStop" Target="TemporalFieldImpactModel" Send="Destroy"/>
+        <On Terms="Abil.AP_ShadowBlade.SourceFinishStop" Target="AP_ShadowBladeWeaponAttach" Send="Destroy"/>
+        <On Terms="Abil.AP_ZeratulOrbitalStrike.SourcePrepStart" Send="AnimBracketStart Spell Stand,Work,Start Stand,Work Stand,Work,End"/>
+        <On Terms="Abil.AP_ZeratulOrbitalStrike.SourceChannelStop" Send="AnimBracketStop Spell"/>
+    </CActorUnit>
+    <CActorAction id="AP_ZeratulOrbitalStrikeAction" parent="AoESplashShieldHitter" effectHit="AP_ZeratulOrbitalStrikeDamage">
+        <EditorCategories value=""/>
+    </CActorAction>
+    <CActorSplat id="AP_ZeratulOrbitalStrikeCursor" parent="ProtossCursorSplat" abil="AP_ZeratulOrbitalStrike">
+        <EditorCategories value=""/>
+        <Model value="AP_VoidProtossAOECursorSplat"/>
+    </CActorSplat>
+    <CActorModel id="AP_ZeratulOrbitalStrikeImpact" parent="ModelAnimationStyleOneShot">
+        <EditorCategories value=""/>
+        <On Terms="Effect.AP_ZeratulOrbitalStrikeDamage.Start" Send="Create"/>
+        <On Terms="ActorCreation" Send="Create AP_ZeratulOrbitalStrikeImpactSound"/>
+        <On Terms="ActorCreation" Send="Create AP_ZeratulOrbitalStrikeImpactSound2"/>
+        <Scale value="2.000000,2.000000,1.000000"/>
+    </CActorModel>
+    <CActorSound id="AP_ZeratulOrbitalStrikeImpactSound" parent="SoundOneShot">
+        <EditorCategories value=""/>
+        <Sound value="AP_SOA_Orbital_Strike_MissilePre_Impact2"/>
+    </CActorSound>
+    <CActorSound id="AP_ZeratulOrbitalStrikeImpactSound2" parent="SoundOneShot">
+        <EditorCategories value=""/>
+        <Sound value="Protoss_ExplosionLarge"/>
+    </CActorSound>
+    <CActorModel id="AP_ZeratulOrbitalStrikeMarker">
+        <EditorCategories value=""/>
+        <On Terms="Effect.AP_ZeratulOrbitalStrike.Start" Send="Create"/>
+        <On Terms="Effect.AP_ZeratulOrbitalStrike.Stop" Send="AnimBracketStop BSD"/>
+        <On Terms="ActorCreation" Send="AnimBracketStart BSD Birth Stand Death ContentForceLooping"/>
+        <On Terms="AnimBracketState.*.AfterClosing; AnimName BSD" Send="Destroy"/>
+        <On Terms="ActorCreation" Send="Create AP_ZeratulOrbitalStrikeMarkerSound"/>
+        <Model value="AP_VoidProtossAOECursorSplat"/>
+        <Scale value="8.000000"/>
+        <ModelFlags index="AutomateGlobalLoops" value="1"/>
+    </CActorModel>
+    <CActorModel id="AP_ZeratulOrbitalStrikeMissile" parent="ModelAnimationStyleOneShot">
+        <EditorCategories value=""/>
+        <On Terms="Effect.AP_ZeratulOrbitalStrikeDelayImpact.Start" Send="Create"/>
+        <On Terms="ActorCreation" Send="Create AP_ZeratulOrbitalStrikeMissileSound"/>
+        <Scale value="2.000000,2.000000,1.500000"/>
+    </CActorModel>
+    <CActorSound id="AP_ZeratulOrbitalStrikeMissileSound" parent="SoundOneShot">
+        <EditorCategories value=""/>
+        <Sound value="Oracle_StasisTrap_Explode"/>
+    </CActorSound>
+    <CActorSound id="AP_ZeratulOrbitalStrikeMarkerSound" parent="SoundOneShot">
+        <EditorCategories value=""/>
+    </CActorSound>
+    <CActorRange id="AP_ZeratulOrbitalStrikeRange" parent="RangeAbil" abil="AP_ZeratulOrbitalStrike">
+        <EditorCategories value=""/>
+    </CActorRange>
+    <CActorModel id="AP_ZeratulOrbitalStrikeSplat">
+        <EditorCategories value=""/>
+        <On Terms="Effect.AP_ZeratulOrbitalStrikeDamage.Start" Send="Create"/>
+        <On Terms="ActorCreation" Send="AnimPlay Lifetime Death"/>
+        <On Terms="AnimDone; AnimName Lifetime" Send="Destroy"/>
+        <On Terms="ActorCreation" Send="AnimSetCompletion Lifetime 60.000000"/>
+        <Model value="GhostNukeExplode"/>
+        <Scale value="1.500000,1.500000,1.000000"/>
+    </CActorModel>
 </Catalog>

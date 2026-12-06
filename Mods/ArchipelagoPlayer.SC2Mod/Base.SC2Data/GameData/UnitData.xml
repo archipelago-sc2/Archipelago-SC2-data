@@ -235,6 +235,7 @@
         <AbilArray Link="AP_HealpackMarine"/>
         <AbilArray Link="AP_MagrailMunitionsMarine"/>
         <AbilArray Link="Warpable"/>
+        <BehaviorArray Link="AP_MarineNerfIndicator"/>
         <WeaponArray Link="AP_GaussRifle"/>
         <CardLayouts>
             <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
@@ -242,18 +243,12 @@
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="AP_CombatShield" Type="Passive" Requirements="AP_UseCombatShield" Row="1" Column="0"/>
+            <LayoutButtons Face="AP_LaserTargetingSystem" Type="Passive" Requirements="AP_HaveLaserTargetingSystemMarine" Row="1" Column="1"/>
+            <LayoutButtons Face="AP_MarineU238Shells" Type="Passive" Requirements="AP_HaveMarineU238Shells" Row="1" Column="4"/>
             <LayoutButtons Face="AP_Stim" Type="AbilCmd" AbilCmd="AP_Stimpack,0" Row="2" Column="0"/>
             <LayoutButtons Face="AP_HealpackSmall" Type="AbilCmd" AbilCmd="AP_HealpackMarine,Execute" Row="2" Column="0"/>
             <LayoutButtons Face="AP_SuperStimpackSmall" Type="AbilCmd" AbilCmd="AP_SuperStimpackMarine,0" Row="2" Column="0"/>
-            <LayoutButtons>
-                <Face value="AP_CombatShield"/>
-                <Type value="Passive"/>
-                <AbilCmd value="255"/>
-                <Requirements value="AP_UseCombatShield"/>
-                <Row value="1"/>
-                <Column value="0"/>
-            </LayoutButtons>
-            <LayoutButtons Face="AP_LaserTargetingSystem" Type="Passive" Requirements="AP_HaveLaserTargetingSystemMarine" Row="1" Column="1"/>
             <LayoutButtons Face="AP_MagrailMunitions" Type="AbilCmd" AbilCmd="AP_MagrailMunitionsMarine,Execute" Row="2" Column="1"/>
         </CardLayouts>
         <Radius value="0.375"/>
@@ -775,78 +770,517 @@
             <ChanceArray index="Turn" value="33"/>
         </Fidget>
     </CUnit>
-    <CUnit id="AP_ReaperResourceEfficiency" parent="AP_Reaper">
-        <AbilArray index="10" removed="1"/>
+    <CUnit id="AP_ReaperResourceEfficiency">
+        <Name value="Unit/Name/AP_Reaper"/>
+        <DeathRevealRadius value="3"/>
+        <Race value="Terr"/>
+        <Mob value="Multiplayer"/>
+        <FlagArray index="PreventDestroy" value="1"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="AIPressForwardDisabled" value="1"/>
+        <FlagArray index="ArmySelect" value="1"/>
+        <PlaneArray index="Ground" value="1"/>
+        <Collide index="Ground" value="1"/>
+        <Collide index="ForceField" value="1"/>
+        <Collide index="Small" value="1"/>
+        <Attributes index="Light" value="1"/>
+        <Attributes index="Biological" value="1"/>
+        <LifeStart value="50"/>
+        <LifeMax value="50"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranInfantryArmor"/>
+        <Mover value="CliffJumper"/>
+        <Speed value="2.9531"/>
+        <Acceleration value="1000"/>
+        <LateralAcceleration value="46.0625"/>
+        <StationaryTurningRate value="999.8437"/>
+        <TurningRate value="999.8437"/>
+        <Sight value="9"/>
+        <Height value="0.5"/>
+        <Food value="-1"/>
+        <CostCategory value="Army"/>
+        <CostResource index="Minerals" value="50"/>
+        <CostResource index="Vespene" value="50"/>
+        <RepairTime value="20"/>
+        <AttackTargetPriority value="20"/>
+        <DamageDealtXP value="1"/>
+        <DamageTakenXP value="1"/>
+        <KillXP value="20"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="attack"/>
+        <AbilArray Link="move"/>
+        <AbilArray Link="AP_D8Charge"/>
+        <AbilArray Link="AP_StimpackReaper"/>
+        <AbilArray Link="AP_SuperStimpackReaper"/>
+        <AbilArray Link="AP_HealpackReaper"/>
+        <AbilArray Link="AP_ReaperSpiderMines"/>
+        <AbilArray Link="AP_ReaperFlyMorph"/>
+        <AbilArray Link="AP_HHReaperFly"/>
+        <BehaviorArray Link="AP_ReaperJump"/>
+        <BehaviorArray Link="AP_ReaperPermanentCloak"/>
+        <WeaponArray Link="AP_P38ScytheGuassPistol"/>
+        <WeaponArray Link="AP_D8Charge"/>
+        <CardLayouts>
+            <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
+            <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="JetPack" Type="Passive" AbilCmd="255" Row="1" Column="0"/>
+            <LayoutButtons>
+                <Face value="AP_U238Rounds"/>
+                <Type value="Passive"/>
+                <AbilCmd value="255"/>
+                <Requirements value="AP_UseReaperU238Rounds"/>
+                <Row value="1"/>
+                <Column value="1"/>
+            </LayoutButtons>
+            <LayoutButtons Face="AP_LaserTargetingSystem" Type="Passive" Requirements="AP_HaveLaserTargetingSystemReaper" Row="1" Column="2"/>
+            <LayoutButtons Face="AP_SuperStimpackSmall" Type="AbilCmd" AbilCmd="AP_SuperStimpackReaper,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_Stim" Type="AbilCmd" AbilCmd="AP_StimpackReaper,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_HealpackSmall" Type="AbilCmd" AbilCmd="AP_HealpackReaper,Execute" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_D8Charge" Type="AbilCmd" AbilCmd="AP_D8Charge,Execute" Row="2" Column="1"/>
+            <LayoutButtons Face="AP_CloakOnReaper" Type="Passive" Requirements="AP_CloakingTechnologyReaper" Row="1" Column="3"/>
+            <LayoutButtons Face="AP_SpiderMine" Type="AbilCmd" AbilCmd="AP_ReaperSpiderMines,Execute" Row="2" Column="2"/>
+            <LayoutButtons Face="AP_CombatDrugs" Type="Passive" Requirements="AP_HaveCombatDrugs" Row="1" Column="4"/>
+            <LayoutButtons Face="AP_HHReaperFly" Type="AbilCmd" AbilCmd="AP_HHReaperFly,Execute" Row="2" Column="3"/>
+            <LayoutButtons Face="AP_ReaperKineticFoam" Type="Passive" Requirements="AP_HaveReaperLifeBoost" Row="2" Column="4"/>
+        </CardLayouts>
+        <Radius value="0.375"/>
+        <SeparationRadius value="0.375"/>
+        <InnerRadius value="0.375"/>
         <CargoSize value="1"/>
+        <ScoreMake value="100"/>
+        <ScoreKill value="100"/>
+        <ScoreResult value="BuildOrder"/>
+        <SubgroupPriority value="18"/>
+        <MinimapRadius value="0.375"/>
+        <EditorCategories value="ObjectType:Unit,ObjectFamily:Melee"/>
+        <TacticalAI value="Reaper"/>
+        <AIEvalFactor value="1.5"/>
+        <GlossaryCategory value="Unit/Category/AP_TerranUnitsGround"/>
+        <GlossaryPriority value="60"/>
+        <GlossaryStrongArray value="Hydralisk"/>
+        <GlossaryStrongArray value="Sentry"/>
+        <GlossaryWeakArray value="Roach"/>
+        <GlossaryWeakArray value="Stalker"/>
+        <GlossaryWeakArray value="Marauder"/>
+        <HotkeyCategory value="Unit/Category/AP_TerranUnitsGround"/>
+        <Fidget>
+            <ChanceArray index="Anim" value="33"/>
+            <ChanceArray index="Idle" value="33"/>
+            <ChanceArray index="Turn" value="33"/>
+        </Fidget>
     </CUnit>
-    <CUnit id="AP_ReaperFlying" parent="AP_Reaper">
+    <CUnit id="AP_ReaperFlying">
+        <Name value="Unit/Name/AP_Reaper"/>
+        <DeathRevealRadius value="3"/>
+        <Race value="Terr"/>
+        <Mob value="Multiplayer"/>
+        <FlagArray index="PreventDestroy" value="1"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="AIPressForwardDisabled" value="1"/>
+        <FlagArray index="ArmySelect" value="1"/>
         <PlaneArray index="Ground" value="0"/>
         <PlaneArray index="Air" value="1"/>
         <Collide index="Ground" value="0"/>
         <Collide index="ForceField" value="0"/>
         <Collide index="Small" value="0"/>
         <Collide index="Flying" value="1"/>
+        <Attributes index="Light" value="1"/>
+        <Attributes index="Biological" value="1"/>
+        <LifeStart value="50"/>
+        <LifeMax value="50"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranInfantryArmor"/>
         <Mover value="Fly"/>
+        <Speed value="2.9531"/>
+        <Acceleration value="1000"/>
+        <LateralAcceleration value="46.0625"/>
+        <StationaryTurningRate value="999.8437"/>
+        <TurningRate value="999.8437"/>
+        <Sight value="9"/>
         <VisionHeight value="4"/>
-        <AbilArray index="10" Link="AP_ReaperLandMorph"/>
+        <Height value="0.5"/>
+        <Food value="-1"/>
+        <CostCategory value="Army"/>
+        <CostResource index="Minerals" value="50"/>
+        <CostResource index="Vespene" value="50"/>
+        <RepairTime value="20"/>
+        <AttackTargetPriority value="20"/>
+        <DamageDealtXP value="1"/>
+        <DamageTakenXP value="1"/>
+        <KillXP value="20"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="attack"/>
+        <AbilArray Link="move"/>
+        <AbilArray Link="AP_D8Charge"/>
+        <AbilArray Link="AP_StimpackReaper"/>
+        <AbilArray Link="AP_SuperStimpackReaper"/>
+        <AbilArray Link="AP_HealpackReaper"/>
+        <AbilArray Link="AP_ReaperSpiderMines"/>
+        <AbilArray Link="AP_ReaperLandMorph"/>
         <AbilArray Link="AP_HHReaperLand"/>
-        <WeaponArray index="0" Link="AP_P38ScytheGuassPistolAir"/>
-        <WeaponArray index="1" Link="AP_D8ChargeAir"/>
-        <CardLayouts index="0">
-            <LayoutButtons index="14">
-                <Face value="AP_ReaperKineticFoam"/>
+        <BehaviorArray Link="AP_ReaperPermanentCloak"/>
+        <WeaponArray Link="AP_P38ScytheGuassPistolAir"/>
+        <WeaponArray Link="AP_D8ChargeAir"/>
+        <CardLayouts>
+            <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
+            <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="JetPack" Type="Passive" AbilCmd="255" Row="1" Column="0"/>
+            <LayoutButtons>
+                <Face value="AP_U238Rounds"/>
                 <Type value="Passive"/>
-                <Requirements value="AP_HaveReaperLifeBoost"/>
-                <Row value="2"/>
-                <Column value="4"/>
+                <AbilCmd value="255"/>
+                <Requirements value="AP_UseReaperU238Rounds"/>
+                <Row value="1"/>
+                <Column value="1"/>
             </LayoutButtons>
+            <LayoutButtons Face="AP_LaserTargetingSystem" Type="Passive" Requirements="AP_HaveLaserTargetingSystemReaper" Row="1" Column="2"/>
+            <LayoutButtons Face="AP_SuperStimpackSmall" Type="AbilCmd" AbilCmd="AP_SuperStimpackReaper,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_Stim" Type="AbilCmd" AbilCmd="AP_StimpackReaper,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_HealpackSmall" Type="AbilCmd" AbilCmd="AP_HealpackReaper,Execute" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_D8Charge" Type="AbilCmd" AbilCmd="AP_D8Charge,Execute" Row="2" Column="1"/>
+            <LayoutButtons Face="AP_CloakOnReaper" Type="Passive" Requirements="AP_CloakingTechnologyReaper" Row="1" Column="3"/>
+            <LayoutButtons Face="AP_SpiderMine" Type="AbilCmd" AbilCmd="AP_ReaperSpiderMines,Execute" Row="2" Column="2"/>
+            <LayoutButtons Face="AP_CombatDrugs" Type="Passive" Requirements="AP_HaveCombatDrugs" Row="1" Column="4"/>
+            <LayoutButtons Face="AP_ReaperKineticFoam" Type="Passive" Requirements="AP_HaveReaperLifeBoost" Row="2" Column="4"/>
         </CardLayouts>
+        <Radius value="0.375"/>
+        <SeparationRadius value="0.375"/>
+        <InnerRadius value="0.375"/>
         <CargoSize value="0"/>
+        <ScoreMake value="100"/>
+        <ScoreKill value="100"/>
+        <ScoreResult value="BuildOrder"/>
+        <SubgroupPriority value="18"/>
+        <MinimapRadius value="0.375"/>
+        <EditorCategories value="ObjectType:Unit,ObjectFamily:Melee"/>
+        <TacticalAI value="Reaper"/>
+        <AIEvalFactor value="1.5"/>
+        <GlossaryCategory value="Unit/Category/AP_TerranUnitsGround"/>
         <GlossaryPriority value="0"/>
+        <GlossaryStrongArray value="Hydralisk"/>
+        <GlossaryStrongArray value="Sentry"/>
+        <GlossaryWeakArray value="Roach"/>
+        <GlossaryWeakArray value="Stalker"/>
+        <GlossaryWeakArray value="Marauder"/>
+        <HotkeyCategory value="Unit/Category/AP_TerranUnitsGround"/>
+        <Fidget>
+            <ChanceArray index="Anim" value="33"/>
+            <ChanceArray index="Idle" value="33"/>
+            <ChanceArray index="Turn" value="33"/>
+        </Fidget>
     </CUnit>
-    <CUnit id="AP_MercReaper" parent="AP_Reaper">
+    <CUnit id="AP_MercReaper">
         <Name value="Unit/Name/AP_MercReaper"/>
+        <DeathRevealRadius value="3"/>
+        <Race value="Terr"/>
+        <Mob value="Multiplayer"/>
+        <FlagArray index="PreventDestroy" value="1"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="AIPressForwardDisabled" value="1"/>
+        <FlagArray index="ArmySelect" value="1"/>
+        <PlaneArray index="Ground" value="1"/>
+        <Collide index="Ground" value="1"/>
+        <Collide index="ForceField" value="1"/>
+        <Collide index="Small" value="1"/>
+        <Attributes index="Light" value="1"/>
+        <Attributes index="Biological" value="1"/>
         <LifeStart value="75"/>
         <LifeMax value="75"/>
-        <AbilArray index="7" Link="AP_MercReaperFlyMorph"/>
-        <AbilArray index="8" Link="AP_MercReaperFly"/>
-        <AbilArray index="9" Link="AP_MercReaperResourceEfficiencyMorph"/>
-        <BehaviorArray index="0" Link="AP_MercReaperJump"/>
-        <WeaponArray index="0" Link="AP_MercReaperP38ScytheGuassPistol"/>
-        <WeaponArray index="1" Link="AP_MercReaperD8Charge"/>
-        <CardLayouts index="0">
-            <LayoutButtons index="14" Face="AP_HHReaperFly" Type="AbilCmd" AbilCmd="AP_MercReaperFly,Execute" Row="2" Column="3"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranInfantryArmor"/>
+        <Mover value="CliffJumper"/>
+        <Speed value="2.9531"/>
+        <Acceleration value="1000"/>
+        <LateralAcceleration value="46.0625"/>
+        <StationaryTurningRate value="999.8437"/>
+        <TurningRate value="999.8437"/>
+        <Sight value="9"/>
+        <Height value="0.5"/>
+        <Food value="-1"/>
+        <CostCategory value="Army"/>
+        <CostResource index="Minerals" value="50"/>
+        <CostResource index="Vespene" value="50"/>
+        <RepairTime value="20"/>
+        <AttackTargetPriority value="20"/>
+        <DamageDealtXP value="1"/>
+        <DamageTakenXP value="1"/>
+        <KillXP value="20"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="attack"/>
+        <AbilArray Link="move"/>
+        <AbilArray Link="AP_D8Charge"/>
+        <AbilArray Link="AP_StimpackReaper"/>
+        <AbilArray Link="AP_SuperStimpackReaper"/>
+        <AbilArray Link="AP_HealpackReaper"/>
+        <AbilArray Link="AP_ReaperSpiderMines"/>
+        <AbilArray Link="AP_MercReaperFlyMorph"/>
+        <AbilArray Link="AP_MercReaperFly"/>
+        <AbilArray Link="AP_MercReaperResourceEfficiencyMorph"/>
+        <BehaviorArray Link="AP_MercReaperJump"/>
+        <BehaviorArray Link="AP_ReaperPermanentCloak"/>
+        <WeaponArray Link="AP_MercReaperP38ScytheGuassPistol"/>
+        <WeaponArray Link="AP_MercReaperD8Charge"/>
+        <CardLayouts>
+            <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
+            <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="JetPack" Type="Passive" AbilCmd="255" Row="1" Column="0"/>
+            <LayoutButtons>
+                <Face value="AP_U238Rounds"/>
+                <Type value="Passive"/>
+                <AbilCmd value="255"/>
+                <Requirements value="AP_UseReaperU238Rounds"/>
+                <Row value="1"/>
+                <Column value="1"/>
+            </LayoutButtons>
+            <LayoutButtons Face="AP_LaserTargetingSystem" Type="Passive" Requirements="AP_HaveLaserTargetingSystemReaper" Row="1" Column="2"/>
+            <LayoutButtons Face="AP_SuperStimpackSmall" Type="AbilCmd" AbilCmd="AP_SuperStimpackReaper,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_Stim" Type="AbilCmd" AbilCmd="AP_StimpackReaper,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_HealpackSmall" Type="AbilCmd" AbilCmd="AP_HealpackReaper,Execute" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_D8Charge" Type="AbilCmd" AbilCmd="AP_D8Charge,Execute" Row="2" Column="1"/>
+            <LayoutButtons Face="AP_CloakOnReaper" Type="Passive" Requirements="AP_CloakingTechnologyReaper" Row="1" Column="3"/>
+            <LayoutButtons Face="AP_SpiderMine" Type="AbilCmd" AbilCmd="AP_ReaperSpiderMines,Execute" Row="2" Column="2"/>
+            <LayoutButtons Face="AP_CombatDrugs" Type="Passive" Requirements="AP_HaveCombatDrugs" Row="1" Column="4"/>
+            <LayoutButtons Face="AP_HHReaperFly" Type="AbilCmd" AbilCmd="AP_MercReaperFly,Execute" Row="2" Column="3"/>
+            <LayoutButtons Face="AP_ReaperKineticFoam" Type="Passive" Requirements="AP_HaveReaperLifeBoost" Row="2" Column="4"/>
         </CardLayouts>
+        <Radius value="0.375"/>
+        <SeparationRadius value="0.375"/>
+        <InnerRadius value="0.375"/>
+        <CargoSize value="2"/>
+        <ScoreMake value="100"/>
+        <ScoreKill value="100"/>
+        <ScoreResult value="BuildOrder"/>
+        <SubgroupPriority value="18"/>
+        <MinimapRadius value="0.375"/>
+        <EditorCategories value="ObjectType:Unit,ObjectFamily:Melee"/>
         <Description value="Button/Tooltip/AP_MercReaper"/>
+        <TacticalAI value="Reaper"/>
+        <AIEvalFactor value="1.5"/>
+        <GlossaryCategory value="Unit/Category/AP_TerranUnitsGround"/>
+        <GlossaryPriority value="60"/>
+        <GlossaryStrongArray value="Hydralisk"/>
+        <GlossaryStrongArray value="Sentry"/>
+        <GlossaryWeakArray value="Roach"/>
+        <GlossaryWeakArray value="Stalker"/>
+        <GlossaryWeakArray value="Marauder"/>
+        <HotkeyCategory value="Unit/Category/AP_TerranUnitsGround"/>
+        <Fidget>
+            <ChanceArray index="Anim" value="33"/>
+            <ChanceArray index="Idle" value="33"/>
+            <ChanceArray index="Turn" value="33"/>
+        </Fidget>
     </CUnit>
-    <CUnit id="AP_MercReaperResourceEfficiency" parent="AP_MercReaper">
-        <AbilArray index="9" removed="1"/>
+    <CUnit id="AP_MercReaperResourceEfficiency">
+        <Name value="Unit/Name/AP_MercReaper"/>
+        <DeathRevealRadius value="3"/>
+        <Race value="Terr"/>
+        <Mob value="Multiplayer"/>
+        <FlagArray index="PreventDestroy" value="1"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="AIPressForwardDisabled" value="1"/>
+        <FlagArray index="ArmySelect" value="1"/>
+        <PlaneArray index="Ground" value="1"/>
+        <Collide index="Ground" value="1"/>
+        <Collide index="ForceField" value="1"/>
+        <Collide index="Small" value="1"/>
+        <Attributes index="Light" value="1"/>
+        <Attributes index="Biological" value="1"/>
+        <LifeStart value="75"/>
+        <LifeMax value="75"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranInfantryArmor"/>
+        <Mover value="CliffJumper"/>
+        <Speed value="2.9531"/>
+        <Acceleration value="1000"/>
+        <LateralAcceleration value="46.0625"/>
+        <StationaryTurningRate value="999.8437"/>
+        <TurningRate value="999.8437"/>
+        <Sight value="9"/>
+        <Height value="0.5"/>
+        <Food value="-1"/>
+        <CostCategory value="Army"/>
+        <CostResource index="Minerals" value="50"/>
+        <CostResource index="Vespene" value="50"/>
+        <RepairTime value="20"/>
+        <AttackTargetPriority value="20"/>
+        <DamageDealtXP value="1"/>
+        <DamageTakenXP value="1"/>
+        <KillXP value="20"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="attack"/>
+        <AbilArray Link="move"/>
+        <AbilArray Link="AP_D8Charge"/>
+        <AbilArray Link="AP_StimpackReaper"/>
+        <AbilArray Link="AP_SuperStimpackReaper"/>
+        <AbilArray Link="AP_HealpackReaper"/>
+        <AbilArray Link="AP_ReaperSpiderMines"/>
+        <AbilArray Link="AP_MercReaperFlyMorph"/>
+        <AbilArray Link="AP_MercReaperFly"/>
+        <BehaviorArray Link="AP_MercReaperJump"/>
+        <BehaviorArray Link="AP_ReaperPermanentCloak"/>
+        <WeaponArray Link="AP_MercReaperP38ScytheGuassPistol"/>
+        <WeaponArray Link="AP_MercReaperD8Charge"/>
+        <CardLayouts>
+            <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
+            <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="JetPack" Type="Passive" AbilCmd="255" Row="1" Column="0"/>
+            <LayoutButtons>
+                <Face value="AP_U238Rounds"/>
+                <Type value="Passive"/>
+                <AbilCmd value="255"/>
+                <Requirements value="AP_UseReaperU238Rounds"/>
+                <Row value="1"/>
+                <Column value="1"/>
+            </LayoutButtons>
+            <LayoutButtons Face="AP_LaserTargetingSystem" Type="Passive" Requirements="AP_HaveLaserTargetingSystemReaper" Row="1" Column="2"/>
+            <LayoutButtons Face="AP_SuperStimpackSmall" Type="AbilCmd" AbilCmd="AP_SuperStimpackReaper,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_Stim" Type="AbilCmd" AbilCmd="AP_StimpackReaper,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_HealpackSmall" Type="AbilCmd" AbilCmd="AP_HealpackReaper,Execute" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_D8Charge" Type="AbilCmd" AbilCmd="AP_D8Charge,Execute" Row="2" Column="1"/>
+            <LayoutButtons Face="AP_CloakOnReaper" Type="Passive" Requirements="AP_CloakingTechnologyReaper" Row="1" Column="3"/>
+            <LayoutButtons Face="AP_SpiderMine" Type="AbilCmd" AbilCmd="AP_ReaperSpiderMines,Execute" Row="2" Column="2"/>
+            <LayoutButtons Face="AP_CombatDrugs" Type="Passive" Requirements="AP_HaveCombatDrugs" Row="1" Column="4"/>
+            <LayoutButtons Face="AP_HHReaperFly" Type="AbilCmd" AbilCmd="AP_MercReaperFly,Execute" Row="2" Column="3"/>
+            <LayoutButtons Face="AP_ReaperKineticFoam" Type="Passive" Requirements="AP_HaveReaperLifeBoost" Row="2" Column="4"/>
+        </CardLayouts>
+        <Radius value="0.375"/>
+        <SeparationRadius value="0.375"/>
+        <InnerRadius value="0.375"/>
         <CargoSize value="1"/>
+        <ScoreMake value="100"/>
+        <ScoreKill value="100"/>
+        <ScoreResult value="BuildOrder"/>
+        <SubgroupPriority value="18"/>
+        <MinimapRadius value="0.375"/>
+        <EditorCategories value="ObjectType:Unit,ObjectFamily:Melee"/>
+        <Description value="Button/Tooltip/AP_MercReaper"/>
+        <TacticalAI value="Reaper"/>
+        <AIEvalFactor value="1.5"/>
+        <GlossaryCategory value="Unit/Category/AP_TerranUnitsGround"/>
+        <GlossaryPriority value="60"/>
+        <GlossaryStrongArray value="Hydralisk"/>
+        <GlossaryStrongArray value="Sentry"/>
+        <GlossaryWeakArray value="Roach"/>
+        <GlossaryWeakArray value="Stalker"/>
+        <GlossaryWeakArray value="Marauder"/>
+        <HotkeyCategory value="Unit/Category/AP_TerranUnitsGround"/>
+        <Fidget>
+            <ChanceArray index="Anim" value="33"/>
+            <ChanceArray index="Idle" value="33"/>
+            <ChanceArray index="Turn" value="33"/>
+        </Fidget>
     </CUnit>
-    <CUnit id="AP_MercReaperFlying" parent="AP_MercReaper">
+    <CUnit id="AP_MercReaperFlying">
+        <Name value="Unit/Name/AP_MercReaper"/>
+        <DeathRevealRadius value="3"/>
+        <Race value="Terr"/>
+        <Mob value="Multiplayer"/>
+        <FlagArray index="PreventDestroy" value="1"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="AIPressForwardDisabled" value="1"/>
+        <FlagArray index="ArmySelect" value="1"/>
         <PlaneArray index="Ground" value="0"/>
         <PlaneArray index="Air" value="1"/>
         <Collide index="Ground" value="0"/>
         <Collide index="ForceField" value="0"/>
         <Collide index="Small" value="0"/>
         <Collide index="Flying" value="1"/>
+        <Attributes index="Light" value="1"/>
+        <Attributes index="Biological" value="1"/>
+        <LifeStart value="75"/>
+        <LifeMax value="75"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranInfantryArmor"/>
         <Mover value="Fly"/>
+        <Speed value="2.9531"/>
+        <Acceleration value="1000"/>
+        <LateralAcceleration value="46.0625"/>
+        <StationaryTurningRate value="999.8437"/>
+        <TurningRate value="999.8437"/>
+        <Sight value="9"/>
         <VisionHeight value="4"/>
-        <AbilArray index="9" Link="AP_MercReaperLandMorph"/>
+        <Height value="0.5"/>
+        <Food value="-1"/>
+        <CostCategory value="Army"/>
+        <CostResource index="Minerals" value="50"/>
+        <CostResource index="Vespene" value="50"/>
+        <RepairTime value="20"/>
+        <AttackTargetPriority value="20"/>
+        <DamageDealtXP value="1"/>
+        <DamageTakenXP value="1"/>
+        <KillXP value="20"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="attack"/>
+        <AbilArray Link="move"/>
+        <AbilArray Link="AP_D8Charge"/>
+        <AbilArray Link="AP_StimpackReaper"/>
+        <AbilArray Link="AP_SuperStimpackReaper"/>
+        <AbilArray Link="AP_HealpackReaper"/>
+        <AbilArray Link="AP_ReaperSpiderMines"/>
+        <AbilArray Link="AP_MercReaperLandMorph"/>
+        <AbilArray Link="AP_MercReaperFly"/>
         <AbilArray Link="AP_MercReaperLand"/>
-        <WeaponArray index="0" Link="AP_MercReaperP38ScytheGuassPistolAir"/>
-        <WeaponArray index="1" Link="AP_MercReaperD8ChargeAir"/>
-        <CardLayouts index="0">
-            <LayoutButtons index="14">
-                <Face value="AP_ReaperKineticFoam"/>
+        <BehaviorArray Link="AP_ReaperPermanentCloak"/>
+        <WeaponArray Link="AP_MercReaperP38ScytheGuassPistolAir"/>
+        <WeaponArray Link="AP_MercReaperD8ChargeAir"/>
+        <CardLayouts>
+            <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
+            <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="JetPack" Type="Passive" AbilCmd="255" Row="1" Column="0"/>
+            <LayoutButtons>
+                <Face value="AP_U238Rounds"/>
                 <Type value="Passive"/>
-                <Requirements value="AP_HaveReaperLifeBoost"/>
-                <Row value="2"/>
-                <Column value="4"/>
+                <AbilCmd value="255"/>
+                <Requirements value="AP_UseReaperU238Rounds"/>
+                <Row value="1"/>
+                <Column value="1"/>
             </LayoutButtons>
+            <LayoutButtons Face="AP_LaserTargetingSystem" Type="Passive" Requirements="AP_HaveLaserTargetingSystemReaper" Row="1" Column="2"/>
+            <LayoutButtons Face="AP_SuperStimpackSmall" Type="AbilCmd" AbilCmd="AP_SuperStimpackReaper,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_Stim" Type="AbilCmd" AbilCmd="AP_StimpackReaper,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_HealpackSmall" Type="AbilCmd" AbilCmd="AP_HealpackReaper,Execute" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_D8Charge" Type="AbilCmd" AbilCmd="AP_D8Charge,Execute" Row="2" Column="1"/>
+            <LayoutButtons Face="AP_CloakOnReaper" Type="Passive" Requirements="AP_CloakingTechnologyReaper" Row="1" Column="3"/>
+            <LayoutButtons Face="AP_SpiderMine" Type="AbilCmd" AbilCmd="AP_ReaperSpiderMines,Execute" Row="2" Column="2"/>
+            <LayoutButtons Face="AP_CombatDrugs" Type="Passive" Requirements="AP_HaveCombatDrugs" Row="1" Column="4"/>
+            <LayoutButtons Face="AP_ReaperKineticFoam" Type="Passive" Requirements="AP_HaveReaperLifeBoost" Row="2" Column="4"/>
         </CardLayouts>
+        <Radius value="0.375"/>
+        <SeparationRadius value="0.375"/>
+        <InnerRadius value="0.375"/>
         <CargoSize value="0"/>
+        <ScoreMake value="100"/>
+        <ScoreKill value="100"/>
+        <ScoreResult value="BuildOrder"/>
+        <SubgroupPriority value="18"/>
+        <MinimapRadius value="0.375"/>
+        <EditorCategories value="ObjectType:Unit,ObjectFamily:Melee"/>
+        <Description value="Button/Tooltip/AP_MercReaper"/>
+        <TacticalAI value="Reaper"/>
+        <AIEvalFactor value="1.5"/>
+        <GlossaryCategory value="Unit/Category/AP_TerranUnitsGround"/>
         <GlossaryPriority value="0"/>
+        <GlossaryStrongArray value="Hydralisk"/>
+        <GlossaryStrongArray value="Sentry"/>
+        <GlossaryWeakArray value="Roach"/>
+        <GlossaryWeakArray value="Stalker"/>
+        <GlossaryWeakArray value="Marauder"/>
+        <HotkeyCategory value="Unit/Category/AP_TerranUnitsGround"/>
+        <Fidget>
+            <ChanceArray index="Anim" value="33"/>
+            <ChanceArray index="Idle" value="33"/>
+            <ChanceArray index="Turn" value="33"/>
+        </Fidget>
     </CUnit>
     <CUnit id="AP_MercReaperPlaceholder" parent="PLACEHOLDER">
         <DeathRevealRadius value="3"/>
@@ -1443,9 +1877,11 @@
         <AbilArray Link="attack"/>
         <AbilArray Link="move"/>
         <AbilArray Link="AP_SiegeMode"/>
+        <AbilArray Link="AP_SiegeModeNerfed"/>
         <AbilArray Link="AP_SiegeTankJumpJet"/>
         <AbilArray Link="AP_DeploySpiderMines"/>
         <AbilArray Link="Warpable"/>
+        <BehaviorArray Link="AP_SiegeTankNerfIndicator"/>
         <BehaviorArray Link="AP_ScavengingSystemsMechDeath"/>
         <BehaviorArray Link="AP_SiegeTankShapedHullIndicator"/>
         <BehaviorArray Link="AP_SiegeTankEnhancedCombustionEnginesIndicator"/>
@@ -1456,29 +1892,16 @@
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
-            <LayoutButtons Face="SiegeMode" Type="AbilCmd" AbilCmd="AP_SiegeMode,0" Row="2" Column="0"/>
-            <LayoutButtons>
-                <Face value="AP_MaelstromRounds"/>
-                <Type value="Passive"/>
-                <AbilCmd value="255"/>
-                <Requirements value="AP_UseMaelstromRoundsReq"/>
-                <Row value="1"/>
-                <Column value="0"/>
-            </LayoutButtons>
-            <LayoutButtons>
-                <Face value="AP_ShapedBlast"/>
-                <Type value="Passive"/>
-                <AbilCmd value="255"/>
-                <Requirements value="AP_UseShapedBlastReq"/>
-                <Row value="1"/>
-                <Column value="1"/>
-            </LayoutButtons>
-            <LayoutButtons Face="AP_NovaMultiTaskMAFServos" Type="Passive" Requirements="AP_HaveMultiTaskMAFServosSiegeTank" Row="1" Column="2"/>
+            <LayoutButtons Face="AP_MaelstromRounds" Type="Passive" Requirements="AP_UseMaelstromRoundsReq" Row="1" Column="0"/>
+            <LayoutButtons Face="AP_ShapedBlast" Type="Passive" Requirements="AP_UseShapedBlastReq" Row="1" Column="1"/>
+            <LayoutButtons Face="AP_NovaMultiTaskMAFServos" Type="Passive" Requirements="AP_HaveSiegeTankSmartServos" Row="1" Column="2"/>
             <LayoutButtons Face="AP_SiegeModeProgressiveRangeIncrease" Type="Passive" Requirements="AP_TankModeHaveSiegeTankSiegeModeProgressiveRangeIncease" Row="1" Column="3"/>
+            <LayoutButtons Face="AP_ImprovedSiegeMode" Type="Passive" Requirements="AP_TankModeHaveImprovedSiegeMode" Row="1" Column="4"/>
+            <LayoutButtons Face="AP_SiegeMode" Type="AbilCmd" AbilCmd="AP_SiegeMode,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_SiegeMode" Type="AbilCmd" AbilCmd="AP_SiegeModeNerfed,0" Row="2" Column="0"/>
             <LayoutButtons Face="AP_SiegeTankJumpJet" Type="AbilCmd" AbilCmd="AP_SiegeTankJumpJet,Execute" Row="2" Column="2"/>
             <LayoutButtons Face="AP_DeploySpiderMines" Type="AbilCmd" AbilCmd="AP_DeploySpiderMines,Execute" Row="2" Column="3"/>
             <LayoutButtons Face="AP_LaserTargetingSystem" Type="Passive" Requirements="AP_HaveLaserTargetingSystemSiegeTank" Row="2" Column="4"/>
-            <LayoutButtons Face="AP_ImprovedSiegeMode" Type="Passive" Requirements="AP_TankModeHaveImprovedSiegeMode" Row="1" Column="4"/>
         </CardLayouts>
         <Radius value="0.875"/>
         <SeparationRadius value="1"/>
@@ -1543,9 +1966,11 @@
         <AbilArray Link="stop"/>
         <AbilArray Link="attack"/>
         <AbilArray Link="AP_Unsiege"/>
+        <AbilArray Link="AP_UnsiegeNerfed"/>
         <AbilArray Link="AP_SiegeTankSiegedJumpJet"/>
         <AbilArray Link="AP_DeploySpiderMines"/>
         <AbilArray Link="AP_SiegeTankSiegedTransportableMorph"/>
+        <BehaviorArray Link="AP_SiegeTankNerfIndicator"/>
         <BehaviorArray Link="AP_ScavengingSystemsMechDeath"/>
         <BehaviorArray Link="AP_SiegeTankSiegeModeProgressiveRangeApplySafeguard"/>
         <BehaviorArray Link="AP_SiegeTankShapedHullIndicator"/>
@@ -1556,24 +1981,11 @@
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
             <LayoutButtons Face="AttackBuilding" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
-            <LayoutButtons Face="Unsiege" Type="AbilCmd" AbilCmd="AP_Unsiege,0" Row="2" Column="1"/>
-            <LayoutButtons>
-                <Face value="AP_MaelstromRounds"/>
-                <Type value="Passive"/>
-                <AbilCmd value="255"/>
-                <Requirements value="AP_UseMaelstromRounds"/>
-                <Row value="1"/>
-                <Column value="0"/>
-            </LayoutButtons>
-            <LayoutButtons>
-                <Face value="AP_ShapedBlast"/>
-                <Type value="Passive"/>
-                <AbilCmd value="255"/>
-                <Requirements value="AP_UseShapedBlast"/>
-                <Row value="1"/>
-                <Column value="1"/>
-            </LayoutButtons>
-            <LayoutButtons Face="AP_NovaMultiTaskMAFServos" Type="Passive" Requirements="AP_HaveMultiTaskMAFServosSiegeTank" Row="1" Column="2"/>
+            <LayoutButtons Face="AP_Unsiege" Type="AbilCmd" AbilCmd="AP_Unsiege,0" Row="2" Column="1"/>
+            <LayoutButtons Face="AP_Unsiege" Type="AbilCmd" AbilCmd="AP_UnsiegeNerfed,0" Row="2" Column="1"/>
+            <LayoutButtons Face="AP_MaelstromRounds" Type="Passive" Requirements="AP_UseMaelstromRounds" Row="1" Column="0"/>
+            <LayoutButtons Face="AP_ShapedBlast" Type="Passive" Requirements="AP_UseShapedBlast" Row="1" Column="1"/>
+            <LayoutButtons Face="AP_NovaMultiTaskMAFServos" Type="Passive" Requirements="AP_HaveSiegeTankSmartServos" Row="1" Column="2"/>
             <LayoutButtons Face="AP_SiegeModeProgressiveRangeIncrease" Type="Passive" Requirements="AP_HaveSiegeTankSiegeModeProgressiveRangeIncease" Row="1" Column="3"/>
             <LayoutButtons Face="AP_SiegeTankJumpJet" Type="AbilCmd" AbilCmd="AP_SiegeTankSiegedJumpJet,Execute" Row="2" Column="2"/>
             <LayoutButtons Face="AP_DeploySpiderMines" Type="AbilCmd" AbilCmd="AP_DeploySpiderMines,Execute" Row="2" Column="3"/>
@@ -1600,7 +2012,7 @@
         <HotkeyCategory value="Unit/Category/AP_TerranUnitsGround"/>
     </CUnit>
     <CUnit id="AP_SiegeTankSiegedTransportable" parent="AP_SiegeTankSieged">
-        <AbilArray index="5" removed="1"/>
+        <AbilArray index="6" removed="1"/>
         <BehaviorArray Link="AP_SiegeTankTransportHookIndicator"/>
         <CargoSize value="8"/>
     </CUnit>
@@ -2696,6 +3108,7 @@
         <AbilArray Link="AP_TacNukeStrikeThor"/>
         <BehaviorArray Link="AP_ScavengingSystemsMechDeath"/>
         <BehaviorArray Link="AP_ThorDontDie"/>
+        <BehaviorArray Link="AP_ThorNukeFasterCalldown"/>
         <WeaponArray Link="AP_LanceMissileLaunchers"/>
         <WeaponArray Link="AP_ThorsHammer"/>
         <CardLayouts>
@@ -4077,6 +4490,7 @@
         <AbilArray Link="AP_SuperStimpackMarine"/>
         <AbilArray Link="AP_HealpackMarine"/>
         <AbilArray Link="AP_MagrailMunitionsMarine"/>
+        <BehaviorArray Link="AP_MarineNerfIndicator"/>
         <WeaponArray Link="AP_KelmorianMinerGaussRifle"/>
         <CardLayouts>
             <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
@@ -4084,18 +4498,12 @@
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="AP_CombatShield" Type="Passive" Requirements="AP_UseCombatShield" Row="1" Column="0"/>
+            <LayoutButtons Face="AP_LaserTargetingSystem" Type="Passive" Requirements="AP_HaveLaserTargetingSystemMarine" Row="1" Column="1"/>
+            <LayoutButtons Face="AP_MarineU238Shells" Type="Passive" Requirements="AP_HaveMarineU238Shells" Row="1" Column="4"/>
             <LayoutButtons Face="AP_Stim" Type="AbilCmd" AbilCmd="AP_Stimpack,0" Row="2" Column="0"/>
             <LayoutButtons Face="AP_HealpackSmall" Type="AbilCmd" AbilCmd="AP_HealpackMarine,Execute" Row="2" Column="0"/>
             <LayoutButtons Face="AP_SuperStimpackSmall" Type="AbilCmd" AbilCmd="AP_SuperStimpackMarine,0" Row="2" Column="0"/>
-            <LayoutButtons>
-                <Face value="AP_CombatShield"/>
-                <Type value="Passive"/>
-                <AbilCmd value="255"/>
-                <Requirements value="AP_UseCombatShield"/>
-                <Row value="1"/>
-                <Column value="0"/>
-            </LayoutButtons>
-            <LayoutButtons Face="AP_LaserTargetingSystem" Type="Passive" Requirements="AP_HaveLaserTargetingSystemMarine" Row="1" Column="1"/>
             <LayoutButtons Face="AP_MagrailMunitions" Type="AbilCmd" AbilCmd="AP_MagrailMunitionsMarine,Execute" Row="2" Column="1"/>
         </CardLayouts>
         <Radius value="0.375"/>
@@ -4448,8 +4856,10 @@
         <AbilArray Link="attack"/>
         <AbilArray Link="move"/>
         <AbilArray Link="AP_SiegeBreakerSiege"/>
+        <AbilArray Link="AP_SiegeBreakerSiegeModeNerfed"/>
         <AbilArray Link="AP_MercSiegeTankJumpJet"/>
         <AbilArray Link="AP_DeploySpiderMines"/>
+        <BehaviorArray Link="AP_SiegeTankNerfIndicator"/>
         <BehaviorArray Link="AP_SiegeTankShapedHullIndicator"/>
         <BehaviorArray Link="AP_SiegeTankEnhancedCombustionEnginesIndicator"/>
         <WeaponArray Link="AP_SiegeBreaker" Turret="AP_SiegeTank"/>
@@ -4459,24 +4869,11 @@
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
-            <LayoutButtons Face="SiegeMode" Type="AbilCmd" AbilCmd="AP_SiegeBreakerSiege,0" Row="2" Column="0"/>
-            <LayoutButtons>
-                <Face value="AP_MaelstromRounds"/>
-                <Type value="Passive"/>
-                <AbilCmd value="255"/>
-                <Requirements value="AP_UseMaelstromRoundsReq"/>
-                <Row value="1"/>
-                <Column value="0"/>
-            </LayoutButtons>
-            <LayoutButtons>
-                <Face value="AP_ShapedBlast"/>
-                <Type value="Passive"/>
-                <AbilCmd value="255"/>
-                <Requirements value="AP_UseShapedBlastReq"/>
-                <Row value="1"/>
-                <Column value="1"/>
-            </LayoutButtons>
-            <LayoutButtons Face="AP_NovaMultiTaskMAFServos" Type="Passive" Requirements="AP_HaveMultiTaskMAFServosSiegeTank" Row="1" Column="2"/>
+            <LayoutButtons Face="AP_SiegeMode" Type="AbilCmd" AbilCmd="AP_SiegeBreakerSiege,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_SiegeMode" Type="AbilCmd" AbilCmd="AP_SiegeBreakerSiegeModeNerfed,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_MaelstromRounds" Type="Passive" Requirements="AP_UseMaelstromRoundsReq" Row="1" Column="0"/>
+            <LayoutButtons Face="AP_ShapedBlast" Type="Passive" Requirements="AP_UseShapedBlastReq" Row="1" Column="1"/>
+            <LayoutButtons Face="AP_NovaMultiTaskMAFServos" Type="Passive" Requirements="AP_HaveSiegeTankSmartServos" Row="1" Column="2"/>
             <LayoutButtons Face="AP_SiegeModeProgressiveRangeIncrease" Type="Passive" Requirements="AP_TankModeHaveSiegeTankSiegeModeProgressiveRangeIncease" Row="1" Column="3"/>
             <LayoutButtons Face="AP_SiegeTankJumpJet" Type="AbilCmd" AbilCmd="AP_MercSiegeTankJumpJet,Execute" Row="2" Column="2"/>
             <LayoutButtons Face="AP_DeploySpiderMines" Type="AbilCmd" AbilCmd="AP_DeploySpiderMines,Execute" Row="2" Column="3"/>
@@ -4541,9 +4938,11 @@
         <AbilArray Link="stop"/>
         <AbilArray Link="attack"/>
         <AbilArray Link="AP_SiegeBreakerUnsiege"/>
+        <AbilArray Link="AP_SiegeBreakerUnsiegeNerfed"/>
         <AbilArray Link="AP_MercSiegeTankSiegedJumpJet"/>
         <AbilArray Link="AP_DeploySpiderMines"/>
         <AbilArray Link="AP_SiegeBreakerSiegedTransportableMorph"/>
+        <BehaviorArray Link="AP_SiegeTankNerfIndicator"/>
         <BehaviorArray Link="AP_SiegeTankSiegeModeProgressiveRangeApplySafeguard"/>
         <BehaviorArray Link="AP_SiegeTankShapedHullIndicator"/>
         <WeaponArray Link="AP_ArcliteShockCannon" Turret="AP_SiegeTankSieged"/>
@@ -4553,24 +4952,11 @@
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
             <LayoutButtons Face="AttackBuilding" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
-            <LayoutButtons Face="Unsiege" Type="AbilCmd" AbilCmd="AP_SiegeBreakerUnsiege,0" Row="2" Column="1"/>
-            <LayoutButtons>
-                <Face value="AP_MaelstromRounds"/>
-                <Type value="Passive"/>
-                <AbilCmd value="255"/>
-                <Requirements value="AP_UseMaelstromRounds"/>
-                <Row value="1"/>
-                <Column value="0"/>
-            </LayoutButtons>
-            <LayoutButtons>
-                <Face value="AP_ShapedBlast"/>
-                <Type value="Passive"/>
-                <AbilCmd value="255"/>
-                <Requirements value="AP_UseShapedBlast"/>
-                <Row value="1"/>
-                <Column value="1"/>
-            </LayoutButtons>
-            <LayoutButtons Face="AP_NovaMultiTaskMAFServos" Type="Passive" Requirements="AP_HaveMultiTaskMAFServosSiegeTank" Row="1" Column="2"/>
+            <LayoutButtons Face="AP_Unsiege" Type="AbilCmd" AbilCmd="AP_SiegeBreakerUnsiege,0" Row="2" Column="1"/>
+            <LayoutButtons Face="AP_Unsiege" Type="AbilCmd" AbilCmd="AP_SiegeBreakerUnsiegeNerfed,0" Row="2" Column="1"/>
+            <LayoutButtons Face="AP_MaelstromRounds" Type="Passive" Requirements="AP_UseMaelstromRounds" Row="1" Column="0"/>
+            <LayoutButtons Face="AP_ShapedBlast" Type="Passive" Requirements="AP_UseShapedBlast" Row="1" Column="1"/>
+            <LayoutButtons Face="AP_NovaMultiTaskMAFServos" Type="Passive" Requirements="AP_HaveSiegeTankSmartServos" Row="1" Column="2"/>
             <LayoutButtons Face="AP_SiegeModeProgressiveRangeIncrease" Type="Passive" Requirements="AP_HaveSiegeTankSiegeModeProgressiveRangeIncease" Row="1" Column="3"/>
             <LayoutButtons Face="AP_SiegeTankJumpJet" Type="AbilCmd" AbilCmd="AP_MercSiegeTankSiegedJumpJet,Execute" Row="2" Column="2"/>
             <LayoutButtons Face="AP_DeploySpiderMines" Type="AbilCmd" AbilCmd="AP_DeploySpiderMines,Execute" Row="2" Column="3"/>
@@ -4599,7 +4985,7 @@
         <AIEvaluateAlias value="SiegeTankSieged"/>
     </CUnit>
     <CUnit id="AP_SiegeBreakerSiegedTransportable" parent="AP_SiegeBreakerSieged">
-        <AbilArray index="5" removed="1"/>
+        <AbilArray index="6" removed="1"/>
         <BehaviorArray Link="AP_SiegeTankTransportHookIndicator"/>
         <CargoSize value="8"/>
     </CUnit>
@@ -5730,12 +6116,16 @@
         <AbilArray Link="BuildInProgress"/>
         <AbilArray Link="que5"/>
         <AbilArray Link="AP_EliteBarracksTrain"/>
+        <AbilArray Link="AP_BarracksMengskAcademyAddOns"/>
         <AbilArray Link="Rally"/>
         <AbilArray Link="AP_BarracksMengskLiftOff"/>
         <BehaviorArray Link="AP_TerranBuildingBurnDown"/>
         <BehaviorArray Link="AP_ReactorQueue"/>
         <BehaviorArray Link="AP_FireSuppressionSystem"/>
         <CardLayouts>
+            <LayoutButtons Face="AP_RoyalGuardAcademyBuild" Type="AbilCmd" AbilCmd="AP_BarracksMengskAcademyAddOns,Build1" Row="2" Column="1"/>
+            <LayoutButtons Face="Cancel" Type="AbilCmd" AbilCmd="AP_BarracksMengskAcademyAddOns,30" Row="2" Column="4"/>
+            <LayoutButtons Face="AP_RoyalGuardHealingStationBuild" Type="AbilCmd" AbilCmd="AP_BarracksMengskAcademyAddOns,Build2" Row="2" Column="0"/>
             <LayoutButtons Face="AP_MarineMengsk" Type="AbilCmd" AbilCmd="AP_EliteBarracksTrain,2" Row="0" Column="0"/>
             <LayoutButtons Face="AP_MarauderMengsk" Type="AbilCmd" AbilCmd="AP_EliteBarracksTrain,0" Row="0" Column="1"/>
             <LayoutButtons Face="AP_GhostMengsk" Type="AbilCmd" AbilCmd="AP_EliteBarracksTrain,1" Row="0" Column="2"/>
@@ -5796,12 +6186,16 @@
         <RepairTime value="65"/>
         <AttackTargetPriority value="11"/>
         <AbilArray Link="AP_BarracksMengskLand"/>
+        <AbilArray Link="AP_BarracksMengskAcademyAddOns"/>
         <AbilArray Link="move"/>
         <AbilArray Link="stop"/>
         <BehaviorArray Link="AP_TerranBuildingBurnDown"/>
         <BehaviorArray Link="AP_FireSuppressionSystem"/>
         <CardLayouts>
             <LayoutButtons Face="Land" Type="AbilCmd" AbilCmd="AP_BarracksMengskLand,Execute" Row="2" Column="3"/>
+            <LayoutButtons Face="AP_RoyalGuardAcademyBuild" Type="AbilCmd" AbilCmd="AP_BarracksMengskAcademyAddOns,Build1" Row="2" Column="1"/>
+            <LayoutButtons Face="Cancel" Type="AbilCmd" AbilCmd="AP_BarracksMengskAcademyAddOns,30" Row="2" Column="4"/>
+            <LayoutButtons Face="AP_RoyalGuardHealingStationBuild" Type="AbilCmd" AbilCmd="AP_BarracksMengskAcademyAddOns,Build2" Row="2" Column="0"/>
             <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
             <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
@@ -7539,12 +7933,16 @@
         <AbilArray Link="BuildInProgress"/>
         <AbilArray Link="que5"/>
         <AbilArray Link="AP_EliteFactoryTrain"/>
+        <AbilArray Link="AP_FactoryMengskAcademyAddOns"/>
         <AbilArray Link="Rally"/>
         <AbilArray Link="AP_FactoryMengskLiftOff"/>
         <BehaviorArray Link="AP_TerranBuildingBurnDown"/>
         <BehaviorArray Link="AP_ReactorQueue"/>
         <BehaviorArray Link="AP_FireSuppressionSystem"/>
         <CardLayouts>
+            <LayoutButtons Face="AP_RoyalGuardAcademyBuild" Type="AbilCmd" AbilCmd="AP_FactoryMengskAcademyAddOns,Build1" Row="2" Column="1"/>
+            <LayoutButtons Face="Cancel" Type="AbilCmd" AbilCmd="AP_FactoryMengskAcademyAddOns,30" Row="2" Column="4"/>
+            <LayoutButtons Face="AP_RoyalGuardHealingStationBuild" Type="AbilCmd" AbilCmd="AP_FactoryMengskAcademyAddOns,Build2" Row="2" Column="0"/>
             <LayoutButtons Face="AP_SiegeTankMengsk" Type="AbilCmd" AbilCmd="AP_EliteFactoryTrain,Train1" Row="0" Column="0"/>
             <LayoutButtons Face="AP_GoliathMengsk" Type="AbilCmd" AbilCmd="AP_EliteFactoryTrain,Train3" Row="0" Column="1"/>
             <LayoutButtons Face="AP_ThorMengsk" Type="AbilCmd" AbilCmd="AP_EliteFactoryTrain,Train2" Row="0" Column="2"/>
@@ -7607,12 +8005,16 @@
         <RepairTime value="60"/>
         <AttackTargetPriority value="11"/>
         <AbilArray Link="AP_FactoryMengskLand"/>
+        <AbilArray Link="AP_FactoryMengskAcademyAddOns"/>
         <AbilArray Link="move"/>
         <AbilArray Link="stop"/>
         <BehaviorArray Link="AP_TerranBuildingBurnDown"/>
         <BehaviorArray Link="AP_FireSuppressionSystem"/>
         <CardLayouts>
             <LayoutButtons Face="Land" Type="AbilCmd" AbilCmd="AP_FactoryMengskLand,0" Row="2" Column="3"/>
+            <LayoutButtons Face="AP_RoyalGuardAcademyBuild" Type="AbilCmd" AbilCmd="AP_FactoryMengskAcademyAddOns,Build1" Row="2" Column="1"/>
+            <LayoutButtons Face="Cancel" Type="AbilCmd" AbilCmd="AP_FactoryMengskAcademyAddOns,30" Row="2" Column="4"/>
+            <LayoutButtons Face="AP_RoyalGuardHealingStationBuild" Type="AbilCmd" AbilCmd="AP_FactoryMengskAcademyAddOns,Build2" Row="2" Column="0"/>
             <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
             <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
@@ -8218,7 +8620,7 @@
             <LayoutButtons Face="AP_Ravager" Type="AbilCmd" AbilCmd="AP_MorphlingToRavager,0" Row="1" Column="1"/>
             <LayoutButtons Face="AP_Lurker" Type="AbilCmd" AbilCmd="AP_MorphlingToLurker,0" Row="1" Column="2"/>
             <LayoutButtons Face="AP_MorphlingToImpaler" Type="AbilCmd" AbilCmd="AP_MorphlingToImpaler,0" Row="1" Column="3"/>
-            <LayoutButtons Face="BroodLord" Type="AbilCmd" AbilCmd="AP_MorphlingToBroodLord,0" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_BroodLord" Type="AbilCmd" AbilCmd="AP_MorphlingToBroodLord,0" Row="2" Column="0"/>
             <LayoutButtons Face="AP_Viper" Type="AbilCmd" AbilCmd="AP_MorphlingToViper,0" Row="2" Column="1"/>
             <LayoutButtons Face="AP_GuardianSCBW" Type="AbilCmd" AbilCmd="AP_MorphlingToGuardianSCBW@Morph,0" Row="2" Column="2"/>
             <LayoutButtons Face="AP_DevourerSCBW" Type="AbilCmd" AbilCmd="AP_MorphlingToDevourerSCBW@Morph,0" Row="2" Column="3"/>
@@ -11873,11 +12275,6 @@
         <Mover value="AP_TossGrenade"/>
         <EditorCategories value="ObjectType:Projectile,ObjectFamily:Campaign"/>
     </CUnit>
-    <CUnit id="AP_MarineMengskSpiderMineLobWeapon" parent="MISSILE">
-        <Race value="Terr"/>
-        <Mover value="AP_TossGrenade"/>
-        <EditorCategories value="ObjectType:Projectile,ObjectFamily:Campaign"/>
-    </CUnit>
     <CUnit id="AP_NovaGadgetSwarmGrenadesWeapon" parent="MISSILE">
         <Race value="Terr"/>
         <Mover value="AP_TossGrenade"/>
@@ -12223,6 +12620,7 @@
         <AbilArray Link="AP_InfestorConsumption"/>
         <AbilArray Link="AP_InfestedTerrans"/>
         <AbilArray Link="AP_AmorphousArmorcloud"/>
+        <BehaviorArray Link="AP_InfestorNerfIndicator"/>
         <BehaviorArray Link="AP_CreepFrenzy13Crawler"/>
         <CardLayouts>
             <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
@@ -12311,6 +12709,7 @@
         <AbilArray Link="stop"/>
         <AbilArray Link="move"/>
         <AbilArray Link="AP_BurrowInfestorUp"/>
+        <BehaviorArray Link="AP_InfestorNerfIndicator"/>
         <BehaviorArray Link="AP_CreepFrenzy13Crawler"/>
         <CardLayouts>
             <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
@@ -13460,7 +13859,7 @@
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
-            <LayoutButtons Face="BroodLord" Type="AbilCmd" AbilCmd="AP_MutaliskMorphToBroodLord,Train1" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_BroodLord" Type="AbilCmd" AbilCmd="AP_MutaliskMorphToBroodLord,Train1" Row="2" Column="0"/>
             <LayoutButtons Face="AP_MutaliskRapidRegeneration" Type="Passive" Requirements="AP_HaveHotSRapidRegeneration" Row="1" Column="0"/>
             <LayoutButtons Face="AP_ExplosiveGlaive" Type="Passive" Requirements="AP_HaveHotSExplosiveGlaive" Row="1" Column="1"/>
             <LayoutButtons Face="AP_ViciousGlaive" Type="Passive" Requirements="AP_HaveHotSViciousGlaive" Row="1" Column="2"/>
@@ -13542,7 +13941,7 @@
             <LayoutButtons Face="AP_CorruptorIncubateScourge" Type="Passive" Requirements="AP_HaveCorruptorScourgeIncubation" Row="1" Column="2"/>
             <LayoutButtons Face="AP_CorruptorMonstrousResilience" Type="Passive" Requirements="AP_HaveCorruptorMonstrousResilience" Row="1" Column="3"/>
             <LayoutButtons Face="AP_CorruptorConstructRegeneration" Type="Passive" Requirements="AP_HaveCorruptorConstructRegeneration" Row="1" Column="4"/>
-            <LayoutButtons Face="BroodLord" Type="AbilCmd" AbilCmd="AP_MutaliskMorphToBroodLord,Train1" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_BroodLord" Type="AbilCmd" AbilCmd="AP_MutaliskMorphToBroodLord,Train1" Row="2" Column="0"/>
             <LayoutButtons Face="AP_Viper" Type="AbilCmd" AbilCmd="AP_MutaliskMorphToViper,Train1" Row="2" Column="1"/>
             <LayoutButtons Face="Cancel" Type="AbilCmd" AbilCmd="AP_Corruption,Cancel" Row="2" Column="4"/>
             <LayoutButtons Face="AP_GuardianSCBW" Type="AbilCmd" AbilCmd="AP_GuardianSCBW@Morph,Train1" Row="2" Column="2"/>
@@ -14222,6 +14621,7 @@
         <AbilArray Link="move"/>
         <AbilArray Link="Warpable"/>
         <AbilArray Link="ProgressRally"/>
+        <BehaviorArray Link="AP_ColossusNerfIndicator"/>
         <BehaviorArray Link="AP_SOAHeroicShieldProcBuff"/>
         <WeaponArray Link="AP_ColossusPurifierThermalLances" Turret="Colossus"/>
         <WeaponArray Link="AP_ColossusPurifierThermalLancesUpgraded" Turret="Colossus"/>
@@ -14232,6 +14632,7 @@
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
             <LayoutButtons Face="AP_ColossusRapidIgnition" Type="Passive" Requirements="AP_HaveColossusRapidIgnition" Row="1" Column="0"/>
+            <LayoutButtons Face="AP_ColossusExtendedThermalLance" Type="Passive" Requirements="AP_HaveColossusExtendedThermalLance" Row="1" Column="1"/>
             <LayoutButtons Face="AP_CliffWalk" Type="Passive" Row="2" Column="0"/>
             <LayoutButtons Face="AP_VoidColossusFireBeam" Type="Passive" Requirements="AP_HaveColossusFireLance" Row="2" Column="1"/>
         </CardLayouts>
@@ -20177,18 +20578,22 @@
         <AbilArray Link="BuildInProgress"/>
         <AbilArray Link="que5"/>
         <AbilArray Link="AP_EliteStarportTrain"/>
+        <AbilArray Link="AP_StarportMengskAcademyAddOns"/>
         <AbilArray Link="Rally"/>
         <AbilArray Link="AP_StarportMengskLiftOff"/>
         <BehaviorArray Link="AP_TerranBuildingBurnDown"/>
         <BehaviorArray Link="AP_ReactorQueue"/>
         <BehaviorArray Link="AP_FireSuppressionSystem"/>
         <CardLayouts>
+            <LayoutButtons Face="AP_RoyalGuardAcademyBuild" Type="AbilCmd" AbilCmd="AP_StarportMengskAcademyAddOns,Build1" Row="2" Column="1"/>
+            <LayoutButtons Face="Cancel" Type="AbilCmd" AbilCmd="AP_StarportMengskAcademyAddOns,30" Row="2" Column="4"/>
             <LayoutButtons Face="AP_VikingMengskFighter" Type="AbilCmd" AbilCmd="AP_EliteStarportTrain,1" Row="0" Column="0"/>
             <LayoutButtons Face="AP_WraithMengsk" Type="AbilCmd" AbilCmd="AP_EliteStarportTrain,3" Row="0" Column="1"/>
             <LayoutButtons Face="AP_LiberatorMengsk" Type="AbilCmd" AbilCmd="AP_EliteStarportTrain,2" Row="0" Column="2"/>
             <LayoutButtons Face="AP_BansheeMengsk" Type="AbilCmd" AbilCmd="AP_EliteStarportTrain,4" Row="0" Column="3"/>
             <LayoutButtons Face="AP_BattlecruiserMengsk" Type="AbilCmd" AbilCmd="AP_EliteStarportTrain,0" Row="0" Column="4"/>
             <LayoutButtons Face="Rally" Type="AbilCmd" AbilCmd="Rally,Rally1" Row="1" Column="4"/>
+            <LayoutButtons Face="AP_RoyalGuardHealingStationBuild" Type="AbilCmd" AbilCmd="AP_StarportMengskAcademyAddOns,Build2" Row="2" Column="0"/>
             <LayoutButtons Face="Lift" Type="AbilCmd" AbilCmd="AP_StarportMengskLiftOff,0" Row="2" Column="3"/>
             <LayoutButtons Face="Halt" Type="AbilCmd" AbilCmd="BuildInProgress,Halt" Row="2" Column="3"/>
             <LayoutButtons Face="Cancel" Type="AbilCmd" AbilCmd="que5,CancelLast" Row="2" Column="4"/>
@@ -20257,12 +20662,16 @@
         <RepairTime value="50"/>
         <AttackTargetPriority value="11"/>
         <AbilArray Link="AP_StarportMengskLand"/>
+        <AbilArray Link="AP_StarportMengskAcademyAddOns"/>
         <AbilArray Link="move"/>
         <AbilArray Link="stop"/>
         <BehaviorArray Link="AP_TerranBuildingBurnDown"/>
         <BehaviorArray Link="AP_FireSuppressionSystem"/>
         <CardLayouts>
             <LayoutButtons Face="Land" Type="AbilCmd" AbilCmd="AP_StarportMengskLand,0" Row="2" Column="3"/>
+            <LayoutButtons Face="AP_RoyalGuardAcademyBuild" Type="AbilCmd" AbilCmd="AP_StarportMengskAcademyAddOns,Build1" Row="2" Column="1"/>
+            <LayoutButtons Face="Cancel" Type="AbilCmd" AbilCmd="AP_StarportMengskAcademyAddOns,30" Row="2" Column="4"/>
+            <LayoutButtons Face="AP_RoyalGuardHealingStationBuild" Type="AbilCmd" AbilCmd="AP_StarportMengskAcademyAddOns,Build2" Row="2" Column="0"/>
             <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
             <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
@@ -20321,6 +20730,7 @@
         <AbilArray Link="AP_Repair"/>
         <AbilArray Link="AP_SCVHarvest"/>
         <AbilArray Link="AP_TerranBuild"/>
+        <AbilArray Link="AP_TerranBuildEliteFirstFree"/>
         <AbilArray Link="GatherSpecialObject"/>
         <AbilArray Link="CancelTerrazineHarvest"/>
         <AbilArray Link="AP_TerranBuildDrop"/>
@@ -20343,6 +20753,7 @@
             <LayoutButtons Face="TerranBuildAdvanced" Type="Submenu" SubmenuCardId="TBl2" Row="2" Column="1"/>
             <LayoutButtons Face="AP_SCVCliffJump" Type="Passive" Requirements="AP_HaveSCVCliffJump" Row="2" Column="3"/>
             <LayoutButtons Face="Halt" Type="AbilCmd" AbilCmd="AP_TerranBuild,30" Row="2" Column="4"/>
+            <LayoutButtons Face="Halt" Type="AbilCmd" AbilCmd="AP_TerranBuildEliteFirstFree,30" Row="2" Column="4"/>
             <LayoutButtons Face="Cancel" Type="AbilCmd" AbilCmd="CancelTerrazineHarvest,0" Row="2" Column="4"/>
             <LayoutButtons Face="AP_SCVRepairFree" Type="Passive" Requirements="AP_HaveSCVRepairFree" Row="2" Column="4"/>
         </CardLayouts>
@@ -20365,6 +20776,7 @@
             <LayoutButtons Face="AP_AutomatedRefinery" Type="AbilCmd" AbilCmd="AP_TerranBuild,18" Row="0" Column="1"/>
             <LayoutButtons Face="AP_SupplyDepotDrop" Type="AbilCmd" AbilCmd="AP_TerranBuildDrop,0" Row="0" Column="2"/>
             <LayoutButtons Face="AP_BarracksMengsk" Type="AbilCmd" AbilCmd="AP_TerranBuild,Build28" Row="0" Column="3"/>
+            <LayoutButtons Face="AP_BarracksMengskFirstBuildFree" Type="AbilCmd" Requirements="AP_ShowEliteBarracksFirstFreeButton" AbilCmd="AP_TerranBuildEliteFirstFree,Build1" Row="0" Column="3"/>
         </CardLayouts>
         <CardLayouts CardId="TBl2">
             <LayoutButtons Face="AP_GhostAcademy" Type="AbilCmd" AbilCmd="AP_TerranBuild,9" Row="0" Column="0"/>
@@ -20376,7 +20788,9 @@
             <LayoutButtons Face="AP_MercCompound" Type="AbilCmd" AbilCmd="AP_TerranBuild,12" Row="0" Column="1"/>
             <LayoutButtons Face="AP_Thor" Type="AbilCmd" AbilCmd="AP_TerranBuild,Build24" Row="1" Column="2"/>
             <LayoutButtons Face="AP_FactoryMengsk" Type="AbilCmd" AbilCmd="AP_TerranBuild,Build27" Row="1" Column="3"/>
+            <LayoutButtons Face="AP_FactoryMengskFirstBuildFree" Type="AbilCmd" Requirements="AP_ShowEliteFactoryFirstFreeButton" AbilCmd="AP_TerranBuildEliteFirstFree,Build2" Row="1" Column="3"/>
             <LayoutButtons Face="AP_StarportMengsk" Type="AbilCmd" AbilCmd="AP_TerranBuild,Build26" Row="2" Column="3"/>
+            <LayoutButtons Face="AP_StarportMengskFirstBuildFree" Type="AbilCmd" Requirements="AP_ShowEliteStarportFirstFreeButton" AbilCmd="AP_TerranBuildEliteFirstFree,Build3" Row="2" Column="3"/>
             <LayoutButtons Face="AP_TradeStructure" Type="AbilCmd" AbilCmd="AP_TerranBuild,Build29" Row="0" Column="4"/>
         </CardLayouts>
         <Radius value="0.375"/>
@@ -28292,6 +28706,7 @@
         <AbilArray Link="AP_BattlecruiserMengskHyperjumpTwoCharges"/>
         <AbilArray Link="AP_BattlecruiserMengskUnlockRank3"/>
         <BehaviorArray Link="AP_MengskVeterancyBattlecruiserMengskRank2"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <BehaviorArray Link="AP_MengskVeteranL1Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL2Tracker"/>
@@ -29490,6 +29905,7 @@
         <BehaviorArray Link="AP_MengskVeterancyVikingMengskRank2"/>
         <BehaviorArray Link="AP_VikingMengskFighterDodge"/>
         <BehaviorArray Link="AP_VikingMengskTacticalSuperiorityIndicator"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <BehaviorArray Link="AP_MengskVeteranL1Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL2Tracker"/>
@@ -29606,6 +30022,7 @@
         <BehaviorArray Link="AP_MengskVeterancyVikingMengskRank2"/>
         <BehaviorArray Link="AP_VikingMengskFighterDodge"/>
         <BehaviorArray Link="AP_VikingMengskTacticalSuperiorityIndicator"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <BehaviorArray Link="AP_MengskVeteranL1Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL2Tracker"/>
@@ -29703,6 +30120,7 @@
         <AbilArray Link="move"/>
         <AbilArray Link="AP_SiegeModeMengsk"/>
         <AbilArray Link="AP_SiegeTankMengskUnlockRank3"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <BehaviorArray Link="AP_MengskVeterancySiegeTankMengskRank2"/>
         <BehaviorArray Link="AP_MengskVeteranL1Tracker"/>
@@ -29789,6 +30207,7 @@
         <AbilArray Link="AP_UnsiegeMengsk"/>
         <AbilArray Link="AP_SiegeTankMengskSiegedTransportableMorph"/>
         <AbilArray Link="AP_SiegeTankMengskUnlockRank3"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <BehaviorArray Link="AP_MengskVeterancySiegeTankMengskRank2"/>
         <BehaviorArray Link="AP_SiegeTankMengskRangeBonus"/>
@@ -29888,6 +30307,7 @@
         <AbilArray Link="AP_ThorMengskSiegeTargetedIncreasedRange"/>
         <AbilArray Link="AP_ThorMengskSiegeTargetedLargeAoE"/>
         <AbilArray Link="AP_ThorMengskUnlockRank3"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <BehaviorArray Link="AP_MengskVeterancyThorMengskRank2"/>
         <BehaviorArray Link="AP_ThorMengskArmorAura"/>
@@ -29980,6 +30400,7 @@
         <AbilArray Link="stop"/>
         <AbilArray Link="AP_ThorMengskUnsiege"/>
         <AbilArray Link="AP_ThorMengskUnlockRank3"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <BehaviorArray Link="AP_MengskVeterancyThorMengskRank2"/>
         <BehaviorArray Link="AP_ThorMengskSiegeAttackRate"/>
@@ -30086,6 +30507,7 @@
         <BehaviorArray Link="AP_MengskVeteranL2Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL3Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL4Tracker"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <WeaponArray Link="AP_PunisherGrenadesMengsk"/>
         <EffectArray index="Create" value="AP_MengskVeteranTrigger"/>
@@ -30238,6 +30660,7 @@
         <BehaviorArray Link="AP_MengskVeteranL2Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL3Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL4Tracker"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <BehaviorArray Link="AP_GhostMengskGuidedStrike"/>
         <BehaviorArray Link="AP_GhostMengskPsychicEnhancerIndicator"/>
@@ -30733,15 +31156,17 @@
         <AbilArray Link="attack"/>
         <AbilArray Link="move"/>
         <AbilArray Link="Warpable"/>
-        <AbilArray Link="AP_MarineMengskSpiderMines"/>
+        <AbilArray Link="AP_MarineMengskRoyalStimpack"/>
+        <AbilArray Link="AP_MarineMengskRoyalStimpackUpgraded"/>
         <AbilArray Link="AP_MarineMengskUnlockRank3"/>
-        <AbilArray Link="AP_MarineMengskSpiderMineLob"/>
         <BehaviorArray Link="AP_MengskVeterancyMarineMengskRank2"/>
         <BehaviorArray Link="AP_MarineMengskProdigalSonRank2Bonus"/>
+        <BehaviorArray Link="AP_MarineMengskRoyalStimpackArmor"/>
         <BehaviorArray Link="AP_MengskVeteranL1Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL2Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL3Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL4Tracker"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <WeaponArray Link="AP_GaussRifleMengsk"/>
         <EffectArray index="Create" value="AP_MengskVeteranTrigger"/>
@@ -30751,14 +31176,15 @@
             <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
             <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
             <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
-            <LayoutButtons Face="AP_MarineMengskSpiderMines" Type="AbilCmd" AbilCmd="AP_MarineMengskSpiderMines,Execute" Row="2" Column="0"/>
-            <LayoutButtons Face="AP_MarineMengskSpiderMineLob" Type="AbilCmd" AbilCmd="AP_MarineMengskSpiderMineLob,Execute" Row="2" Column="1"/>
+            <LayoutButtons Face="AP_MarineMengskRoyalStimpack" Type="AbilCmd" AbilCmd="AP_MarineMengskRoyalStimpack,Execute" Row="2" Column="0"/>
+            <LayoutButtons Face="AP_MarineMengskRoyalStimpackUpgraded" Type="AbilCmd" AbilCmd="AP_MarineMengskRoyalStimpackUpgraded,Execute" Row="2" Column="0"/>
             <LayoutButtons Face="AP_LeadFarmer" Type="Passive" Requirements="AP_HaveMarineMengskVeterancyLevel4" Row="1" Column="2"/>
             <LayoutButtons Face="AP_MarineMengskCombatShield" Type="Passive" Requirements="AP_HaveMarineMengskCombatShield" Row="1" Column="3"/>
             <LayoutButtons Face="AP_MarineMengskProdigalSon" Type="Passive" Requirements="AP_HaveMarineMengskProdigalSon" Row="1" Column="4"/>
             <LayoutButtons Face="AP_MarineMengskVeterancy" Type="Passive" Row="1" Column="0"/>
             <LayoutButtons Face="AP_MarineMengskCombatDiagnosis" Type="Passive" Row="1" Column="1"/>
-            <LayoutButtons Face="AP_MarineMengskBuildABoom" Type="Passive" Requirements="AP_HaveMarineMengskBuildABoom" Row="2" Column="2"/>
+            <LayoutButtons Face="AP_MarineMengskTheGoodStuff" Type="Passive" Requirements="AP_HaveMarineMengskTheGoodStuff" Row="2" Column="1"/>
+            <LayoutButtons Face="AP_MarineMengskRegalWeaponry" Type="Passive" Requirements="AP_HaveMarineMengskRegalWeaponry" Row="2" Column="2"/>
             <LayoutButtons Face="AP_PromotionGranted" Type="AbilCmd" AbilCmd="AP_MarineMengskUnlockRank3,Execute" Row="2" Column="4"/>
             <LayoutButtons Face="AP_PromotionGranted" Type="Passive" Requirements="AP_MengskPromotionGranted" Row="2" Column="4"/>
         </CardLayouts>
@@ -30839,6 +31265,7 @@
         <BehaviorArray Link="AP_MengskVeteranL2Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL3Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL4Tracker"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <BehaviorArray Link="AP_GoliathMengskBaseWeapons"/>
         <BehaviorArray Link="AP_GoliathMengskRank2Weapons"/>
@@ -30937,6 +31364,7 @@
         <BehaviorArray Link="AP_MengskVeteranL2Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL3Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL4Tracker"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <BehaviorArray Link="AP_MedicMengskPhysicalTherapyDR1"/>
         <BehaviorArray Link="AP_MedicMengskPhysicalTherapyDR2"/>
@@ -31056,6 +31484,7 @@
         <BehaviorArray Link="AP_MengskVeteranL2Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL3Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL4Tracker"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <WeaponArray Turret="AP_Liberator"/>
         <CardLayouts>
@@ -31136,6 +31565,7 @@
         <BehaviorArray Link="AP_MengskVeteranL2Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL3Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL4Tracker"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <WeaponArray Turret="AP_LiberatorAG"/>
         <CardLayouts>
@@ -31196,6 +31626,7 @@
         <BehaviorArray Link="AP_MengskVeteranL2Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL3Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL4Tracker"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <BehaviorArray Link="AP_WraithMengskCloakEnergyDrainL1"/>
         <BehaviorArray Link="AP_WraithMengskCloakEnergyDrainL2"/>
@@ -31309,6 +31740,7 @@
         <BehaviorArray Link="AP_MengskVeteranL2Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL3Tracker"/>
         <BehaviorArray Link="AP_MengskVeteranL4Tracker"/>
+        <BehaviorArray Link="AP_RoyalGuardHealingTarget"/>
         <BehaviorArray Link="AP_MengskVeteranTrigger"/>
         <BehaviorArray Link="AP_BansheeMengskMovingWeaponCheck"/>
         <BehaviorArray Link="AP_BansheeMengskElusiveRotors"/>
@@ -33320,5 +33752,136 @@
         <Race value="Terr"/>
         <Mover value="AP_GlaiveWurmBounceMissile"/>
         <EditorCategories value="ObjectType:Projectile,ObjectFamily:Melee"/>
+    </CUnit>
+    <CUnit id="AP_RoyalGuardHealingStation">
+        <Description value="Button/Tooltip/AP_RoyalGuardHealingStationBuild"/>
+        <DeathRevealRadius value="3"/>
+        <Facing value="315"/>
+        <Race value="Terr"/>
+        <FlagArray index="Turnable" value="0"/>
+        <FlagArray index="PreventDefeat" value="1"/>
+        <FlagArray index="PreventDestroy" value="1"/>
+        <FlagArray index="PenaltyRevealed" value="1"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="TownAlert" value="1"/>
+        <FlagArray index="NoPortraitTalk" value="1"/>
+        <FlagArray index="ArmorDisabledWhileConstructing" value="1"/>
+        <FogVisibility value="Snapshot"/>
+        <PlaneArray index="Ground" value="1"/>
+        <Collide index="Burrow" value="1"/>
+        <Collide index="Ground" value="1"/>
+        <Collide index="Structure" value="1"/>
+        <Collide index="RoachBurrow" value="1"/>
+        <Collide index="ForceField" value="1"/>
+        <Collide index="Small" value="1"/>
+        <Attributes index="Armored" value="1"/>
+        <Attributes index="Mechanical" value="1"/>
+        <Attributes index="Structure" value="1"/>
+        <LifeStart value="400"/>
+        <LifeMax value="400"/>
+        <LifeArmor value="1"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranBuildingPlating"/>
+        <Sight value="9"/>
+        <CostCategory value="Technology"/>
+        <EnergyStart value="50"/>
+        <EnergyMax value="100"/>
+        <EnergyRegenRate value="0.5625"/>
+        <CostResource index="Minerals" value="100"/>
+        <CostResource index="Vespene" value="250"/>
+        <RepairTime value="25"/>
+        <AttackTargetPriority value="11"/>
+        <AbilArray Link="BuildInProgress"/>
+        <AbilArray Link="que5Addon"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="AP_RoyalGuardStationHeal"/>
+        <TurretArray value="AP_RoyalGuardStationYaw"/>
+        <BehaviorArray Link="AP_TerranBuildingBurnDown"/>
+        <BehaviorArray Link="AP_FireSuppressionSystem"/>
+        <CardLayouts>
+            <LayoutButtons Face="AP_RoyalGuardStationHeal" Type="AbilCmd" AbilCmd="AP_RoyalGuardStationHeal,Execute" Row="2" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="Cancel" Type="AbilCmd" AbilCmd="que5Addon,CancelLast" Row="2" Column="4"/>
+            <LayoutButtons Face="CancelBuilding" Type="AbilCmd" AbilCmd="BuildInProgress,Cancel" Row="2" Column="4"/>
+        </CardLayouts>
+        <Radius value="1"/>
+        <SeparationRadius value="1"/>
+        <Footprint value="Footprint2x2Contour"/>
+        <PlacementFootprint value="Footprint3x3AddOn2x2"/>
+        <AddedOnArray UnitLink="AP_BarracksMengsk" BehaviorLink="AP_RoyalGuardStationLink"/>
+        <AddedOnArray UnitLink="AP_FactoryMengsk" BehaviorLink="AP_RoyalGuardStationLink"/>
+        <AddedOnArray UnitLink="AP_StarportMengsk" BehaviorLink="AP_RoyalGuardStationLink"/>
+        <AddOnOffsetX value="2.5"/>
+        <AddOnOffsetY value="-0.5"/>
+        <ScoreMake value="75"/>
+        <ScoreKill value="75"/>
+        <ScoreResult value="BuildOrder"/>
+        <SubgroupPriority value="2"/>
+        <MinimapRadius value="1"/>
+        <EditorCategories value="ObjectType:Structure,ObjectFamily:Melee"/>
+        <TacticalAI value="TechLab"/>
+        <GlossaryPriority value="26"/>
+        <HotkeyCategory value="Unit/Category/TerranUnits"/>
+    </CUnit>
+    <CUnit id="AP_RoyalGuardAcademy">
+        <Description value="Button/Tooltip/AP_RoyalGuardAcademyBuild"/>
+        <DeathRevealRadius value="3"/>
+        <Facing value="315"/>
+        <Race value="Terr"/>
+        <FlagArray index="Turnable" value="0"/>
+        <FlagArray index="PreventDefeat" value="1"/>
+        <FlagArray index="PreventDestroy" value="1"/>
+        <FlagArray index="PenaltyRevealed" value="1"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="TownAlert" value="1"/>
+        <FlagArray index="NoPortraitTalk" value="1"/>
+        <FlagArray index="ArmorDisabledWhileConstructing" value="1"/>
+        <FogVisibility value="Snapshot"/>
+        <PlaneArray index="Ground" value="1"/>
+        <Collide index="Burrow" value="1"/>
+        <Collide index="Ground" value="1"/>
+        <Collide index="Structure" value="1"/>
+        <Collide index="RoachBurrow" value="1"/>
+        <Collide index="ForceField" value="1"/>
+        <Collide index="Small" value="1"/>
+        <Attributes index="Armored" value="1"/>
+        <Attributes index="Mechanical" value="1"/>
+        <Attributes index="Structure" value="1"/>
+        <LifeStart value="400"/>
+        <LifeMax value="400"/>
+        <LifeArmor value="1"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranBuildingPlating"/>
+        <Sight value="9"/>
+        <CostCategory value="Technology"/>
+        <CostResource index="Minerals" value="200"/>
+        <CostResource index="Vespene" value="50"/>
+        <RepairTime value="25"/>
+        <AttackTargetPriority value="11"/>
+        <AbilArray Link="BuildInProgress"/>
+        <AbilArray Link="que5Addon"/>
+        <BehaviorArray Link="AP_TerranBuildingBurnDown"/>
+        <BehaviorArray Link="AP_FireSuppressionSystem"/>
+        <CardLayouts>
+            <LayoutButtons Face="AP_RoyalGuardAcademyBonus" Type="Passive" Row="0" Column="0"/>
+            <LayoutButtons Face="Cancel" Type="AbilCmd" AbilCmd="que5Addon,CancelLast" Row="2" Column="4"/>
+            <LayoutButtons Face="CancelBuilding" Type="AbilCmd" AbilCmd="BuildInProgress,Cancel" Row="2" Column="4"/>
+        </CardLayouts>
+        <Radius value="1"/>
+        <SeparationRadius value="1"/>
+        <Footprint value="Footprint2x2Contour"/>
+        <PlacementFootprint value="Footprint3x3AddOn2x2"/>
+        <AddedOnArray UnitLink="AP_BarracksMengsk" BehaviorLink="AP_RoyalGuardAcademyLink"/>
+        <AddedOnArray UnitLink="AP_FactoryMengsk" BehaviorLink="AP_RoyalGuardAcademyLink"/>
+        <AddedOnArray UnitLink="AP_StarportMengsk" BehaviorLink="AP_RoyalGuardAcademyLink"/>
+        <AddOnOffsetX value="2.5"/>
+        <AddOnOffsetY value="-0.5"/>
+        <ScoreMake value="75"/>
+        <ScoreKill value="75"/>
+        <ScoreResult value="BuildOrder"/>
+        <SubgroupPriority value="2"/>
+        <MinimapRadius value="1"/>
+        <EditorCategories value="ObjectType:Structure,ObjectFamily:Melee"/>
+        <TacticalAI value="TechLab"/>
+        <GlossaryPriority value="26"/>
+        <HotkeyCategory value="Unit/Category/TerranUnits"/>
     </CUnit>
 </Catalog>

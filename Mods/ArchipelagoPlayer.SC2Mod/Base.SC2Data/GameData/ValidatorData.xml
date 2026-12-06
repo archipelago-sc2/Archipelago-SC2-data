@@ -25,10 +25,35 @@
         <Find value="1"/>
         <Value value="AP_HaveDisruptorPermanentCloak"/>
     </CValidatorPlayerRequirement>
-    <CValidatorPlayerRequirement id="AP_HaveMarineMengskBuildABoom">
+    <CValidatorUnitCompareVital id="AP_MarineMengskCasterInjured">
+        <WhichUnit Value="Caster"/>
+        <Compare value="LT"/>
+        <Value value="1"/>
+        <Type value="Fraction"/>
+    </CValidatorUnitCompareVital>
+    <CValidatorCombine id="AP_MarineMengskStimpackAutocast">
+        <Type value="Or"/>
+        <CombineArray value="AP_CasterIsFiringOrAnimatingWeapon"/>
+        <CombineArray value="AP_MarineMengskCasterInjured"/>
+    </CValidatorCombine>
+    <CValidatorPlayerRequirement id="AP_HaveMarineMengskRegalWeaponry">
         <Find value="1"/>
-        <Value value="AP_HaveMarineMengskBuildABoom"/>
+        <Value value="AP_HaveMarineMengskRegalWeaponry"/>
     </CValidatorPlayerRequirement>
+    <CValidatorCombine id="AP_NotHaveMarineMengskRegalWeaponry">
+        <Negate value="1"/>
+        <CombineArray value="AP_HaveMarineMengskRegalWeaponry"/>
+    </CValidatorCombine>
+    <CValidatorPlayerRequirement id="AP_HaveMarineMengskVeterancyLevel3">
+        <Find value="1"/>
+        <Value value="AP_HaveMarineMengskVeterancyLevel3"/>
+    </CValidatorPlayerRequirement>
+    <CValidatorUnitCompareBehaviorCount id="AP_MarineMengskHasRoyalStimpack">
+        <WhichUnit Value="Target"/>
+        <Compare value="GE"/>
+        <Value value="1"/>
+        <Behavior value="AP_MarineMengskRoyalStimpack"/>
+    </CValidatorUnitCompareBehaviorCount>
     <CValidatorPlayerRequirement id="AP_HaveMarineMengskProdigalSon">
         <Find value="1"/>
         <Value value="AP_HaveMarineMengskProdigalSon"/>
@@ -2403,6 +2428,10 @@
         <Find value="1"/>
         <Value value="AP_HaveHoverSiegeTank"/>
     </CValidatorPlayerRequirement>
+    <CValidatorPlayerRequirement id="AP_NotHaveSiegeTankServoCoolant">
+        <Find value="0"/>
+        <Value value="AP_HaveSiegeTankServoCoolant"/>
+    </CValidatorPlayerRequirement>
     <CValidatorPlayerRequirement id="AP_HaveGoliathJumpJets">
         <Find value="1"/>
         <Value value="AP_HaveGoliathJumpJets"/>
@@ -2769,9 +2798,9 @@
         <Find value="1"/>
         <Value value="AP_HaveMultiTaskMAFServosHellion"/>
     </CValidatorPlayerRequirement>
-    <CValidatorPlayerRequirement id="AP_HaveMultiTaskMAFServosSiegeTank">
+    <CValidatorPlayerRequirement id="AP_HaveSiegeTankSmartServos">
         <Find value="1"/>
-        <Value value="AP_HaveMultiTaskMAFServosSiegeTank"/>
+        <Value value="AP_HaveSiegeTankSmartServos"/>
     </CValidatorPlayerRequirement>
     <CValidatorPlayerRequirement id="AP_HaveMultiTaskMAFServosViking">
         <Find value="1"/>
@@ -6674,7 +6703,7 @@
         <CombineArray value="AP_HaveSiegeTankMengskAirlift"/>
     </CValidatorCombine>
     <CValidatorCombine id="AP_HaveEitherSiegeTankSmartServos">
-        <CombineArray value="AP_HaveMultiTaskMAFServosSiegeTank"/>
+        <CombineArray value="AP_HaveSiegeTankSmartServos"/>
         <CombineArray value="AP_HaveSiegeTankMengskSmartServos"/>
     </CValidatorCombine>
     <CValidatorPlayerRequirement id="AP_HaveSiegeTankMengskImprovedTankMode">
@@ -9576,4 +9605,101 @@
         <CombineArray value="AP_HaveGhostMengskGuidedStrike"/>
         <CombineArray value="AP_CasterIsBattlecruiserMengsk"/>
     </CValidatorCombine>
+    <CValidatorUnitCompareBehaviorCount id="AP_RoyalGuardStationHasLink">
+        <WhichUnit Value="Caster"/>
+        <Compare value="GT"/>
+        <Value value="0"/>
+        <Behavior value="AP_RoyalGuardStationLink"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorLocationCompareRange id="AP_RoyalGuardStationHealInRange">
+        <WhichLocation Value="TargetUnit"/>
+        <Compare value="LE"/>
+        <Range value="5"/>
+    </CValidatorLocationCompareRange>
+    <CValidatorUnitCompareBehaviorCount id="AP_RoyalGuardStationHealTarget">
+        <WhichUnit Value="Target"/>
+        <Compare value="GT"/>
+        <Value value="0"/>
+        <Behavior value="AP_RoyalGuardHealingTarget"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorPlayerRequirement id="AP_HaveRoyalMedbotEfficiency">
+        <Find value="1"/>
+        <Value value="AP_HaveRoyalMedbotEfficiency"/>
+    </CValidatorPlayerRequirement>
+    <CValidatorCombine id="AP_RoyalGuardStationHealHasEnergy">
+        <Type value="Or"/>
+        <CombineArray value="AP_HaveRoyalMedbotEfficiency"/>
+        <CombineArray value="healCasterMinEnergy"/>
+    </CValidatorCombine>
+    <CValidatorCombine id="AP_RoyalGuardStationHealValid">
+        <Type value="And"/>
+        <CombineArray value="AP_RoyalGuardStationHasParent"/>
+        <CombineArray value="AP_RoyalGuardStationHealTarget"/>
+        <CombineArray value="AP_RoyalGuardStationHealInRange"/>
+        <CombineArray value="NotWarpingIn"/>
+        <CombineArray value="HiddenCompareAB"/>
+        <CombineArray value="HiddenCompareBA"/>
+        <CombineArray value="NotVortexd"/>
+        <CombineArray value="AP_NotFullLife"/>
+    </CValidatorCombine>
+    <CValidatorCombine id="AP_RoyalGuardStationLandedStarport">
+        <Type value="Or"/>
+        <CombineArray value="AP_RoyalGuardStationLandedBarracks"/>
+        <CombineArray value="AP_RoyalGuardStationLandedFactory"/>
+        <CombineArray value="AP_RoyalGuardStationLandedStarportOnly"/>
+    </CValidatorCombine>
+    <CValidatorUnitType id="AP_RoyalGuardStationLandedBarracks">
+        <WhichUnit Value="Target"/>
+        <Value value="AP_BarracksMengsk"/>
+    </CValidatorUnitType>
+    <CValidatorUnitType id="AP_RoyalGuardStationLandedFactory">
+        <WhichUnit Value="Target"/>
+        <Value value="AP_FactoryMengsk"/>
+    </CValidatorUnitType>
+    <CValidatorUnitType id="AP_RoyalGuardStationLandedStarportOnly">
+        <WhichUnit Value="Target"/>
+        <Value value="AP_StarportMengsk"/>
+    </CValidatorUnitType>
+    <CValidatorLocationEnumArea id="AP_RoyalGuardStationStarportNearby">
+        <WhichLocation Value="CasterUnit"/>
+        <AreaArray Radius="2.625" Validator="AP_RoyalGuardStationLandedStarport"/>
+        <Compare value="GE"/>
+        <Count value="1"/>
+        <SearchFlags index="ExtendByUnitRadius" value="0"/>
+        <SearchFilters value="Ground,Structure;Self,Ally,Enemy,Neutral,Dead,Hidden,UnderConstruction"/>
+    </CValidatorLocationEnumArea>
+    <CValidatorCombine id="AP_RoyalGuardStationHasParent">
+        <Type value="And"/>
+        <CombineArray value="AP_RoyalGuardStationHasLink"/>
+        <CombineArray value="AP_RoyalGuardStationStarportNearby"/>
+    </CValidatorCombine>
+    <CValidatorCombine id="AP_RoyalGuardStationHasNoParent">
+        <CombineArray value="AP_RoyalGuardStationHasParent"/>
+        <Negate value="1"/>
+    </CValidatorCombine>
+    <CValidatorCombine id="AP_RoyalGuardStationShowDetached">
+        <Type value="And"/>
+        <CombineArray value="IsNotConstructing"/>
+        <CombineArray value="AP_RoyalGuardStationHasNoParent"/>
+    </CValidatorCombine>
+    <CValidatorPlayerRequirement id="AP_ValidateEliteBarracksFirstFree">
+        <WhichPlayer Value="Caster"/>
+        <Find value="1"/>
+        <Value value="AP_BuildEliteBarracksFirstFree"/>
+    </CValidatorPlayerRequirement>
+    <CValidatorPlayerRequirement id="AP_ValidateEliteFactoryFirstFree">
+        <WhichPlayer Value="Caster"/>
+        <Find value="1"/>
+        <Value value="AP_BuildEliteFactoryFirstFree"/>
+    </CValidatorPlayerRequirement>
+    <CValidatorPlayerRequirement id="AP_ValidateEliteStarportFirstFree">
+        <WhichPlayer Value="Caster"/>
+        <Find value="1"/>
+        <Value value="AP_BuildEliteStarportFirstFree"/>
+    </CValidatorPlayerRequirement>
+    <CValidatorUnitCompareBehaviorCount id="AP_RoyalGuardAcademyHasLink">
+        <Compare value="GT"/>
+        <Value value="0"/>
+        <Behavior value="AP_RoyalGuardAcademyLink"/>
+    </CValidatorUnitCompareBehaviorCount>
 </Catalog>
