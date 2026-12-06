@@ -353,6 +353,11 @@ void AP_VictoryScreenOpen() {
         u = UnitGroupUnit(g, i);
         UnitSetState(u, c_unitStateHidden, true);
     }
+    SoundChannelMute(UserGroup, c_soundCategoryCombat, true);
+    SoundChannelMute(UserGroup, c_soundCategorySpell, true);
+    SoundChannelMute(UserGroup, c_soundCategoryMovement, true);
+    SoundChannelMute(UserGroup, c_soundCategoryAlert, true);
+    SoundChannelMute(UserGroup, c_soundCategoryDeath, true);
     UnitClearSelection(User);
     PauseGame(true, true);
     AdjustGameMenu(true);
