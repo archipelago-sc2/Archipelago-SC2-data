@@ -53,6 +53,7 @@ static int NextMapIndex = 0;
 static bool GamePaused = false;
 static fixed UnpauseTimeScale = 1;
 static unitgroup UnpauseSelection;
+static color LightBlue = Color(0, 0, 100);
 
 struct LocationContainer {
     int label;
@@ -224,6 +225,7 @@ static void UpdateNextMapButtons() {
     text t;
     string image;
     string hover;
+    string style;
     for (i = 0; i < NEXT_MAX_COUNT; i += 1)
     {
         if (
@@ -253,6 +255,13 @@ static void UpdateNextMapButtons() {
         if (image != "") {
             DialogControlSetPropertyAsString(ButtonNextMission[i], c_triggerControlPropertyImage, UserGroup, image);
             DialogControlSetPropertyAsString(ButtonNextMission[i], c_triggerControlPropertyHoverImage, UserGroup, hover);
+        }
+        if (i < lib5BD4895D_gv_aP_Core_NextMapUnfinishedCount) {
+            log("setting unfinished mission button style");
+            style = "AP_StandardButtonLightBlue";
+            DialogControlSetPropertyAsString(ButtonNextMission[i], c_triggerControlPropertyStyle, UserGroup, style);
+            t = StringToText("This mission has an unfinished Victory Location.");
+            DialogControlSetPropertyAsText(ButtonNextMission[i], c_triggerControlPropertyTooltip, UserGroup, t);
         }
     }
 }
@@ -369,7 +378,9 @@ void AP_VictoryScreenOpen() {
     lib15EF4C78_gf_SetHeroPanelUnit(1, null, User);
     lib15EF4C78_gf_SetHeroPanelUnit(2, null, User);
     lib15EF4C78_gf_SetHeroPanelUnit(3, null, User);
-    lib5BD4895D_gf_AP_Core_showHideObjectivePanel(false);
+    if (lib5BD4895D_gv_aP_Core_objectivePanelInitialized) {
+        lib5BD4895D_gf_AP_Core_showHideObjectivePanel(false);
+    }
     lib5BD4895D_gf_AP_Core_showHideChatbox(User, false);
     lib5BD4895D_gf_AP_Core_bankUpdate("Finished");
     for (i = 0; i < 20; i += 1) {

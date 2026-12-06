@@ -329,6 +329,14 @@ bool auto_lib5BD4895D_gf_AP_Core_bankCoreOptionsRead_TriggerFunc (bool testConds
         lib5BD4895D_gf_AP_Core_StartNextMap(lv_value);
     }
 
+    lv_key = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_NEXT_MAP_UNFINISHED_COUNT;
+    if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
+        lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
+        lib5BD4895D_gv_aP_Core_NextMapUnfinishedCount = StringToInt(lv_value);
+        TextExpressionSetToken("Param/Expression/lib_5BD4895D_6603586E", "A", IntToText(lib5BD4895D_gv_aP_Core_NextMapUnfinishedCount));
+        TriggerDebugOutput(1, TextExpressionAssemble("Param/Expression/lib_5BD4895D_6603586E"), true);
+    }
+
     lv_index = 1;
     for ( ; ( (auto52FA54C7_ai >= 0 && lv_index <= auto52FA54C7_ae) || (auto52FA54C7_ai < 0 && lv_index >= auto52FA54C7_ae) ) ; lv_index += auto52FA54C7_ai ) {
         lv_key = (lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_NEXT_MAP_NAME + IntToString(lv_index));
@@ -1323,6 +1331,7 @@ void lib5BD4895D_gf_AP_Core_initObjectivePanel () {
     DialogControlHookup(lib5BD4895D_gv_aP_Core_objectivePanel.lv_dialogPanel, c_triggerControlTypePanel, "AP_MasteryObjectiveListBox");
     DialogControlSetVisible(DialogControlLastCreated(), PlayerGroupAll(), false);
     lib5BD4895D_gv_aP_Core_objectivePanel.lv_categories[lib5BD4895D_gf_AP_Core_objectiveCategoryToInteger(lib5BD4895D_ge_APObjectiveCategory_Mastery)].lv_listPanel = DialogControlLastCreated();
+    lib5BD4895D_gv_aP_Core_objectivePanelInitialized = true;
 }
 
 void lib5BD4895D_gf_AP_Core_addObjective (int lp_objective, int lp_category, bool lp_hasCounter, string lp_counterSuffix, int lp_counterValue, int lp_counterMax, bool lp_hasTimer, timer lp_timer, bool lp_hideIfNoLocs) {
@@ -1781,6 +1790,9 @@ void lib5BD4895D_gf_AP_Core_setObjectiveVisibility (int lp_objective, bool lp_vi
 void lib5BD4895D_gf_AP_Core_showHideObjectivePanel (bool lp_visibility) {
     // Automatic Variable Declarations
     // Implementation
+    if (true) {
+    }
+
     DialogControlSetVisible(lib5BD4895D_gv_aP_Core_objectivePanel.lv_dialogPanel, PlayerGroupAll(), lp_visibility);
 }
 
