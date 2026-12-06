@@ -3505,37 +3505,6 @@ int lib15EF4C78_gf_AP_Player_getKerriganLevel (int lp_player) {
     return lib15EF4C78_gv_zS_KerriganLevel[lp_player];
 }
 
-void lib15EF4C78_gf_CM_Mengsk_ApplyBuildABoomCharges (unit lp_unit) {
-    // Variable Declarations
-    int lv_index;
-    int lv_bonusCharges;
-    int lv_displayedRank;
-
-    // Automatic Variable Declarations
-    // Variable Initialization
-
-    // Implementation
-    if (((lp_unit == null) || (UnitGetType(lp_unit) != "AP_MarineMengsk"))) {
-        return ;
-    }
-
-    lv_displayedRank = (UnitXPGetCurrentLevel(lp_unit, null) - 1);
-    if ((lv_displayedRank < 0)) {
-        lv_displayedRank = 0;
-    }
-
-    if ((lv_displayedRank > 3)) {
-        lv_displayedRank = 3;
-    }
-
-    lv_bonusCharges = (3 - lv_displayedRank);
-    lv_index = 0;
-    while ((lv_index < lv_bonusCharges)) {
-        UnitCreateEffectUnit(lp_unit, "AP_MarineMengskSpiderMinesRemoveCharge", lp_unit);
-        lv_index = (lv_index + 1);
-    }
-}
-
 void lib15EF4C78_gf_CM_Mengsk_GrantRoyalAcademyXP (unit lp_unit) {
     // Automatic Variable Declarations
     // Implementation
@@ -3543,7 +3512,7 @@ void lib15EF4C78_gf_CM_Mengsk_GrantRoyalAcademyXP (unit lp_unit) {
         return ;
     }
 
-    lib15EF4C78_gf_CM_Mengsk_AwardXP(lp_unit, 900.0);
+    lib15EF4C78_gf_CM_Mengsk_GrantRank1XP(lp_unit, 0.0);
 }
 
 int lib15EF4C78_gf_CM_Mengsk_MarauderDisplayedRank (unit lp_unit) {
@@ -3741,7 +3710,109 @@ bool lib15EF4C78_gf_CM_Mengsk_IsRank2Capped (unit lp_unit) {
     return ((lv_veterancy != "") && (UnitXPGetCurrentLevel(lp_unit, lv_veterancy) >= 3));
 }
 
+bool lib15EF4C78_gf_CM_Mengsk_AcademyIsAttached (unit lp_academy, unit lp_producer) {
+    // Variable Declarations
+    string lv_producerType;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Implementation
+    if (((lp_academy == null) || (lp_producer == null) || (UnitIsAlive(lp_academy) == false) || (UnitIsAlive(lp_producer) == false))) {
+        return false;
+    }
+
+    lv_producerType = UnitGetType(lp_producer);
+    if (((lv_producerType == "AP_BarracksMengsk") || (lv_producerType == "AP_FactoryMengsk") || (lv_producerType == "AP_StarportMengsk")) && (UnitAddOnChild(lp_producer, 0) == lp_academy) && (UnitAddOnParent(lp_academy) == lp_producer)) {
+        return true;
+    }
+
+    return false;
+}
+
+void lib15EF4C78_gf_CM_Mengsk_GrantRank1XP (unit lp_unit, fixed lp_maxXP) {
+    // Variable Declarations
+    string lv_veterancy;
+    string lv_behavior;
+    int lv_index;
+    fixed lv_rank1XP;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_veterancy = "";
+    lv_behavior = "";
+    lv_index = 1;
+
+    // Implementation
+    if ((lp_unit == null)) {
+        return ;
+    }
+
+    while ((lv_veterancy == "") && (lv_index <= UnitBehaviorCountAll(lp_unit))) {
+        lv_behavior = UnitBehaviorGet(lp_unit, lv_index);
+        if ((CatalogEntryClass(c_gameCatalogBehavior, lv_behavior) == CatalogEntryClass(c_gameCatalogBehavior, "AP_MengskVeterancyMarineMengsk"))) {
+            lv_veterancy = lv_behavior;
+        }
+
+        lv_index = (lv_index + 1);
+    }
+    if ((lv_veterancy == "")) {
+        return ;
+    }
+
+    lv_rank1XP = libNtve_gf_CatalogFieldValueGetAsReal(c_gameCatalogBehavior, lv_veterancy, "VeterancyLevelArray[1].MinVeterancyXP", UnitGetOwner(lp_unit));
+    if ((lp_maxXP > 0.0)) {
+        lv_rank1XP = MinF(lv_rank1XP, lp_maxXP);
+    }
+
+    if ((lv_veterancy == lib15EF4C78_gf_CM_Mengsk_LockedVeterancy(lp_unit))) {
+        lv_rank1XP = MinF(lv_rank1XP, MaxF(0.0, (libNtve_gf_CatalogFieldValueGetAsReal(c_gameCatalogBehavior, lv_veterancy, "VeterancyLevelArray[2].MinVeterancyXP", UnitGetOwner(lp_unit)) - UnitXPGetCurrentXP(lp_unit, lv_veterancy))));
+    }
+
+    if ((lv_rank1XP > 0.0)) {
+        UnitXPAddXP(lp_unit, lv_veterancy, lv_rank1XP);
+    }
+
+}
+
+void lib15EF4C78_gf_CM_Mengsk_GrantIndoctrinatorXP (unit lp_unit) {
+    // Automatic Variable Declarations
+    // Implementation
+    lib15EF4C78_gf_CM_Mengsk_GrantRank1XP(lp_unit, 1500.0);
+}
+
+fixed lib15EF4C78_gf_CM_Mengsk_DifficultyXPBonus (int lp_player) {
+    // Variable Declarations
+    int lv_difficulty;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Implementation
+    lv_difficulty = PlayerDifficulty(lp_player);
+    if ((lv_difficulty == 1)) {
+        return 1.0;
+    }
+
+    if ((lv_difficulty == 2)) {
+        return 0.5;
+    }
+
+    if ((lv_difficulty == 3)) {
+        return 0.2;
+    }
+
+    return 0.0;
+}
+
 void lib15EF4C78_gf_CM_Mengsk_AwardXP (unit lp_unit, fixed lp_xp) {
+    // Automatic Variable Declarations
+    // Implementation
+    lp_xp = (lp_xp * (1.0 + lib15EF4C78_gf_CM_Mengsk_DifficultyXPBonus(UnitGetOwner(lp_unit))));
+    lib15EF4C78_gf_CM_Mengsk_AwardXPWithGlobalBonus(lp_unit, lp_xp);
+}
+
+void lib15EF4C78_gf_CM_Mengsk_AwardXPWithGlobalBonus (unit lp_unit, fixed lp_xp) {
     // Variable Declarations
     string lv_veterancy;
     fixed lv_rank2XP;
@@ -3750,6 +3821,9 @@ void lib15EF4C78_gf_CM_Mengsk_AwardXP (unit lp_unit, fixed lp_xp) {
     // Variable Initialization
 
     // Implementation
+    if ((TechTreeUpgradeCount(UnitGetOwner(lp_unit), "AP_RoyalGuardExperienceBonus", c_techCountCompleteOnly) >= 1)) {
+        lp_xp = (lp_xp * (1.0 + lib15EF4C78_gv_cM_Mengsk_ExperienceUpgradeXPBonus));
+    }
     lib15EF4C78_gf_CM_Mengsk_ActivateRank3Veterancy(lp_unit);
     lv_veterancy = lib15EF4C78_gf_CM_Mengsk_LockedVeterancy(lp_unit);
     if ((lv_veterancy != "")) {
@@ -3763,6 +3837,87 @@ void lib15EF4C78_gf_CM_Mengsk_AwardXP (unit lp_unit, fixed lp_xp) {
         UnitGroupRemove(lib15EF4C78_gv_cM_Mengsk_XPHungryUnits, lp_unit);
     }
 
+}
+
+void lib15EF4C78_gf_CM_Mengsk_EliteFreeBuildProgress (unit lp_building, int lp_stage) {
+    // Variable Declarations
+    int lv_player;
+    int lv_buildingIndex;
+    string lv_charge;
+    string lv_spentUpgrade;
+
+    // Automatic Variable Declarations
+    string autoC0DE5116_val;
+    int autoC0DE513C_val;
+
+    // Variable Initialization
+
+    // Implementation
+    if ((lp_building == null)) {
+        return ;
+    }
+
+    lv_player = UnitGetOwner(lp_building);
+    if (((lv_player < 0) || (lv_player > 15))) {
+        return ;
+    }
+
+    autoC0DE5116_val = UnitGetType(lp_building);
+    if (autoC0DE5116_val == "AP_BarracksMengsk") {
+        lv_buildingIndex = 0;
+        lv_charge = "AP_EliteBarracksFirstBuildFree";
+        lv_spentUpgrade = "AP_EliteBarracksFirstBuildSpent";
+    }
+    else if (autoC0DE5116_val == "AP_FactoryMengsk") {
+        lv_buildingIndex = 1;
+        lv_charge = "AP_EliteFactoryFirstBuildFree";
+        lv_spentUpgrade = "AP_EliteFactoryFirstBuildSpent";
+    }
+    else if (autoC0DE5116_val == "AP_StarportMengsk") {
+        lv_buildingIndex = 2;
+        lv_charge = "AP_EliteStarportFirstBuildFree";
+        lv_spentUpgrade = "AP_EliteStarportFirstBuildSpent";
+    }
+    else {
+        return ;
+    }
+    autoC0DE513C_val = lp_stage;
+    if (autoC0DE513C_val == c_unitProgressStageStart) {
+        if (((lib15EF4C78_gv_cM_Mengsk_EliteFreeBuildCompleted[lv_player][lv_buildingIndex] == true) || (lib15EF4C78_gv_cM_Mengsk_EliteFreeBuildUnit[lv_player][lv_buildingIndex] != null) || ((UnitHasBehavior(lp_building, "AP_EliteFirstBuildFreeMarker") == false) && (PlayerGetChargeUsed(lv_player, lv_charge) < 1.0)))) {
+            return ;
+        }
+
+        lib15EF4C78_gv_cM_Mengsk_EliteFreeBuildUnit[lv_player][lv_buildingIndex] = lp_building;
+    }
+    else if (autoC0DE513C_val == c_unitProgressStageComplete) {
+        lib15EF4C78_gv_cM_Mengsk_EliteFreeBuildCompleted[lv_player][lv_buildingIndex] = true;
+        if ((lib15EF4C78_gv_cM_Mengsk_EliteFreeBuildUnit[lv_player][lv_buildingIndex] == lp_building)) {
+            lib15EF4C78_gv_cM_Mengsk_EliteFreeBuildUnit[lv_player][lv_buildingIndex] = null;
+        }
+
+    }
+    else if (autoC0DE513C_val == c_unitProgressStageCancel) {
+        if ((lib15EF4C78_gv_cM_Mengsk_EliteFreeBuildUnit[lv_player][lv_buildingIndex] != lp_building)) {
+            return ;
+        }
+
+        lib15EF4C78_gv_cM_Mengsk_EliteFreeBuildUnit[lv_player][lv_buildingIndex] = null;
+        if ((lib15EF4C78_gv_cM_Mengsk_EliteFreeBuildCompleted[lv_player][lv_buildingIndex] == true)) {
+            return ;
+        }
+
+        libNtve_gf_PlayerRemoveChargeUsed(lv_player, lv_charge);
+        libNtve_gf_SetUpgradeLevelForPlayer(lv_player, lv_spentUpgrade, 0);
+        return ;
+    }
+    else {
+        return ;
+    }
+    if ((PlayerGetChargeUsed(lv_player, lv_charge) < 1.0)) {
+        PlayerAddChargeUsed(lv_player, lv_charge, 1.0);
+    }
+
+    libNtve_gf_SetUpgradeLevelForPlayer(lv_player, lv_spentUpgrade, 1);
 }
 
 void lib15EF4C78_gf_RemoveUnusedStartingUnits (unitgroup lp_startingUnits, string lp_desiredFaction, bool lp_hiveUpgrade) {
@@ -8801,56 +8956,6 @@ void lib15EF4C78_gt_AP_Triggers_Kerrigan_HeroReviveOnBehaviorExpiry_Init () {
 }
 
 //--------------------------------------------------------------------------------------------------
-// Trigger: CM_Mengsk_MarineMengskUpgrades
-//--------------------------------------------------------------------------------------------------
-bool lib15EF4C78_gt_CM_Mengsk_MarineMengskUpgrades_Func (bool testConds, bool runActions) {
-    // Variable Declarations
-    unitgroup lv_unitGroup;
-    unit lv_unit;
-
-    // Automatic Variable Declarations
-    unitgroup auto60C9F39A_g;
-    int auto60C9F39A_u;
-    unit auto60C9F39A_var;
-
-    // Variable Initialization
-    lv_unitGroup = UnitGroupEmpty();
-
-    // Conditions
-    if (testConds) {
-        if (!((EventUpgradeName() == "AP_MarineMengskBuildABoom"))) {
-            return false;
-        }
-
-        if (!((EventUpgradeLevelDelta() >= 1))) {
-            return false;
-        }
-    }
-
-    // Actions
-    if (!runActions) {
-        return true;
-    }
-
-    lv_unitGroup = UnitGroup("AP_MarineMengsk", EventPlayer(), RegionEntireMap(), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
-    auto60C9F39A_g = lv_unitGroup;
-    auto60C9F39A_u = UnitGroupCount(auto60C9F39A_g, c_unitCountAll);
-    for (;; auto60C9F39A_u -= 1) {
-        auto60C9F39A_var = UnitGroupUnitFromEnd(auto60C9F39A_g, auto60C9F39A_u);
-        if (auto60C9F39A_var == null) { break; }
-        lv_unit = auto60C9F39A_var;
-        lib15EF4C78_gf_CM_Mengsk_ApplyBuildABoomCharges(lv_unit);
-    }
-    return true;
-}
-
-//--------------------------------------------------------------------------------------------------
-void lib15EF4C78_gt_CM_Mengsk_MarineMengskUpgrades_Init () {
-    lib15EF4C78_gt_CM_Mengsk_MarineMengskUpgrades = TriggerCreate("lib15EF4C78_gt_CM_Mengsk_MarineMengskUpgrades_Func");
-    TriggerAddEventUpgradeLevelChanged(lib15EF4C78_gt_CM_Mengsk_MarineMengskUpgrades, lib15EF4C78_gf_AP_GetPlayerId());
-}
-
-//--------------------------------------------------------------------------------------------------
 // Trigger: CM_Mengsk_MedicMengskUpgrades
 //--------------------------------------------------------------------------------------------------
 bool lib15EF4C78_gt_CM_Mengsk_MedicMengskUpgrades_Func (bool testConds, bool runActions) {
@@ -8960,6 +9065,7 @@ bool lib15EF4C78_gt_AP_Player_ToggleHellionHellbat_Func (bool testConds, bool ru
     abilcmd lv_abilcmd;
     abilcmd lv_abilcmdHellionToggleOff;
     abilcmd lv_abilcmdHellbatToggleOff;
+    unitgroup lv_factories;
 
     // Automatic Variable Declarations
     unitgroup autoE4324FC7_g;
@@ -8967,6 +9073,7 @@ bool lib15EF4C78_gt_AP_Player_ToggleHellionHellbat_Func (bool testConds, bool ru
     unit autoE4324FC7_var;
 
     // Variable Initialization
+    lv_factories = UnitGroupEmpty();
 
     // Conditions
     if (testConds) {
@@ -8999,7 +9106,9 @@ bool lib15EF4C78_gt_AP_Player_ToggleHellionHellbat_Func (bool testConds, bool ru
 
     lv_abilcmdHellionToggleOff = OrderGetAbilityCommand(OrderSetAutoCast(AbilityCommand("AP_FactoryTrain", 5), false));
     lv_abilcmdHellbatToggleOff = OrderGetAbilityCommand(OrderSetAutoCast(AbilityCommand("AP_FactoryTrain", 13), false));
-    autoE4324FC7_g = UnitGroup("AP_Factory", EventPlayer(), RegionEntireMap(), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    UnitGroupAddUnitGroup(lv_factories, UnitGroup("AP_Factory", EventPlayer(), RegionEntireMap(), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0));
+    UnitGroupAddUnitGroup(lv_factories, UnitGroup("AP_FactoryFlying", EventPlayer(), RegionEntireMap(), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0));
+    autoE4324FC7_g = lv_factories;
     autoE4324FC7_u = UnitGroupCount(autoE4324FC7_g, c_unitCountAll);
     for (;; autoE4324FC7_u -= 1) {
         autoE4324FC7_var = UnitGroupUnitFromEnd(autoE4324FC7_g, autoE4324FC7_u);
@@ -9854,34 +9963,41 @@ void lib15EF4C78_gt_CM_Mengsk_RegisterVeteranUnit_Init () {
 }
 
 //--------------------------------------------------------------------------------------------------
-// Trigger: CM_Mengsk_RemoveVeteranUnit
+// Trigger: CM_Mengsk_AcademyMarkTrainedUnit
 //--------------------------------------------------------------------------------------------------
-bool lib15EF4C78_gt_CM_Mengsk_RemoveVeteranUnit_Func (bool testConds, bool runActions) {
+bool lib15EF4C78_gt_CM_Mengsk_AcademyMarkTrainedUnit_Func (bool testConds, bool runActions) {
     // Variable Declarations
-    unit lv_levellingunit;
-    int lv_statusframe;
+    unit lv_producer;
+    unit lv_trained;
+    unit lv_academy;
 
     // Automatic Variable Declarations
     // Variable Initialization
-    lv_levellingunit = EventPlayerEffectUsedUnit(c_effectUnitCaster);
-    lv_statusframe = c_invalidDialogControlId;
 
     // Actions
     if (!runActions) {
         return true;
     }
 
-    DialogControlHookupUnitStatus(c_triggerControlTypeUnitStatusBar, "HealthBar", lv_levellingunit);
-    lv_statusframe = DialogControlLastCreated();
-    DialogControlSetAnimationState(lv_statusframe, PlayerGroupAll(), "Rank", IntToString(UnitXPGetCurrentLevel(lv_levellingunit, null)));
-    UnitGroupRemove(lib15EF4C78_gv_cM_Mengsk_XPHungryUnits, lv_levellingunit);
+    lv_producer = EventUnit();
+    lv_trained = EventUnitProgressUnit();
+    if (((lv_producer == null) || (lv_trained == null) || (UnitIsAlive(lv_trained) == false) || (UnitHasBehavior(lv_trained, "AP_RoyalGuardHealingTarget") == false) || (UnitGetOwner(lv_trained) != UnitGetOwner(lv_producer)))) {
+        return true;
+    }
+
+    lv_academy = UnitAddOnChild(lv_producer, 0);
+    if (((lv_academy == null) || (UnitGetType(lv_academy) != "AP_RoyalGuardAcademy") || (lib15EF4C78_gf_CM_Mengsk_AcademyIsAttached(lv_academy, lv_producer) == false) || (UnitFilterMatch(lv_academy, UnitGetOwner(lv_producer), UnitFilter(0, 0, 0, (1 << (c_targetFilterUnderConstruction - 32)))) == false))) {
+        return true;
+    }
+
+    lib15EF4C78_gf_CM_Mengsk_GrantIndoctrinatorXP(lv_trained);
     return true;
 }
 
 //--------------------------------------------------------------------------------------------------
-void lib15EF4C78_gt_CM_Mengsk_RemoveVeteranUnit_Init () {
-    lib15EF4C78_gt_CM_Mengsk_RemoveVeteranUnit = TriggerCreate("lib15EF4C78_gt_CM_Mengsk_RemoveVeteranUnit_Func");
-    TriggerAddEventPlayerEffectUsed(lib15EF4C78_gt_CM_Mengsk_RemoveVeteranUnit, c_playerAny, "AP_MengskVeteranMaxedTrigger");
+void lib15EF4C78_gt_CM_Mengsk_AcademyMarkTrainedUnit_Init () {
+    lib15EF4C78_gt_CM_Mengsk_AcademyMarkTrainedUnit = TriggerCreate("lib15EF4C78_gt_CM_Mengsk_AcademyMarkTrainedUnit_Func");
+    TriggerAddEventUnitTrainProgress(lib15EF4C78_gt_CM_Mengsk_AcademyMarkTrainedUnit, null, c_unitProgressStageComplete);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9905,6 +10021,10 @@ bool lib15EF4C78_gt_CM_Mengsk_VeteranDing_Func (bool testConds, bool runActions)
     DialogControlHookupUnitStatus(c_triggerControlTypeUnitStatusBar, "HealthBar", lv_levellingunit);
     lv_statusframe = DialogControlLastCreated();
     DialogControlSetAnimationState(lv_statusframe, PlayerGroupAll(), "Rank", IntToString(UnitXPGetCurrentLevel(lv_levellingunit, null)));
+    if ((EventPlayerEffectUsed() == "AP_MengskVeteranMaxedTrigger")) {
+        UnitGroupRemove(lib15EF4C78_gv_cM_Mengsk_XPHungryUnits, lv_levellingunit);
+    }
+
     return true;
 }
 
@@ -9912,6 +10032,149 @@ bool lib15EF4C78_gt_CM_Mengsk_VeteranDing_Func (bool testConds, bool runActions)
 void lib15EF4C78_gt_CM_Mengsk_VeteranDing_Init () {
     lib15EF4C78_gt_CM_Mengsk_VeteranDing = TriggerCreate("lib15EF4C78_gt_CM_Mengsk_VeteranDing_Func");
     TriggerAddEventPlayerEffectUsed(lib15EF4C78_gt_CM_Mengsk_VeteranDing, c_playerAny, "AP_MengskVeteranLevelUpDummy");
+    TriggerAddEventPlayerEffectUsed(lib15EF4C78_gt_CM_Mengsk_VeteranDing, c_playerAny, "AP_MengskVeteranMaxedTrigger");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: CM_Mengsk_EliteFreeBuildPlaced
+//--------------------------------------------------------------------------------------------------
+bool lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    unit lv_scv;
+    int lv_player;
+    int lv_command;
+    string lv_pendingUpgrade;
+    int lv_orderIndex;
+    bool lv_stillOrdered;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_pendingUpgrade = "";
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    lv_command = AbilityCommandGetCommand(OrderGetAbilityCommand(EventUnitOrder()));
+    if ((lv_command < 0) || (lv_command > 2)) {
+        return true;
+    }
+    UISetTargetingOrder(PlayerGroupSingle(EventPlayer()), null, null, false);
+    lv_scv = EventUnit();
+    lv_player = UnitGetOwner(lv_scv);
+    if (lv_command == 0) {
+        lv_pendingUpgrade = "AP_EliteBarracksFirstBuildPending";
+    }
+    else if (lv_command == 1) {
+        lv_pendingUpgrade = "AP_EliteFactoryFirstBuildPending";
+    }
+    else {
+        lv_pendingUpgrade = "AP_EliteStarportFirstBuildPending";
+    }
+    libNtve_gf_SetUpgradeLevelForPlayer(lv_player, lv_pendingUpgrade, 1);
+    lv_stillOrdered = true;
+    while (lv_stillOrdered == true) {
+        Wait(0.0625, c_timeGame);
+        lv_stillOrdered = false;
+        if (UnitIsAlive(lv_scv) == true) {
+            lv_orderIndex = 0;
+            while ((lv_stillOrdered == false) && (lv_orderIndex < UnitOrderCount(lv_scv))) {
+                if ((AbilityCommandGetAbility(OrderGetAbilityCommand(UnitOrder(lv_scv, lv_orderIndex))) == "AP_TerranBuildEliteFirstFree") && (AbilityCommandGetCommand(OrderGetAbilityCommand(UnitOrder(lv_scv, lv_orderIndex))) == lv_command)) {
+                    lv_stillOrdered = true;
+                }
+                lv_orderIndex = (lv_orderIndex + 1);
+            }
+        }
+    }
+    libNtve_gf_SetUpgradeLevelForPlayer(lv_player, lv_pendingUpgrade, 0);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced_Init () {
+    lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced = TriggerCreate("lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced_Func");
+    TriggerAddEventUnitOrder(lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced, null, AbilityCommand("AP_TerranBuildEliteFirstFree", 255));
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: CM_Mengsk_EliteFreeBuildStarted
+//--------------------------------------------------------------------------------------------------
+bool lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildStarted_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    lib15EF4C78_gf_CM_Mengsk_EliteFreeBuildProgress(EventUnitProgressUnit(), c_unitProgressStageStart);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildStarted_Init () {
+    lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildStarted = TriggerCreate("lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildStarted_Func");
+    TriggerAddEventUnitConstructProgress(lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildStarted, null, c_unitProgressStageStart);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: CM_Mengsk_EliteFreeBuildCancelled
+//--------------------------------------------------------------------------------------------------
+bool lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCancelled_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    lib15EF4C78_gf_CM_Mengsk_EliteFreeBuildProgress(EventUnitProgressUnit(), c_unitProgressStageCancel);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCancelled_Init () {
+    lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCancelled = TriggerCreate("lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCancelled_Func");
+    TriggerAddEventUnitConstructProgress(lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCancelled, null, c_unitProgressStageCancel);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: CM_Mengsk_EliteFreeBuildCompleted
+//--------------------------------------------------------------------------------------------------
+bool lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCompleted_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    lib15EF4C78_gf_CM_Mengsk_EliteFreeBuildProgress(EventUnitProgressUnit(), c_unitProgressStageComplete);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCompleted_Init () {
+    lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCompleted = TriggerCreate("lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCompleted_Func");
+    TriggerAddEventUnitConstructProgress(lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCompleted, null, c_unitProgressStageComplete);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: CM_Mengsk_EliteFreeBuildDied
+//--------------------------------------------------------------------------------------------------
+bool lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildDied_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    lib15EF4C78_gf_CM_Mengsk_EliteFreeBuildProgress(EventUnit(), c_unitProgressStageCancel);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildDied_Init () {
+    lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildDied = TriggerCreate("lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildDied_Func");
+    TriggerAddEventUnitDied(lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildDied, null);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10737,7 +11000,6 @@ void lib15EF4C78_InitTriggers () {
     lib15EF4C78_gt_AP_Player_ZS_KerriganDied_Init();
     lib15EF4C78_gt_AP_Player_onKerriganRevived_Init();
     lib15EF4C78_gt_AP_Triggers_Kerrigan_HeroReviveOnBehaviorExpiry_Init();
-    lib15EF4C78_gt_CM_Mengsk_MarineMengskUpgrades_Init();
     lib15EF4C78_gt_CM_Mengsk_MedicMengskUpgrades_Init();
     lib15EF4C78_gt_CM_Mengsk_MarauderMengskUpgrades_Init();
     lib15EF4C78_gt_AP_Player_ToggleHellionHellbat_Init();
@@ -10760,8 +11022,13 @@ void lib15EF4C78_InitTriggers () {
     lib15EF4C78_gt_MedivacShockDivisionDrop_Init();
     lib15EF4C78_gt_CM_Mengsk_VeterancyEarned_Init();
     lib15EF4C78_gt_CM_Mengsk_RegisterVeteranUnit_Init();
-    lib15EF4C78_gt_CM_Mengsk_RemoveVeteranUnit_Init();
+    lib15EF4C78_gt_CM_Mengsk_AcademyMarkTrainedUnit_Init();
     lib15EF4C78_gt_CM_Mengsk_VeteranDing_Init();
+    lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced_Init();
+    lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildStarted_Init();
+    lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCancelled_Init();
+    lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildCompleted_Init();
+    lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildDied_Init();
     lib15EF4C78_gt_AP_Player_Merc_ArrayInit_Init();
     lib15EF4C78_gt_AP_Player_MercCompoundUpdateCounts_Init();
     lib15EF4C78_gt_AP_Player_MercCompoundSetupCounts_Init();

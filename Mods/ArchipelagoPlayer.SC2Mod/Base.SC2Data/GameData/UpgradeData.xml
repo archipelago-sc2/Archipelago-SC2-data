@@ -2337,7 +2337,22 @@
     <CUpgrade id="AP_MarineStimpack">
         <Flags index="UpgradeCheat" value="0"/>
         <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
-        <AffectedUnitArray value="Marine"/>
+        <AffectedUnitArray value="AP_Marine"/>
+    </CUpgrade>
+    <CUpgrade id="AP_MarineRangeNerf">
+        <EditorCategories value="Race:Terran"/>
+        <EffectArray Operation="Subtract" Reference="Weapon,AP_GaussRifle,Range" Value="1"/>
+        <EffectArray Operation="Subtract" Reference="Weapon,AP_KelmorianMinerGaussRifle,Range" Value="1"/>
+        <AffectedUnitArray value="AP_Marine"/>
+        <AffectedUnitArray value="AP_WarPig"/>
+    </CUpgrade>
+    <CUpgrade id="AP_MarineU238Shells">
+        <Flags index="UpgradeCheat" value="0"/>
+        <EditorCategories value="Race:Terran"/>
+        <EffectArray Reference="Weapon,AP_GaussRifle,Range" Value="1"/>
+        <EffectArray Reference="Weapon,AP_KelmorianMinerGaussRifle,Range" Value="1"/>
+        <AffectedUnitArray value="AP_Marine"/>
+        <AffectedUnitArray value="AP_WarPig"/>
     </CUpgrade>
     <CUpgrade id="AP_BearclawNozzles">
         <Flags index="UpgradeCheat" value="0"/>
@@ -2621,10 +2636,6 @@
         <EffectArray Operation="Multiply" Reference="Effect,AP_VultureSpiderMinesDamage,AreaArray[1].Radius" Value="1.33"/>
         <EffectArray Operation="Multiply" Reference="Effect,AP_VultureSpiderMinesDamage,AreaArray[2].Radius" Value="1.33"/>
         <EffectArray Operation="Multiply" Reference="Effect,AP_VultureSpiderMinesDamage,AreaArray[0].Radius" Value="1.33"/>
-        <EffectArray Operation="Multiply" Reference="Effect,AP_MarineMengskSpiderMineLobDamage,AreaArray[1].Radius" Value="1.33"/>
-        <EffectArray Operation="Multiply" Reference="Effect,AP_MarineMengskSpiderMineLobDamage,AreaArray[2].Radius" Value="1.33"/>
-        <EffectArray Operation="Multiply" Reference="Effect,AP_MarineMengskSpiderMineLobDamage,AreaArray[0].Radius" Value="1.33"/>
-        <EffectArray Operation="Multiply" Reference="Actor,AP_MarineMengskSpiderMineLobImpact,Scale" Value="1.27"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_SpiderMineUnburrowRangeDummy,Range[0]" Value="1.33"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_VultureSpiderMineUnburrow,AutoCastRange" Value="1.33"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_VultureSpiderMineBurrow,AutoCastRange" Value="1.3"/>
@@ -2782,6 +2793,13 @@
         <AffectedUnitArray value="AP_InfestedSiegeBreaker"/>
         <AffectedUnitArray value="AP_InfestedSiegeBreakerSieged"/>
         <AffectedUnitArray value="AP_InfestedSiegeBreakerSiegedTransportable"/>
+    </CUpgrade>
+    <CUpgrade id="AP_SiegeTankServoCoolant">
+        <AffectedUnitArray value="AP_SiegeTankSieged"/>
+        <AffectedUnitArray value="AP_SiegeTankSiegedTransportable"/>
+        <AffectedUnitArray value="AP_SiegeBreaker"/>
+        <AffectedUnitArray value="AP_SiegeBreakerSieged"/>
+        <AffectedUnitArray value="AP_SiegeBreakerSiegedTransportable"/>
     </CUpgrade>
     <CUpgrade id="AP_AdvancedHealingAI">
         <Flags index="UpgradeCheat" value="0"/>
@@ -6948,18 +6966,28 @@
         <AffectedUnitArray value="AP_SwarmHostRooted"/>
         <AffectedUnitArray value="AP_SwarmHostBurrowed"/>
     </CUpgrade>
-    <CUpgrade id="AP_MultiTaskMAFServosSiegeTank">
+    <CUpgrade id="AP_SiegeTankSmartServos">
         <Icon value="Assets\Textures\btn-upgrade-terran-transformationservos.dds"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeMode,InfoArray[0].SectionArray[Actor].DurationArray[Delay]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeMode,InfoArray[0].SectionArray[Actor].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeMode,InfoArray[0].SectionArray[Stats].DurationArray[Delay]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeMode,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeMode,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeModeNerfed,InfoArray[0].SectionArray[Actor].DurationArray[Delay]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeModeNerfed,InfoArray[0].SectionArray[Actor].DurationArray[Duration]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeModeNerfed,InfoArray[0].SectionArray[Stats].DurationArray[Delay]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeModeNerfed,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeModeNerfed,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerSiege,InfoArray[0].SectionArray[Actor].DurationArray[Delay]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerSiege,InfoArray[0].SectionArray[Actor].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerSiege,InfoArray[0].SectionArray[Stats].DurationArray[Delay]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerSiege,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerSiege,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerSiegeModeNerfed,InfoArray[0].SectionArray[Actor].DurationArray[Delay]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerSiegeModeNerfed,InfoArray[0].SectionArray[Actor].DurationArray[Duration]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerSiegeModeNerfed,InfoArray[0].SectionArray[Stats].DurationArray[Delay]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerSiegeModeNerfed,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerSiegeModeNerfed,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_InfestedSiegeBreakerSiege,InfoArray[0].SectionArray[Actor].DurationArray[Delay]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_InfestedSiegeBreakerSiege,InfoArray[0].SectionArray[Actor].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_InfestedSiegeBreakerSiege,InfoArray[0].SectionArray[Stats].DurationArray[Delay]" Value="4.000000"/>
@@ -6970,11 +6998,21 @@
         <EffectArray Operation="Divide" Reference="Abil,AP_Unsiege,InfoArray[0].SectionArray[Stats].DurationArray[Delay]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_Unsiege,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_Unsiege,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_UnsiegeNerfed,InfoArray[0].SectionArray[Actor].DurationArray[Delay]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_UnsiegeNerfed,InfoArray[0].SectionArray[Actor].DurationArray[Duration]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_UnsiegeNerfed,InfoArray[0].SectionArray[Stats].DurationArray[Delay]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_UnsiegeNerfed,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_UnsiegeNerfed,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerUnsiege,InfoArray[0].SectionArray[Actor].DurationArray[Delay]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerUnsiege,InfoArray[0].SectionArray[Actor].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerUnsiege,InfoArray[0].SectionArray[Stats].DurationArray[Delay]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerUnsiege,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerUnsiege,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerUnsiegeNerfed,InfoArray[0].SectionArray[Actor].DurationArray[Delay]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerUnsiegeNerfed,InfoArray[0].SectionArray[Actor].DurationArray[Duration]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerUnsiegeNerfed,InfoArray[0].SectionArray[Stats].DurationArray[Delay]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerUnsiegeNerfed,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
+        <EffectArray Operation="Divide" Reference="Abil,AP_SiegeBreakerUnsiegeNerfed,InfoArray[0].SectionArray[Stats].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_InfestedSiegeBreakerUnsiege,InfoArray[0].SectionArray[Actor].DurationArray[Delay]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_InfestedSiegeBreakerUnsiege,InfoArray[0].SectionArray[Actor].DurationArray[Duration]" Value="4.000000"/>
         <EffectArray Operation="Divide" Reference="Abil,AP_InfestedSiegeBreakerUnsiege,InfoArray[0].SectionArray[Stats].DurationArray[Delay]" Value="4.000000"/>
@@ -8568,7 +8606,6 @@
     </CUpgrade>
     <CUpgrade id="AP_SpiderMineDamage">
         <EffectArray Reference="Effect,AP_VultureSpiderMinesDamage,Amount" Value="55"/>
-        <EffectArray Reference="Effect,AP_MarineMengskSpiderMineLobDamage,Amount" Value="55"/>
     </CUpgrade>
     <CUpgrade id="AP_ScienceVesselSCBWEMPShockwaveResearch">
         <Icon value="Assets\Textures\btn-ability-mengsk-ghost-staticempblast.dds"/>
@@ -12477,6 +12514,10 @@
         <EffectArray Reference="Unit,AP_FactoryTechLab,LifeArmorLevel" Value="2"/>
         <EffectArray Reference="Unit,AP_StarportTechLab,LifeArmor" Value="2.000000"/>
         <EffectArray Reference="Unit,AP_StarportTechLab,LifeArmorLevel" Value="2"/>
+        <EffectArray Reference="Unit,AP_RoyalGuardAcademy,LifeArmor" Value="2.000000"/>
+        <EffectArray Reference="Unit,AP_RoyalGuardAcademy,LifeArmorLevel" Value="2"/>
+        <EffectArray Reference="Unit,AP_RoyalGuardHealingStation,LifeArmor" Value="2.000000"/>
+        <EffectArray Reference="Unit,AP_RoyalGuardHealingStation,LifeArmorLevel" Value="2"/>
         <EffectArray Reference="Unit,AP_GhostAcademy,LifeArmor" Value="2.000000"/>
         <EffectArray Reference="Unit,AP_GhostAcademy,LifeArmorLevel" Value="2"/>
         <EffectArray Reference="Unit,AP_MissileTurret,LifeArmor" Value="2.000000"/>
@@ -12567,6 +12608,8 @@
         <AffectedUnitArray value="AP_BarracksTechLab"/>
         <AffectedUnitArray value="AP_FactoryTechLab"/>
         <AffectedUnitArray value="AP_StarportTechLab"/>
+        <AffectedUnitArray value="AP_RoyalGuardAcademy"/>
+        <AffectedUnitArray value="AP_RoyalGuardHealingStation"/>
         <AffectedUnitArray value="AP_AutoTurret"/>
         <AffectedUnitArray value="AP_PointDefenseDrone"/>
         <AffectedUnitArray value="AP_PerditionTurret"/>
@@ -13657,6 +13700,13 @@
         <EffectArray Operation="Set" Reference="Weapon,AP_ColossusPurifierThermalLancesUpgraded,Options[Disabled]" Value="0"/>
         <AffectedUnitArray value="AP_ColossusPurifier"/>
     </CUpgrade>
+    <CUpgrade id="AP_ColossusExtendedThermalLance">
+        <EffectArray Reference="Weapon,AP_ColossusPurifierThermalLances,Range" Value="2"/>
+        <EffectArray Reference="Weapon,AP_ColossusPurifierThermalLances,MinScanRange" Value="2"/>
+        <EffectArray Reference="Weapon,AP_ColossusPurifierThermalLancesUpgraded,Range" Value="2"/>
+        <EffectArray Reference="Weapon,AP_ColossusPurifierThermalLancesUpgraded,MinScanRange" Value="2"/>
+        <AffectedUnitArray value="AP_ColossusPurifier"/>
+    </CUpgrade>
     <CUpgrade id="AP_AlarakColossusChargedBlastChargeTime">
         <Icon value="Assets\Textures\btn-upgrade-protoss-wrathwalker-chargetimeimproved.dds"/>
         <EffectArray Operation="Set" Reference="Weapon,AP_ColossusTaldarimChargedBeam,Options[Disabled]" Value="1"/>
@@ -13786,6 +13836,7 @@
     <CUpgrade id="AP_WarCouncilNerfs">
         <EffectArray Operation="Set" Reference="Button,AP_VoidSentryShieldRepairDouble,Tooltip" Value="Button/Tooltip/AP_VoidSentryShieldRepairDoubleWCNerf"/>
     </CUpgrade>
+    <CUpgrade id="AP_HideGeneralNerfs"/>
     <CUpgrade id="AP_AlarakHavocAbilityRange">
         <Icon value="Assets\Textures\btn-upgrade-protoss-alarak-rangeincrease.dds"/>
         <EffectArray Reference="Abil,AP_ObserverTargetLock,Range[0]" Value="3"/>
@@ -14108,6 +14159,8 @@
         <EffectArray Reference="Effect,AP_GlaiveWurmE4,AreaArray[0].Radius" Value="1"/>
         <EffectArray Reference="Effect,AP_GlaiveWurmE5,AreaArray[0].Radius" Value="1"/>
     </CUpgrade>
+    <CUpgrade id="AP_InfestorConsume"/>
+    <CUpgrade id="AP_InfestorNeuralParasite"/>
     <CUpgrade id="AP_InfestorInfestedTerran"/>
     <CUpgrade id="AP_InfestorMicrobialShroud"/>
     <CUpgrade id="AP_AnabolicSynthesis">
@@ -15574,17 +15627,16 @@
         <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
         <Icon value="AP\Assets\Textures\btn-upgrade-the-prodigal-son.dds"/>
     </CUpgrade>
-    <CUpgrade id="AP_MarineMengskSpiderMineLob">
+    <CUpgrade id="AP_MarineMengskRegalWeaponry">
         <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
-        <Icon value="AP\Assets\Textures\btn-upgrade-terran-spider-mine-toss.dds"/>
+        <Icon value="Assets\Textures\btn-upgrade-mengsk-engineeringbay-dominionweaponslevel2.dds"/>
+        <EffectArray Reference="Effect,AP_GaussRifleMengsk,Amount" Value="2"/>
+        <AffectedUnitArray value="AP_MarineMengsk"/>
     </CUpgrade>
-    <CUpgrade id="AP_MarineMengskBuildABoom">
+    <CUpgrade id="AP_MarineMengskTheGoodStuff">
         <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
-        <Icon value="AP\Assets\Textures\btn-upgrade-terran-build-a-boom.dds"/>
-        <EffectArray Reference="Abil,AP_MarineMengskSpiderMines,Cost[0].Charge.CountStart" Value="2"/>
-        <EffectArray Reference="Abil,AP_MarineMengskSpiderMines,Cost[0].Charge.CountMax" Value="5"/>
-        <EffectArray Reference="Abil,AP_MarineMengskSpiderMineLob,Cost[0].Charge.CountStart" Value="2"/>
-        <EffectArray Reference="Abil,AP_MarineMengskSpiderMineLob,Cost[0].Charge.CountMax" Value="5"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-superstimppack.dds"/>
+        <AffectedUnitArray value="AP_MarineMengsk"/>
     </CUpgrade>
     <CUpgrade id="AP_MarineMengskCombatShield">
         <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
@@ -15624,6 +15676,47 @@
     <CUpgrade id="AP_MedicMengskRoyalAcademyDegree">
         <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
         <Icon value="AP\Assets\Textures\btn-upgrade-terran-royal-academy-degree.dds"/>
+    </CUpgrade>
+    <CUpgrade id="AP_RoyalGuardExperienceBonus">
+        <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
+        <Icon value="Assets\Textures\btn-upgrade-mengsk-veterancy.dds"/>
+    </CUpgrade>
+    <CUpgrade id="AP_EliteProductionFirstBuildFree">
+        <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
+        <Icon value="Assets\Textures\btn-building-terran-barracksmengsk.dds"/>
+    </CUpgrade>
+    <CUpgrade id="AP_EliteBarracksFirstBuildSpent">
+        <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
+    </CUpgrade>
+    <CUpgrade id="AP_EliteFactoryFirstBuildSpent">
+        <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
+    </CUpgrade>
+    <CUpgrade id="AP_EliteStarportFirstBuildSpent">
+        <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
+    </CUpgrade>
+    <CUpgrade id="AP_EliteBarracksFirstBuildPending">
+        <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
+    </CUpgrade>
+    <CUpgrade id="AP_EliteFactoryFirstBuildPending">
+        <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
+    </CUpgrade>
+    <CUpgrade id="AP_EliteStarportFirstBuildPending">
+        <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
+    </CUpgrade>
+    <CUpgrade id="AP_UnlockRoyalIndoctrinator">
+        <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
+        <Icon value="AP\Assets\Textures\btn-terran-royal-indoctrinator.dds"/>
+    </CUpgrade>
+    <CUpgrade id="AP_RoyalMedbotEfficiency">
+        <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
+        <Icon value="AP\Assets\Textures\btn-terran-royal-medbot.dds"/>
+        <AffectedUnitArray value="AP_RoyalGuardHealingStation"/>
+        <EffectArray Operation="Subtract" Reference="Unit,AP_RoyalGuardHealingStation,CostResource[Minerals]" Value="50"/>
+        <EffectArray Operation="Subtract" Reference="Unit,AP_RoyalGuardHealingStation,CostResource[Vespene]" Value="50"/>
+        <EffectArray Operation="Set" Reference="Unit,AP_RoyalGuardHealingStation,EnergyMax" Value="0"/>
+        <EffectArray Operation="Set" Reference="Unit,AP_RoyalGuardHealingStation,EnergyStart" Value="0"/>
+        <EffectArray Operation="Set" Reference="Unit,AP_RoyalGuardHealingStation,EnergyRegenRate" Value="0"/>
+        <EffectArray Operation="Set" Reference="Button,AP_RoyalGuardStationHeal,Tooltip" Value="Button/Tooltip/AP_RoyalGuardStationHealEfficient"/>
     </CUpgrade>
     <CUpgrade id="AP_MedicMengskOpticalRestoration">
         <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
@@ -16313,6 +16406,9 @@
         <EffectArray Operation="Multiply" Reference="Abil,AP_TerranBuild,InfoArray[Build27].Time" Value="0.975"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_TerranBuild,InfoArray[Build28].Time" Value="0.975"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_TerranBuild,InfoArray[Build29].Time" Value="0.975"/>
+        <EffectArray Operation="Multiply" Reference="Abil,AP_TerranBuildEliteFirstFree,InfoArray[Build1].Time" Value="0.975"/>
+        <EffectArray Operation="Multiply" Reference="Abil,AP_TerranBuildEliteFirstFree,InfoArray[Build2].Time" Value="0.975"/>
+        <EffectArray Operation="Multiply" Reference="Abil,AP_TerranBuildEliteFirstFree,InfoArray[Build3].Time" Value="0.975"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_TrooperMengskBuild,InfoArray[Build6].Time" Value="0.975"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_TrooperMengskBuild,InfoArray[Build7].Time" Value="0.975"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_TrooperMengskBuild,InfoArray[Build8].Time" Value="0.975"/>
@@ -16435,6 +16531,9 @@
         <EffectArray Operation="Multiply" Reference="Abil,AP_TerranBuild,InfoArray[Build27].Time" Value="0.07951729"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_TerranBuild,InfoArray[Build28].Time" Value="0.07951729"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_TerranBuild,InfoArray[Build29].Time" Value="0.07951729"/>
+        <EffectArray Operation="Multiply" Reference="Abil,AP_TerranBuildEliteFirstFree,InfoArray[Build1].Time" Value="0.07951729"/>
+        <EffectArray Operation="Multiply" Reference="Abil,AP_TerranBuildEliteFirstFree,InfoArray[Build2].Time" Value="0.07951729"/>
+        <EffectArray Operation="Multiply" Reference="Abil,AP_TerranBuildEliteFirstFree,InfoArray[Build3].Time" Value="0.07951729"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_TrooperMengskBuild,InfoArray[Build6].Time" Value="0.07951729"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_TrooperMengskBuild,InfoArray[Build7].Time" Value="0.07951729"/>
         <EffectArray Operation="Multiply" Reference="Abil,AP_TrooperMengskBuild,InfoArray[Build8].Time" Value="0.07951729"/>
