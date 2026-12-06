@@ -1,9 +1,9 @@
 //==================================================================================================
-//
+// 
 // Generated Map Script
-//
+// 
 // Name:   Domination
-//
+// 
 //==================================================================================================
 include "TriggerLibs/NativeLib"
 include "TriggerLibs/LibertyLib"
@@ -711,8 +711,19 @@ bool auto_gf_FeralBanelingAttack_TriggerFunc (bool testConds, bool runActions) {
 
 void gf_CreateEggUnit (bool lp_selected, point lp_point, region lp_region, string lp_unit, int lp_count, bool lp_useDropPod) {
     // Automatic Variable Declarations
+    unitgroup autoB88D15BC_g;
+    int autoB88D15BC_u;
+    unit autoB88D15BC_var;
+
     // Implementation
-    libNtve_gf_CreateUnitsAtPoint2(lp_count, lp_unit, 0, 1, lp_point);
+    libNtve_gf_CreateUnitsAtPoint2(lp_count, lp_unit, 0, gv_pLAYER_01_USER, lp_point);
+    autoB88D15BC_g = UnitLastCreatedGroup();
+    autoB88D15BC_u = UnitGroupCount(autoB88D15BC_g, c_unitCountAll);
+    for (;; autoB88D15BC_u -= 1) {
+        autoB88D15BC_var = UnitGroupUnitFromEnd(autoB88D15BC_g, autoB88D15BC_u);
+        if (autoB88D15BC_var == null) { break; }
+        UnitSetPosition(autoB88D15BC_var, lp_point, false);
+    }
     UnitGroupAddUnitGroup(gv_midSpawnedUnits, UnitLastCreatedGroup());
     if ((lp_useDropPod == true)) {
         libSwaC_gf_CreateDropPod(libSwaC_ge_DropPodRace_Terran, lp_point, UnitLastCreatedGroup(), false, 1);
