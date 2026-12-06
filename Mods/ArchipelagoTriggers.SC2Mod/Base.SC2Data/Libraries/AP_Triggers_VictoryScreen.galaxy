@@ -257,7 +257,6 @@ static void UpdateNextMapButtons() {
             DialogControlSetPropertyAsString(ButtonNextMission[i], c_triggerControlPropertyHoverImage, UserGroup, hover);
         }
         if (i < lib5BD4895D_gv_aP_Core_NextMapUnfinishedCount) {
-            log("setting unfinished mission button style");
             style = "AP_StandardButtonLightBlue";
             DialogControlSetPropertyAsString(ButtonNextMission[i], c_triggerControlPropertyStyle, UserGroup, style);
             t = StringToText("This mission has an unfinished Victory Location.");
@@ -298,7 +297,6 @@ static void PauseGame(bool paused, bool fadeMusic) {
     unit u;
     unitgroup g;
     if (paused && !GamePaused) {
-        log("pausing");
         GamePaused = true;
         UnpauseTimeScale = GameGetGlobalTimeScale();
         UnpauseSelection = UnitGroupSelected(User);
@@ -318,7 +316,6 @@ static void PauseGame(bool paused, bool fadeMusic) {
         SoundtrackPause(UserGroup, c_soundtrackCategoryMusic, true, fadeMusic);
     }
     if (!paused && GamePaused && !lib5BD4895D_gv_aP_Core_gameOver) {
-        log("unpausing");
         GamePaused = false;
         UISetSelectionTypeEnabled(UserGroup, c_localSelectionTypeUnknown, true);
         UnitGroupSelect(UnpauseSelection, User, true);
@@ -365,15 +362,13 @@ void AP_VictoryScreenOpen() {
     lib15EF4C78_gf_ShowSpearofAdunUI(false, c_transitionDurationDefault);
     CinematicFade(false, 0.5, c_fadeStyleNormal, black, 0.0, false);
     libNtve_gf_CinematicMode(false, UserGroup, 0.5);
-    UISetFrameVisible(UserGroup, c_syncFrameTypeMinimapPanel, false);
-    UISetFrameVisible(UserGroup, c_syncFrameTypeCommandPanel, false);
-    UISetFrameVisible(UserGroup, c_syncFrameTypeResourcePanel, false);
-    UISetFrameVisible(UserGroup, c_syncFrameTypeIdleWorkerButton, false);
-    UISetFrameVisible(UserGroup, c_syncFrameTypeArmyButton, false);
-    UISetFrameVisible(UserGroup, c_syncFrameTypeAllianceButton, false);
-    UISetFrameVisible(UserGroup, c_syncFrameTypeControlGroupPanel, false);
-    UISetFrameVisible(UserGroup, c_syncFrameTypeMissionTimePanel, false);
-    UISetFrameVisible(UserGroup, c_syncFrameTypeMenuBar, false);
+    for (i = c_syncFrameTypeFirst; i <= c_syncFrameTypeLast; i += 1) {
+        if (i == c_syncFrameTypeBattleUI) {
+            // Blizzard-only, prevent warning message
+            continue;
+        }
+        UISetFrameVisible(UserGroup, i, false);
+    }
     AP_MutatorUI_showHide(false, true);
     lib15EF4C78_gf_SetHeroPanelUnit(1, null, User);
     lib15EF4C78_gf_SetHeroPanelUnit(2, null, User);
