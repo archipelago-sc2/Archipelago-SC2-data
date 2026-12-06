@@ -50,6 +50,9 @@ static int ButtonNextMissionConfirmYes;
 static int ButtonNextMissionConfirmNo;
 static int LabelNextMission;
 static int NextMapIndex = 0;
+static bool GamePaused = false;
+static fixed UnpauseTimeScale = 1;
+static unitgroup UnpauseSelection;
 
 struct LocationContainer {
     int label;
@@ -83,7 +86,7 @@ static unitfilter UnitFilterStandard = UnitFilter(0, 0, (1 << c_targetFilterMiss
 // Functions
 
 static void log(string s) {
-    TriggerDebugOutput(1, StringToText("Victory Screen: " + s), false);
+    TriggerDebugOutput(1, StringToText("Victory Screen: " + s), true);
 }
 
 static void SetLocationState(int index, int state) {
@@ -281,6 +284,50 @@ static void AdjustGameMenu(bool gameOver) {
     }
 }
 
+static void PauseGame(bool paused, bool fadeMusic) {
+    int i;
+    unit u;
+    unitgroup g;
+    if (paused && !GamePaused) {
+        log("pausing");
+        GamePaused = true;
+        UnpauseTimeScale = GameGetGlobalTimeScale();
+        UnpauseSelection = UnitGroupSelected(User);
+        UnitClearSelection(User);
+        UISetSelectionTypeEnabled(UserGroup, c_localSelectionTypeUnknown, false);
+        lib15EF4C78_gf_PC_TimeMissionTemporarySet(true);
+        lib15EF4C78_gf_PC_TimeAITemporarySet(true);
+        GameSetGlobalTimeScale(0.03125);
+        CameraLockInput(User, true);
+        UnitPauseAll(true);
+        g = UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilterStandard, 0);
+        for (i = 1; i <= UnitGroupCount(g, c_unitCountAll); i += 1) {
+            u = UnitGroupUnit(g, i);
+            libNtve_gf_SendActorMessageToUnit(u ,"AnimSetPausedAll");
+        }
+        lib15EF4C78_gf_PauseUnpauseSpearofAdunCooldowns(User, true);
+        SoundtrackPause(UserGroup, c_soundtrackCategoryMusic, true, fadeMusic);
+    }
+    if (!paused && GamePaused && !lib5BD4895D_gv_aP_Core_gameOver) {
+        log("unpausing");
+        GamePaused = false;
+        UISetSelectionTypeEnabled(UserGroup, c_localSelectionTypeUnknown, true);
+        UnitGroupSelect(UnpauseSelection, User, true);
+        lib15EF4C78_gf_PC_TimeMissionTemporarySet(false);
+        lib15EF4C78_gf_PC_TimeAITemporarySet(false);
+        GameSetGlobalTimeScale(UnpauseTimeScale);
+        CameraLockInput(User, false);
+        UnitPauseAll(false);
+        g = UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilterStandard, 0);
+        for (i = 1; i <= UnitGroupCount(g, c_unitCountAll); i += 1) {
+            u = UnitGroupUnit(g, i);
+            libNtve_gf_SendActorMessageToUnit(u ,"AnimSetPausedAll 0");
+        }
+        lib15EF4C78_gf_PauseUnpauseSpearofAdunCooldowns(User, false);
+        SoundtrackPause(UserGroup, c_soundtrackCategoryMusic, false, fadeMusic);
+    }
+}
+
 void AP_VictoryScreenOpen() {
     int i;
     int victoryPanel = FrameVictoryScreen;
@@ -290,6 +337,7 @@ void AP_VictoryScreenOpen() {
     int chatboxShowButton = lib5BD4895D_gv_aP_Core_chatbox.lv_showbutton;
     int chatboxHideButton = lib5BD4895D_gv_aP_Core_chatbox.lv_hidebutton;
     string hook = "$ap_Chatbox/ChatboxContainer/BottomAnchorBox/BottomAnchorFrame/Image";
+    string s;
     int chatboxScrollArrow = DialogControlHookupStandard(c_triggerControlTypeImage, hook);
     unit u;
     unitgroup g;
@@ -300,8 +348,7 @@ void AP_VictoryScreenOpen() {
         UnitSetState(u, c_unitStateHidden, true);
     }
     UnitClearSelection(User);
-    AITimePause(true);
-    GameSetMissionTimePaused(true);
+    PauseGame(true, true);
     AdjustGameMenu(true);
     TriggerQueuePause(true);
     TriggerQueueClear(c_triggerQueueRemove);
@@ -339,7 +386,16 @@ void AP_VictoryScreenOpen() {
         ButtonNextMission[0], c_anchorTopLeft, 0, 0);
     DialogControlSetVisible(chatboxScrollArrow, UserGroup, false);
     DialogControlSetVisible(chatboxHideButton, UserGroup, false);
-    SoundtrackPlay(UserGroup, c_soundtrackCategoryMusic, "MusicVictory_ZergLoop",
+    if (PlayerRace(User) == "Terr") {
+        s = "MusicVictory_TerranLoop";
+    }
+    if (PlayerRace(User) == "Zerg") {
+        s = "MusicVictory_ZergLoop";
+    }
+    if (PlayerRace(User) == "Prot") {
+        s = "MusicVictory_ProtossLoop";
+    }
+    SoundtrackPlay(UserGroup, c_soundtrackCategoryMusic, s,
         c_soundtrackCueAny, c_soundtrackIndexAny, false);
     UISetCursorVisible(UserGroup, true);
     UpdateStats();
@@ -355,10 +411,12 @@ bool AP_VictoryScreen_triggerOnButtonPressedFunc (bool testConds, bool runAction
         lib5BD4895D_gf_AP_Core_bankUpdate("Quit");
     }
     if (EventDialogControl() == ButtonRestart) {
+        PauseGame(true, false);
         DialogControlSetVisible(FrameRestartConfirm, UserGroup, true);
         DialogControlSetEnabled(FrameVictoryScreen, UserGroup, false);
     }
     if (EventDialogControl() == ButtonRestartConfirmNo) {
+        PauseGame(false, false);
         DialogControlSetVisible(FrameRestartConfirm, UserGroup, false);
         DialogControlSetEnabled(FrameVictoryScreen, UserGroup, true);
     }
@@ -436,6 +494,7 @@ bool AP_VictoryScreen_triggerOnGeneric1PressedFunc (bool testConds, bool runActi
 }
 
 bool AP_VictoryScreen_triggerOnGeneric2PressedFunc (bool testConds, bool runActions) {
+    PauseGame(true, false);
     DialogControlSetVisible(FrameRestartConfirm, UserGroup, true);
     DialogControlSetEnabled(FrameVictoryScreen, UserGroup, false);
     return true;
