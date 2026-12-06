@@ -1191,21 +1191,6 @@
         <Kind value="Ranged"/>
         <Amount value="8"/>
     </CEffectDamage>
-    <CEffectSet id="AP_WraithAGLaunchMissileSet">
-        <EffectArray value="AP_WraithAGLaunchMissile"/>
-        <EffectArray value="AP_HHWraithFurySwitch"/>
-    </CEffectSet>
-    <CEffectLaunchMissile id="AP_WraithAGLaunchMissile">
-        <EditorCategories value="Race:Terran"/>
-        <ImpactEffect value="AP_WraithAGU"/>
-        <AmmoUnit value="AP_WraithGroundWeapon"/>
-    </CEffectLaunchMissile>
-    <CEffectDamage id="AP_WraithAGU" parent="DU_WEAP">
-        <EditorCategories value="Race:Terran"/>
-        <Visibility value="Visible"/>
-        <Kind value="Ranged"/>
-        <Amount value="20"/>
-    </CEffectDamage>
     <CEffectLaunchMissile id="AP_MercWraithALeftLaunchMissile">
         <EditorCategories value="Race:Terran"/>
         <ImpactEffect value="AP_MercWraithAU"/>
@@ -1250,21 +1235,6 @@
         <Visibility value="Visible"/>
         <Kind value="Ranged"/>
         <Amount value="10"/>
-    </CEffectDamage>
-    <CEffectSet id="AP_MercWraithAGLaunchMissileSet">
-        <EffectArray value="AP_MercWraithAGLaunchMissile"/>
-        <EffectArray value="AP_HHWraithFurySwitch"/>
-    </CEffectSet>
-    <CEffectLaunchMissile id="AP_MercWraithAGLaunchMissile">
-        <EditorCategories value="Race:Terran"/>
-        <ImpactEffect value="AP_MercWraithAGU"/>
-        <AmmoUnit value="AP_WraithGroundWeapon"/>
-    </CEffectLaunchMissile>
-    <CEffectDamage id="AP_MercWraithAGU" parent="DU_WEAP">
-        <EditorCategories value="Race:Terran"/>
-        <Visibility value="Visible"/>
-        <Kind value="Ranged"/>
-        <Amount value="30"/>
     </CEffectDamage>
     <CEffectCreatePersistent id="AP_LanzerTorpedoes">
         <EditorCategories value="Race:Terran"/>
@@ -21697,6 +21667,11 @@
         <ImpactUnit Value="Caster"/>
         <Cost Abil="AP_BattlecruiserMengskYamato,Execute" ChargeTimeUse="-0.15"/>
     </CEffectModifyUnit>
+    <CEffectSwitch id="AP_BattlecruiserMengskAttackSwitch">
+        <EditorCategories value="Race:Terran"/>
+        <CaseArray Validator="AP_GroundUnitFilter" Effect="AP_ATSLaserBatteryMengskLM"/>
+        <CaseDefault value="AP_ATALaserBatteryMengskLM"/>
+    </CEffectSwitch>
     <CEffectLaunchMissile id="AP_ATALaserBatteryMengskLM">
         <EditorCategories value="Race:Terran"/>
         <ImpactEffect value="AP_ATALaserBatteryMengskImpact"/>
@@ -24433,7 +24408,7 @@
             <AccumulatorArray value="AP_Armored1DamagePerRank"/>
         </Amount>
     </CEffectDamage>
-    <CEffectLaunchMissile id="AP_WraithMengskAGLaunchMissile" parent="AP_WraithAGLaunchMissile">
+    <CEffectLaunchMissile id="AP_WraithMengskAGLaunchMissile" parent="AP_WraithGLaunchMissile">
         <ImpactEffect value="AP_WraithMengskAGU"/>
         <AmmoUnit value="AP_WraithMengskAdvancedLaserMissile"/>
     </CEffectLaunchMissile>

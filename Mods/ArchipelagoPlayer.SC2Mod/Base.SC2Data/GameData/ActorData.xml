@@ -4456,7 +4456,6 @@
         <On Terms="Abil.attack.ReadyStart" Send="AnimGroupApply Ready"/>
         <On Terms="WeaponStart.AP_WraithA.AttackStart" Send="AnimBracketStart Attack Attack,Superior"/>
         <On Terms="WeaponStart.AP_WraithG.AttackStart" Send="AnimBracketStart Attack Attack"/>
-        <On Terms="WeaponStart.AP_WraithAG.AttackStart" Send="AnimBracketStart Attack Attack"/>
         <On Terms="WeaponStop.*.AttackStop" Send="AnimBracketStop Attack"/>
         <On Terms="Abil.attack.ReadyStop" Send="AnimGroupRemove Ready"/>
         <HostSiteOps Ops="AP_SOpBankerWraith"/>
@@ -4487,7 +4486,6 @@
         <On Terms="Abil.attack.ReadyStart" Send="AnimGroupApply Ready"/>
         <On Terms="WeaponStart.AP_MercWraithA.AttackStart" Send="AnimBracketStart Attack Attack,Superior"/>
         <On Terms="WeaponStart.AP_MercWraithG.AttackStart" Send="AnimBracketStart Attack Attack"/>
-        <On Terms="WeaponStart.AP_MercWraithAG.AttackStart" Send="AnimBracketStart Attack Attack"/>
         <On Terms="WeaponStop.*.AttackStop" Send="AnimBracketStop Attack"/>
         <On Terms="Abil.attack.ReadyStop" Send="AnimGroupRemove Ready"/>
         <Model value="AP_Wraith_Junker_Collection"/>
@@ -4563,18 +4561,6 @@
         <LaunchAttachQuery Methods="AMFilterWeaponBottom"/>
         <LaunchAssets Sound="AP_WraithGroundAttackLaunch"/>
         <ImpactMap index="None" Sound="AP_Wraith_GroundAttackImpact"/>
-    </CActorAction>
-    <CActorAction id="AP_WraithAirGroundAttack" parent="GenericAttack" effectImpact="AP_WraithAGU" effectLaunch="AP_WraithAGLaunchMissile">
-        <Missile value="AP_WraithGroundAttackMissile"/>
-        <LaunchAssets Sound="AP_WraithGroundAttackLaunch"/>
-        <LaunchAttachQuery Methods="AMFilterWeaponBottom"/>
-        <ImpactMap index="None" Model="AP_WraithGroundAttackImpact" Sound="AP_Wraith_GroundAttackImpact"/>
-    </CActorAction>
-    <CActorAction id="AP_MercWraithAirGroundAttack" parent="GenericAttack" effectImpact="AP_MercWraithAGU" effectLaunch="AP_MercWraithAGLaunchMissile">
-        <Missile value="AP_WraithGroundAttackMissile"/>
-        <LaunchAssets Sound="AP_WraithGroundAttackLaunch"/>
-        <LaunchAttachQuery Methods="AMFilterWeaponBottom"/>
-        <ImpactMap index="None" Model="AP_WraithGroundAttackImpact" Sound="AP_Wraith_GroundAttackImpact"/>
     </CActorAction>
     <CActorMissile id="AP_WraithGroundAttackMissile" parent="GenericAttackMissile" unitName="AP_WraithGroundWeapon"/>
     <CActorSound id="AP_CloakOff">
@@ -39227,8 +39213,8 @@
         <On Terms="ActorCreation" Send="Create AP_BattlecruiserLookAt05"/>
         <On Terms="ActorCreation" Send="Create AP_BattlecruiserLookAt06"/>
         <On Terms="ActorCreation" Send="Create AP_BattlecruiserLookAt07"/>
-        <On Terms="WeaponStart.AP_ATSLaserBatteryMengsk.AttackStart" Target="_BattlecruiserTurretATS" Send="LookAtEngage Continue"/>
-        <On Terms="WeaponStart.AP_ATALaserBatteryMengsk.AttackStart" Target="_BattlecruiserTurretATA" Send="LookAtEngage Continue"/>
+        <On Terms="WeaponStart.AP_ATXLaserBatteryMengsk.AttackStart" Target="_BattlecruiserTurretATS" Send="LookAtEngage Continue"/>
+        <On Terms="WeaponStart.AP_ATXLaserBatteryMengsk.AttackStart" Target="_BattlecruiserTurretATA" Send="LookAtEngage Continue"/>
         <On Terms="Abil.attack.ReadyStop" Target="_BattlecruiserTurretATS" Send="LookAtDisengage"/>
         <On Terms="Abil.attack.ReadyStop" Target="_BattlecruiserTurretATA" Send="LookAtDisengage"/>
         <On Terms="Upgrade.AP_BattlecruiserMengskRangeAura.Add; !ScopeContains AP_BattlecruiserBonusRange" Send="Create AP_BattlecruiserBonusRange"/>
@@ -41254,12 +41240,12 @@
     </CActorAction>
     <CActorAction id="AP_VikingMengskAirMassiveAttackSiegeTankImpact" parent="AP_VikingMengskAirMassiveAttackBase" effectImpact="AP_VikingMengskAirMassiveDamage" effectLaunch="AP_VikingMengskAirMassiveLM">
         <On Terms="Effect.AP_VikingMengskAirMassiveLM.Start; At Caster; ValidateEffect AP_VikingMengskSiegeTankMissileImpact" Send="Create"/>
-        <On Terms="ActorCreation" Send="SetScale .8800000"/>
+        <On Terms="ActorCreation" Send="SetScale .811000"/>
         <ImpactMap index="None" Model="AP_SiegeTankMengskSiegedAttackAirImpact"/>
     </CActorAction>
     <CActorAction id="AP_VikingMengskAirMassiveAttackGiantslayerImpact" parent="AP_VikingMengskAirMassiveAttackBase" effectImpact="AP_VikingMengskAirMassiveDamage" effectLaunch="AP_VikingMengskAirMassiveLM">
         <On Terms="Effect.AP_VikingMengskAirMassiveLM.Start; At Caster; ValidateEffect AP_VikingMengskGiantslayerMissileImpact" Send="Create"/>
-        <On Terms="ActorCreation" Send="SetScale .8600000"/>
+        <On Terms="ActorCreation" Send="SetScale .785000"/>
         <ImpactMap index="None" Model="AP_VikingMengskGiantslayerRoundsImpact"/>
     </CActorAction>
     <CActorMissile id="AP_VikingMengskAirMassiveAttackMissile">
@@ -44514,6 +44500,7 @@
     <CActorAction id="AP_WraithMengskAirGroundAttack" parent="GenericAttack" effectImpact="AP_WraithMengskAGU" effectLaunch="AP_WraithMengskAGLaunchMissile">
         <Missile value="AP_WraithMengskAdvancedLaserMissile"/>
         <LaunchAssets Sound="AP_WraithGroundAttackLaunch"/>
+        <LaunchSiteOps Ops="SOpAttachHarness SOpForwardImpactGuide"/>
         <LaunchAttachQuery Methods="AP_AMPatternWraithMengskAdvancedLaser"/>
         <ImpactMap index="None" Model="AP_WraithMengskAdvancedLaserImpact" Sound="AP_Wraith_GroundAttackImpact"/>
     </CActorAction>
