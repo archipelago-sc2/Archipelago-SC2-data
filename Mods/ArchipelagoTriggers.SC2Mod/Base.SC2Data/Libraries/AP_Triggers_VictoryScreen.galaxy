@@ -145,30 +145,6 @@ static void UpdateLocationState() {
     }
 }
 
-void AP_TestLocationState() {
-    int i;
-    for (i = 0; i < 15; i += 1) {
-       SetLocationState(i, LOCATION_STATE_INCOMPLETE);
-    }
-    Wait(2, c_timeReal);
-    SetLocationState(0, LOCATION_STATE_COMPLETED);
-    SetLocationState(1, LOCATION_STATE_COMPLETED);
-    SetLocationState(2, LOCATION_STATE_COMPLETED);
-    SetLocationState(3, LOCATION_STATE_COMPLETED);
-    SetLocationState(4, LOCATION_STATE_FAILED);
-    SetLocationState(5, LOCATION_STATE_FAILED);
-    SetLocationState(6, LOCATION_STATE_COMPLETED);
-    SetLocationState(7, LOCATION_STATE_COMPLETED);
-    SetLocationState(8, LOCATION_STATE_COMPLETED);
-    SetLocationState(9, LOCATION_STATE_COMPLETED);
-    SetLocationState(10, LOCATION_STATE_COMPLETED);
-    SetLocationState(11, LOCATION_STATE_INACTIVE);
-    SetLocationState(12, LOCATION_STATE_INACTIVE);
-    SetLocationState(13, LOCATION_STATE_COMPLETED);
-    SetLocationState(14, LOCATION_STATE_FAILED);
-    SetLocationState(15, LOCATION_STATE_FAILED);
-}
-
 void AP_VictoryScreen_overrideStat(int index, text name, text value) {
     Stat[index].override = true;
     DialogControlSetPropertyAsText(Stat[index].label, c_triggerControlPropertyText, UserGroup, name);
@@ -253,7 +229,7 @@ static void UpdateNextMapButtons() {
             DialogControlSetPropertyAsString(ButtonNextMission[i], c_triggerControlPropertyHoverImage, UserGroup, hover);
         }
         if (i < lib5BD4895D_gv_aP_Core_NextMapUnfinishedCount) {
-            style = "AP_StandardButtonLightBlue";
+            style = "AP_StandardButtonDarkBlue";
             DialogControlSetPropertyAsString(ButtonNextMission[i], c_triggerControlPropertyStyle, UserGroup, style);
             t = StringToText("This mission has an unfinished Victory Location.");
             DialogControlSetPropertyAsText(ButtonNextMission[i], c_triggerControlPropertyTooltip, UserGroup, t);
@@ -476,7 +452,6 @@ static void SetupLocations() {
     int dc;
     string s;
     text t;
-    log("Setting up locations");
     for (index = 0; index < LOCATIONS_MAX_COUNT; index += 1) {
         Location[index].name = lib5BD4895D_gv_aP_Core_locationName[index];
         if (Location[index].name == "") {
