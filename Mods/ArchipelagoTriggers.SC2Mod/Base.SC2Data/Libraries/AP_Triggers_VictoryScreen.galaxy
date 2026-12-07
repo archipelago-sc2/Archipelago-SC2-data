@@ -381,7 +381,8 @@ void AP_VictoryScreenOpen() {
     g = UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilterStandard, 0);
     for (i = 1; i <= UnitGroupCount(g, c_unitCountAll); i += 1) {
         u = UnitGroupUnit(g, i);
-        UnitSetState(u, c_unitStateHidden, true);
+        UnitSetState(u, c_unitStateInvulnerable, true);
+        UnitSetState(u, c_unitStatePaused, true);
     }
     SoundChannelMute(UserGroup, c_soundCategoryCombat, true);
     SoundChannelMute(UserGroup, c_soundCategorySpell, true);
