@@ -18,11 +18,13 @@ static const string HOOKUP_LOCATION = "$AP_VictoryScreen/LocationContainer/Locat
 static const string HOOKUP_QUIT_BUTTON = "$AP_VictoryScreen/QuitButton";
 static const string HOOKUP_RESTART_BUTTON = "$AP_VictoryScreen/RestartButton";
 static const string HOOKUP_RESTART_FRAME_CONFIRM = "$GameUI/UIContainer/ConfirmRestart";
+static const string HOOKUP_MISSION_END_FRAME_CONFIRM = "$GameUI/UIContainer/ConfirmMissionEnd";
 static const string HOOKUP_LOAD_BUTTON = "$AP_VictoryScreen/LoadButton";
 static const string HOOKUP_NEXT_MISSION_BUTTON = "$AP_VictoryScreen/NextMissionButton";
 static const string HOOKUP_NEXT_MISSION_FRAME_CONFIRM = "$GameUI/UIContainer/ConfirmNextMission";
 static const string HOOKUP_STATS = "$AP_VictoryScreen/StatisticsContainer/Stat";
 static const string HOOKUP_MENU_BAR = "$GameUI/UIContainer/FullscreenUpperContainer/MenuBar";
+static const string HOOKUP_VICTORY_LABEL = "$AP_VictoryScreen/VictoryLabel";
 
 static const string TEXTURE_FAIL = "Assets/Textures/ui_objectives_checkbox_failed.dds";
 static const string TEXTURE_CHECK = "Assets/Textures/ui_glue_checkboxmark_terran.dds";
@@ -45,6 +47,9 @@ static int ButtonLoad;
 static int FrameRestartConfirm;
 static int ButtonRestartConfirmYes;
 static int ButtonRestartConfirmNo;
+static int FrameMissionEndConfirm;
+static int ButtonMissionEndConfirmYes;
+static int ButtonMissionEndConfirmNo;
 static int[NEXT_MAX_COUNT] ButtonNextMission;
 static int FrameNextMissionConfirm;
 static int ButtonNextMissionConfirmYes;
@@ -81,6 +86,7 @@ static trigger TriggerOnMapStart;
 static trigger TriggerOnButtonPressed;
 static trigger TriggerOnGeneric1Pressed;
 static trigger TriggerOnGeneric2Pressed;
+static trigger TriggerOnGeneric3Pressed;
 static color white = Color(100, 100, 100);
 static color grey = ColorWithAlpha(100, 100, 100, 75);
 static color darkgrey = ColorWithAlpha(100, 100, 100, 50);
@@ -151,6 +157,11 @@ void AP_VictoryScreen_overrideStat(int index, text name, text value) {
     DialogControlSetPropertyAsText(Stat[index].value, c_triggerControlPropertyText, UserGroup, value);
 }
 
+void AP_VictoryScreen_overrideVictoryText(text t) {
+    int victoryLabel = DialogControlHookupStandard(c_triggerControlTypeLabel, HOOKUP_VICTORY_LABEL);
+    DialogControlSetPropertyAsText(victoryLabel, c_triggerControlPropertyText, UserGroup, t);
+}
+
 static void UpdateStats() {
     int index = 0;
     int label;
@@ -192,6 +203,43 @@ void AP_VictoryScreenToggle(bool visible) {
     DialogControlSetVisible(FrameVictoryScreen, UserGroup, visible);
 }
 
+static int MissionNameToRace(string name) {
+    name = StringCase(name, false);
+    if (
+        StringFind(name, "(terran)", false) > 0
+        // list missions without raceswap explicitly for now
+        || name == "ghost of a chance"
+        || name == "piercing the shroud"
+        || name == "belly of the beast"
+        || name == "with friends like these"
+        || name == "the escape"
+        || name == "in the enemy's shadow"
+    ) {
+        // Terran
+        return 1;
+    }
+    if (
+        StringFind(name, "(zerg)", false) > 0
+        || name == "back in the saddle"
+        || name == "supreme"
+        || name == "conviction"
+    ) {
+        // Zerg
+        return 2;
+    }
+    if (
+        StringFind(name, "(protoss)", false) > 0
+        || name == "whispers of doom"
+        || name == "evil awoken"
+        || name == "templar's return"
+        || name == "the infinite cycle"
+    ) {
+        // Protoss
+        return 3;
+    }
+    return 0;
+}
+
 static void UpdateNextMapButtons() {
     int i;
     text t;
@@ -209,15 +257,15 @@ static void UpdateNextMapButtons() {
         }
         image = "";
         hover = "";
-        if (StringFind(lib5BD4895D_gv_aP_Core_NextMapNames[i], "(Terran)", false) > 0) {
+        if (MissionNameToRace(lib5BD4895D_gv_aP_Core_NextMapNames[i]) == 1) {
             image = BUTTON_IMAGE_TERR;
             hover = BUTTON_HOVER_TERR;
         }
-        if (StringFind(lib5BD4895D_gv_aP_Core_NextMapNames[i], "(Zerg)", false) > 0) {
+        if (MissionNameToRace(lib5BD4895D_gv_aP_Core_NextMapNames[i]) == 2) {
             image = BUTTON_IMAGE_ZERG;
             hover = BUTTON_HOVER_ZERG;
         }
-        if (StringFind(lib5BD4895D_gv_aP_Core_NextMapNames[i], "(Protoss)", false) > 0) {
+        if (MissionNameToRace(lib5BD4895D_gv_aP_Core_NextMapNames[i]) == 3) {
 
             image = BUTTON_IMAGE_PROT;
             hover = BUTTON_HOVER_PROT;
@@ -240,16 +288,17 @@ static void UpdateNextMapButtons() {
 static void AdjustGameMenu(bool gameOver) {
     // Hide regular quit and restart buttons, as those don't work properly with AP
     text t;
-
     // Blizzard does not allow hiding Quit buttons, so we hide them with some layout dark magic instead
     // UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogEndGameButton, false);
     // UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogExitButton, false);
     // UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogQuitButton, false);
+    UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogAchievementsButton, false);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogRestartButton, false);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogLoadReplayButton, false);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogRestartDifficultyPulldown, false);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogGenericButton1, true);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogGenericButton2, true);
+    UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogGenericButton3, true);
 
     // Add custom Quit and Restart buttons
     t = StringToText("<c val=\"FFFFFF\">Q</c>uit");
@@ -260,12 +309,16 @@ static void AdjustGameMenu(bool gameOver) {
     UISetGameMenuItemText(UserGroup, c_gameMenuDialogGenericButton2, t);
     t = StringExternalHotkey("MenuButton/Hotkey/Restart");
     UISetGameMenuItemShortcut(UserGroup, c_gameMenuDialogGenericButton2, t);
+    t = StringToText("En<c val=\"FFFFFF\">d</c> Mission");
+    UISetGameMenuItemText(UserGroup, c_gameMenuDialogGenericButton3, t);
+    t = StringExternalHotkey("MenuButton/Hotkey/EndMission");
+    UISetGameMenuItemShortcut(UserGroup, c_gameMenuDialogGenericButton3, t);
 
     if (gameOver) {
-        // Don't allow saving on the Victory Screen
         UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogSaveButton, false);
         UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogMessageLogButton, false);
         UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogOptionsButton, false);
+        UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogGenericButton3, false);
     }
 }
 
@@ -335,6 +388,8 @@ void AP_VictoryScreenOpen() {
     SoundChannelMute(UserGroup, c_soundCategoryMovement, true);
     SoundChannelMute(UserGroup, c_soundCategoryAlert, true);
     SoundChannelMute(UserGroup, c_soundCategoryDeath, true);
+    SoundChannelMute(UserGroup, c_soundCategoryVoice, true);
+    SoundChannelMute(UserGroup, c_soundCategoryDialogue, true);
     UnitClearSelection(User);
     PauseGame(true, true);
     AdjustGameMenu(true);
@@ -416,6 +471,16 @@ bool AP_VictoryScreen_triggerOnButtonPressedFunc (bool testConds, bool runAction
         lib5BD4895D_gf_AP_Core_bankUpdate(lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_RESTART);
         nextMap = GameMapPath();
     }
+    if (EventDialogControl() == ButtonMissionEndConfirmNo) {
+        PauseGame(false, false);
+        DialogControlSetVisible(FrameMissionEndConfirm, UserGroup, false);
+    }
+    if (EventDialogControl() == ButtonMissionEndConfirmYes) {
+        t = StringToText("Mission Ended");
+        DialogControlSetVisible(FrameMissionEndConfirm, UserGroup, false);
+        AP_VictoryScreen_overrideVictoryText(t);
+        AP_VictoryScreenOpen();
+    }
     if (EventDialogControl() == ButtonLoad) {
         // Handled in the Layout
     }
@@ -454,9 +519,11 @@ static void SetupLocations() {
     text t;
     for (index = 0; index < LOCATIONS_MAX_COUNT; index += 1) {
         Location[index].name = lib5BD4895D_gv_aP_Core_locationName[index];
+        log("Location index: " + IntToString(index) + " Name: " + Location[index].name);
         if (Location[index].name == "") {
             // Location doesn't exist, remove last UI slot
             LocationCount -= 1;
+            log("Location doesn't exist, remove UI slot: " + IntToString(LocationCount));
             Location[index].state = LOCATION_STATE_NONE;
             s = HOOKUP_LOCATION + IntToString(LocationCount);
             dc = DialogControlHookupStandard(c_triggerControlTypeLabel, s);
@@ -464,6 +531,7 @@ static void SetupLocations() {
             continue;
         }
         // Assign UI slot to Location
+        log("Assign location UI slot: " + IntToString(slot));
         Location[index].slot = slot;
         s = HOOKUP_LOCATION + IntToString(slot);
         Location[index].label = DialogControlHookupStandard(c_triggerControlTypeLabel, s);
@@ -503,16 +571,26 @@ bool AP_VictoryScreen_triggerOnMapStartFunc (bool testConds, bool runActions) {
 }
 
 bool AP_VictoryScreen_triggerOnGeneric1PressedFunc (bool testConds, bool runActions) {
+    // Custom Quit Button
     lib5BD4895D_gf_AP_Core_bankUpdate("Quit");
     return true;
 }
 
 bool AP_VictoryScreen_triggerOnGeneric2PressedFunc (bool testConds, bool runActions) {
+    // Custom Restart Button
     PauseGame(true, false);
     DialogControlSetVisible(FrameRestartConfirm, UserGroup, true);
     DialogControlSetEnabled(FrameVictoryScreen, UserGroup, false);
     return true;
 }
+
+bool AP_VictoryScreen_triggerOnGeneric3PressedFunc (bool testConds, bool runActions) {
+    // Mission End Button
+    PauseGame(true, false);
+    DialogControlSetVisible(FrameMissionEndConfirm, UserGroup, true);
+    return true;
+}
+
 static void Setup() {
     int i;
     string s;
@@ -522,6 +600,9 @@ static void Setup() {
     FrameRestartConfirm = DialogControlHookupStandard(c_triggerControlTypePanel, HOOKUP_RESTART_FRAME_CONFIRM);
     ButtonRestartConfirmYes = DialogControlHookup(FrameRestartConfirm, c_triggerControlTypeButton, "Button");
     ButtonRestartConfirmNo = DialogControlHookup(FrameRestartConfirm, c_triggerControlTypeButton, "SecondButton");
+    FrameMissionEndConfirm = DialogControlHookupStandard(c_triggerControlTypePanel, HOOKUP_MISSION_END_FRAME_CONFIRM);
+    ButtonMissionEndConfirmYes = DialogControlHookup(FrameMissionEndConfirm, c_triggerControlTypeButton, "Button");
+    ButtonMissionEndConfirmNo = DialogControlHookup(FrameMissionEndConfirm, c_triggerControlTypeButton, "SecondButton");
     ButtonLoad = DialogControlHookupStandard(c_triggerControlTypeButton, HOOKUP_LOAD_BUTTON);
     FrameMenuBar = DialogControlHookupStandard(c_triggerControlTypePanel, HOOKUP_MENU_BAR);
     for (i = 0; i < NEXT_MAX_COUNT; i += 1) {
@@ -548,6 +629,8 @@ static void Setup() {
     TriggerAddEventGameMenuItemSelected(TriggerOnGeneric1Pressed, c_playerAny, c_gameMenuDialogGenericButton1);
     TriggerOnGeneric2Pressed = TriggerCreate("AP_VictoryScreen_triggerOnGeneric2PressedFunc");
     TriggerAddEventGameMenuItemSelected(TriggerOnGeneric2Pressed, c_playerAny, c_gameMenuDialogGenericButton2);
+    TriggerOnGeneric3Pressed = TriggerCreate("AP_VictoryScreen_triggerOnGeneric3PressedFunc");
+    TriggerAddEventGameMenuItemSelected(TriggerOnGeneric3Pressed, c_playerAny, c_gameMenuDialogGenericButton3);
 }
 
 void AP_Triggers_VictoryScreenInit() {
