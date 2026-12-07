@@ -519,11 +519,9 @@ static void SetupLocations() {
     text t;
     for (index = 0; index < LOCATIONS_MAX_COUNT; index += 1) {
         Location[index].name = lib5BD4895D_gv_aP_Core_locationName[index];
-        log("Location index: " + IntToString(index) + " Name: " + Location[index].name);
         if (Location[index].name == "") {
             // Location doesn't exist, remove last UI slot
             LocationCount -= 1;
-            log("Location doesn't exist, remove UI slot: " + IntToString(LocationCount));
             Location[index].state = LOCATION_STATE_NONE;
             s = HOOKUP_LOCATION + IntToString(LocationCount);
             dc = DialogControlHookupStandard(c_triggerControlTypeLabel, s);
@@ -531,7 +529,6 @@ static void SetupLocations() {
             continue;
         }
         // Assign UI slot to Location
-        log("Assign location UI slot: " + IntToString(slot));
         Location[index].slot = slot;
         s = HOOKUP_LOCATION + IntToString(slot);
         Location[index].label = DialogControlHookupStandard(c_triggerControlTypeLabel, s);
