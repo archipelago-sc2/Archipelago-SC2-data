@@ -9,6 +9,7 @@ static const int LOCATION_STATE_DONE = 4;       // previously completed
 static const int LOCATION_STATE_FAILED = 5;     // not completed at the end of the mission
 
 static const int NEXT_MAX_COUNT = lib5BD4895D_gv_aP_Core_NEXT_MAP_MAX_COUNT;
+static const int LOCATIONS_MAX_COUNT = lib5BD4895D_gv_aP_Core_LOCATIONS_PER_MAP;
 static const int STATS_MAX_COUNT = 4;
 
 
@@ -50,18 +51,22 @@ static int ButtonNextMissionConfirmYes;
 static int ButtonNextMissionConfirmNo;
 static int LabelNextMission;
 static int NextMapIndex = 0;
+static int[LOCATIONS_MAX_COUNT] LocationIndexToSlot;
 static bool GamePaused = false;
 static fixed UnpauseTimeScale = 1;
 static unitgroup UnpauseSelection;
 static color LightBlue = Color(0, 0, 100);
 
 struct LocationContainer {
+    string name;
+    int state;
     int label;
+    int slot;
     int checkbox;
     int checkboxFill;
     int checkboxFillAnim;
 };
-LocationContainer[lib5BD4895D_gv_aP_Core_LOCATIONS_PER_MAP] Location;
+LocationContainer[LOCATIONS_MAX_COUNT] Location;
 
 struct StatsContainer {
     int label;
@@ -70,9 +75,8 @@ struct StatsContainer {
 };
 StatsContainer[STATS_MAX_COUNT] Stat;
 
-static int LocationCount;
-static int LocationsPerMap;
-static int[lib5BD4895D_gv_aP_Core_LOCATIONS_PER_MAP] LocationState;
+static int LocationCount = LOCATIONS_MAX_COUNT;
+static int[LOCATIONS_MAX_COUNT] LocationState;
 static trigger TriggerOnMapStart;
 static trigger TriggerOnButtonPressed;
 static trigger TriggerOnGeneric1Pressed;
@@ -99,9 +103,6 @@ static void SetLocationState(int index, int state) {
     DialogControlSetVisible(locationFrame, UserGroup, true);
     DialogControlSetVisible(locationCheckboxFillAnim, UserGroup, false);
     DialogControlSetPropertyAsColor(locationFrame, c_triggerControlPropertyColor, UserGroup, white);
-    if (state == LOCATION_STATE_NONE) {
-        DialogControlSetVisible(locationFrame, UserGroup, false);
-    }
     if (state == LOCATION_STATE_INACTIVE) {
         DialogControlSetPropertyAsColor(locationFrame, c_triggerControlPropertyColor, UserGroup, darkgrey);
     }
@@ -134,7 +135,7 @@ static void SetLocationState(int index, int state) {
 static void UpdateLocationState() {
     int index;
     Wait(2, c_timeReal);
-    for (index = 0; index < LocationsPerMap; index += 1) {
+    for (index = 0; index < LOCATIONS_MAX_COUNT; index += 1) {
         if (
             LocationState[index] == LOCATION_STATE_INCOMPLETE
             && lib5BD4895D_gf_AP_Core_isLocationSent(index)
@@ -166,7 +167,6 @@ void AP_TestLocationState() {
     SetLocationState(13, LOCATION_STATE_COMPLETED);
     SetLocationState(14, LOCATION_STATE_FAILED);
     SetLocationState(15, LOCATION_STATE_FAILED);
-    SetLocationState(16, LOCATION_STATE_NONE);
 }
 
 void AP_VictoryScreen_overrideStat(int index, text name, text value) {
@@ -216,10 +216,6 @@ void AP_VictoryScreenToggle(bool visible) {
     DialogControlSetVisible(FrameVictoryScreen, UserGroup, visible);
 }
 
-static void SetLocationText(int index, text t) {
-    DialogControlSetPropertyAsText(Location[index].label, c_triggerControlPropertyText, UserGroup, t);
-}
-
 static void UpdateNextMapButtons() {
     int i;
     text t;
@@ -266,17 +262,20 @@ static void UpdateNextMapButtons() {
 }
 
 static void AdjustGameMenu(bool gameOver) {
+    // Hide regular quit and restart buttons, as those don't work properly with AP
     text t;
-    // we want players to use the custom quit and restart buttons
+
+    // Blizzard does not allow hiding Quit buttons, so we hide them with some layout dark magic instead
     // UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogEndGameButton, false);
     // UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogExitButton, false);
     // UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogQuitButton, false);
-    // quit buttons are hidden with some layout dark magic
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogRestartButton, false);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogLoadReplayButton, false);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogRestartDifficultyPulldown, false);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogGenericButton1, true);
     UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogGenericButton2, true);
+
+    // Add custom Quit and Restart buttons
     t = StringToText("<c val=\"FFFFFF\">Q</c>uit");
     UISetGameMenuItemText(UserGroup, c_gameMenuDialogGenericButton1, t);
     t = StringExternalHotkey("MenuButton/Hotkey/Quit");
@@ -285,7 +284,9 @@ static void AdjustGameMenu(bool gameOver) {
     UISetGameMenuItemText(UserGroup, c_gameMenuDialogGenericButton2, t);
     t = StringExternalHotkey("MenuButton/Hotkey/Restart");
     UISetGameMenuItemShortcut(UserGroup, c_gameMenuDialogGenericButton2, t);
+
     if (gameOver) {
+        // Don't allow saving on the Victory Screen
         UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogSaveButton, false);
         UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogMessageLogButton, false);
         UISetGameMenuItemVisible(UserGroup, c_gameMenuDialogOptionsButton, false);
@@ -384,7 +385,7 @@ void AP_VictoryScreenOpen() {
     lib5BD4895D_gf_AP_Core_showHideChatbox(User, false);
     lib5BD4895D_gf_AP_Core_bankUpdate("Finished");
     for (i = 0; i < 20; i += 1) {
-        // wait 5 seconds for next map names
+        // wait max 5 seconds for next map names
         if (lib5BD4895D_gv_aP_Core_NextMapNames[0] != "" || lib5BD4895D_gv_aP_Core_NextMapUnfinishedCount == -1) {
             break;
         }
@@ -468,8 +469,53 @@ bool AP_VictoryScreen_triggerOnButtonPressedFunc (bool testConds, bool runAction
     return true;
 }
 
+static void SetupLocations() {
+    int index;
+    int slot = 0;
+    int img = c_triggerControlTypeImage;
+    int dc;
+    string s;
+    text t;
+    log("Setting up locations");
+    for (index = 0; index < LOCATIONS_MAX_COUNT; index += 1) {
+        Location[index].name = lib5BD4895D_gv_aP_Core_locationName[index];
+        if (Location[index].name == "") {
+            // Location doesn't exist, remove last UI slot
+            LocationCount -= 1;
+            Location[index].state = LOCATION_STATE_NONE;
+            s = HOOKUP_LOCATION + IntToString(LocationCount);
+            dc = DialogControlHookupStandard(c_triggerControlTypeLabel, s);
+            DialogControlSetVisible(dc, UserGroup, false);
+            continue;
+        }
+        // Assign UI slot to Location
+        Location[index].slot = slot;
+        s = HOOKUP_LOCATION + IntToString(slot);
+        Location[index].label = DialogControlHookupStandard(c_triggerControlTypeLabel, s);
+        Location[index].checkbox = DialogControlHookupStandard(img, s + "/CheckboxEmpty");
+        Location[index].checkboxFill = DialogControlHookupStandard(img, s + "/CheckboxFill");
+        Location[index].checkboxFillAnim = DialogControlHookupStandard(img, s + "/CheckboxFillAnim");
+        t = StringToText(Location[index].name);
+        DialogControlSetPropertyAsText(Location[index].label, c_triggerControlPropertyText, UserGroup, t);
+        if (
+            lib5BD4895D_gf_AP_Core_isLocationCollectable(index)
+            && !lib5BD4895D_gf_AP_Core_isLocationSent(index)
+        ) {
+            SetLocationState(index, LOCATION_STATE_INCOMPLETE);
+        }
+        else if (
+            !lib5BD4895D_gf_AP_Core_isLocationCollectable(index)
+            && !lib5BD4895D_gf_AP_Core_isLocationSent(index)
+        ) {
+            SetLocationState(index, LOCATION_STATE_DONE);
+        }
+        slot += 1;
+    }
+}
+
 bool AP_VictoryScreen_triggerOnMapStartFunc (bool testConds, bool runActions) {
     int index;
+    int slot = 0;
     string name;
     while (lib5BD4895D_gv_aP_Core_initFinished == false) {
         Wait(1, c_timeGame);
@@ -477,29 +523,7 @@ bool AP_VictoryScreen_triggerOnMapStartFunc (bool testConds, bool runActions) {
     User = lib5BD4895D_gf_AP_Core_getUser();
     UserGroup = PlayerGroupSingle(User);
     AdjustGameMenu(false);
-    for (index = 0; index < LocationsPerMap; index += 1) {
-        name = lib5BD4895D_gv_aP_Core_locationName[index];
-        if (name == "") {
-            SetLocationState(index, LOCATION_STATE_NONE);
-            LocationCount -= 1;
-            continue;
-        }
-        SetLocationText(index, StringToText(name));
-        if (
-            lib5BD4895D_gf_AP_Core_isLocationCollectable(index)
-            && !lib5BD4895D_gf_AP_Core_isLocationSent(index)
-        ) {
-            SetLocationState(index, LOCATION_STATE_INCOMPLETE);
-            continue;
-        }
-        if (
-            !lib5BD4895D_gf_AP_Core_isLocationCollectable(index)
-            && !lib5BD4895D_gf_AP_Core_isLocationSent(index)
-        ) {
-            SetLocationState(index, LOCATION_STATE_DONE);
-            continue;
-        }
-    }
+    SetupLocations();
     return true;
 }
 
@@ -517,8 +541,6 @@ bool AP_VictoryScreen_triggerOnGeneric2PressedFunc (bool testConds, bool runActi
 static void Setup() {
     int i;
     string s;
-    LocationsPerMap = lib5BD4895D_gv_aP_Core_LOCATIONS_PER_MAP;
-    LocationCount = LocationsPerMap;
     FrameVictoryScreen = DialogControlHookupStandard(c_triggerControlTypePanel, HOOKUP_VICTORY_SCREEN);
     ButtonQuit = DialogControlHookupStandard(c_triggerControlTypeButton, HOOKUP_QUIT_BUTTON);
     ButtonRestart = DialogControlHookupStandard(c_triggerControlTypeButton, HOOKUP_RESTART_BUTTON);
@@ -530,13 +552,6 @@ static void Setup() {
     for (i = 0; i < NEXT_MAX_COUNT; i += 1) {
         s = HOOKUP_NEXT_MISSION_BUTTON + IntToString(i + 1);
         ButtonNextMission[i] = DialogControlHookupStandard(c_triggerControlTypeButton, s);
-    }
-    for (i = 0; i < LocationsPerMap; i += 1) {
-        s = HOOKUP_LOCATION + IntToString(i);
-        Location[i].label = DialogControlHookupStandard(c_triggerControlTypeLabel, s);
-        Location[i].checkbox = DialogControlHookupStandard(c_triggerControlTypeImage, s + "/CheckboxEmpty");
-        Location[i].checkboxFill = DialogControlHookupStandard(c_triggerControlTypeImage, s + "/CheckboxFill");
-        Location[i].checkboxFillAnim = DialogControlHookupStandard(c_triggerControlTypeImage, s + "/CheckboxFillAnim");
     }
     for (i = 0; i < STATS_MAX_COUNT; i += 1) {
         s = HOOKUP_STATS + IntToString(i);
