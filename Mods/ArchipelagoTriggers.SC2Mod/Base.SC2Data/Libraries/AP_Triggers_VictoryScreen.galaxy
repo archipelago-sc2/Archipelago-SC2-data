@@ -58,6 +58,7 @@ static int LabelNextMission;
 static int NextMapIndex = 0;
 static int[LOCATIONS_MAX_COUNT] LocationIndexToSlot;
 static bool GamePaused = false;
+static bool PreventOpening = false;
 static fixed UnpauseTimeScale = 1;
 static unitgroup UnpauseSelection;
 static color LightBlue = Color(0, 0, 100);
@@ -97,7 +98,7 @@ static unitfilter UnitFilterStandard = UnitFilter(0, 0, (1 << c_targetFilterMiss
 // Functions
 
 static void log(string s) {
-    TriggerDebugOutput(1, StringToText("Victory Screen: " + s), true);
+    TriggerDebugOutput(1, StringToText("Victory Screen: " + s), false);
 }
 
 static void SetLocationState(int index, int state) {
@@ -377,7 +378,9 @@ void AP_VictoryScreenOpen() {
     int chatboxScrollArrow = DialogControlHookupStandard(c_triggerControlTypeImage, hook);
     unit u;
     unitgroup g;
-    log("Open");
+    if (PreventOpening) {
+        return;
+    }
     lib5BD4895D_gv_aP_Core_gameOver = true;
     g = UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilterStandard, 0);
     for (i = 1; i <= UnitGroupCount(g, c_unitCountAll); i += 1) {
@@ -457,33 +460,27 @@ bool AP_VictoryScreen_triggerOnButtonPressedFunc (bool testConds, bool runAction
     text t;
     int i;
     if (EventDialogControl() == ButtonQuit) {
-        log("Quit from Victory Screen clicked");
         lib5BD4895D_gf_AP_Core_bankUpdate("Quit");
     }
     if (EventDialogControl() == ButtonRestart) {
-        log("Restart from Victory Screen clicked");
         PauseGame(true, false);
         DialogControlSetVisible(FrameRestartConfirm, UserGroup, true);
         DialogControlSetEnabled(FrameVictoryScreen, UserGroup, false);
     }
     if (EventDialogControl() == ButtonRestartConfirmNo) {
-        log("Aborting Restart");
         PauseGame(false, false);
         DialogControlSetVisible(FrameRestartConfirm, UserGroup, false);
         DialogControlSetEnabled(FrameVictoryScreen, UserGroup, true);
     }
     if (EventDialogControl() == ButtonRestartConfirmYes) {
-        log("Commencing Restart");
         lib5BD4895D_gf_AP_Core_bankUpdate(lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_RESTART);
         nextMap = GameMapPath();
     }
     if (EventDialogControl() == ButtonMissionEndConfirmNo) {
-        log("Aborting Mission End");
         PauseGame(false, false);
         DialogControlSetVisible(FrameMissionEndConfirm, UserGroup, false);
     }
     if (EventDialogControl() == ButtonMissionEndConfirmYes) {
-        log("Commencing Mission End");
         t = StringToText("Mission Ended");
         DialogControlSetVisible(FrameMissionEndConfirm, UserGroup, false);
         AP_VictoryScreen_overrideVictoryText(t);
@@ -512,6 +509,8 @@ bool AP_VictoryScreen_triggerOnButtonPressedFunc (bool testConds, bool runAction
         DialogControlSetEnabled(FrameVictoryScreen, UserGroup, true);
     }
     if (nextMap != "") {
+        log("Transitioning to next mission: " + nextMap);
+        PreventOpening = true; // Prevent missions from briefly opening the victory screen on map transition
         GameSetNextMap(nextMap);
         GameOver(User, c_gameOverVictory, false, false);
     }
@@ -577,14 +576,12 @@ bool AP_VictoryScreen_triggerOnMapStartFunc (bool testConds, bool runActions) {
 
 bool AP_VictoryScreen_triggerOnGeneric1PressedFunc (bool testConds, bool runActions) {
     // Custom Quit Button
-    log("Quit from main menu pressed");
     lib5BD4895D_gf_AP_Core_bankUpdate("Quit");
     return true;
 }
 
 bool AP_VictoryScreen_triggerOnGeneric2PressedFunc (bool testConds, bool runActions) {
     // Custom Restart Button
-    log("Restart from main menu pressed");
     PauseGame(true, false);
     DialogControlSetVisible(FrameRestartConfirm, UserGroup, true);
     DialogControlSetEnabled(FrameVictoryScreen, UserGroup, false);
@@ -593,7 +590,6 @@ bool AP_VictoryScreen_triggerOnGeneric2PressedFunc (bool testConds, bool runActi
 
 bool AP_VictoryScreen_triggerOnGeneric3PressedFunc (bool testConds, bool runActions) {
     // Mission End Button
-    log("Mission End from main menu pressed");
     PauseGame(true, false);
     DialogControlSetVisible(FrameMissionEndConfirm, UserGroup, true);
     return true;

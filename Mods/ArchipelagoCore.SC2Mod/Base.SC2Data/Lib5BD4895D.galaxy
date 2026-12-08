@@ -807,7 +807,17 @@ void lib5BD4895D_gf_AP_Core_setFactionColor (string lp_faction, int lp_colorInde
     }
 }
 
+trigger auto_lib5BD4895D_gf_AP_Core_onLoadFinished_Trigger = null;
+
 void lib5BD4895D_gf_AP_Core_onLoadFinished () {
+    if (auto_lib5BD4895D_gf_AP_Core_onLoadFinished_Trigger == null) {
+        auto_lib5BD4895D_gf_AP_Core_onLoadFinished_Trigger = TriggerCreate("auto_lib5BD4895D_gf_AP_Core_onLoadFinished_TriggerFunc");
+    }
+
+    TriggerExecute(auto_lib5BD4895D_gf_AP_Core_onLoadFinished_Trigger, false, false);
+}
+
+bool auto_lib5BD4895D_gf_AP_Core_onLoadFinished_TriggerFunc (bool testConds, bool runActions) {
     // Variable Declarations
     int lv_currentPlayer;
 
@@ -829,8 +839,10 @@ void lib5BD4895D_gf_AP_Core_onLoadFinished () {
     lib5BD4895D_gv_aP_Core_initFinished = true;
     lib5BD4895D_gf_AP_Core_sendLocationLocal(lib5BD4895D_gv_aP_Core_locationInit);
     TriggerExecute(lib5BD4895D_gv_aP_Core_mapInit, true, false);
-    AP_Core_SaveLoad_SyncLocations();
     TriggerSendEvent(lib5BD4895D_gv_aP_Core_LOAD_FINISHED_EVENT);
+    Wait(0.125, c_timeGame);
+    AP_Core_SaveLoad_SyncLocations();
+    return true;
 }
 
 bool lib5BD4895D_gf_AP_Core_IsMineralField (unit lp_u) {
