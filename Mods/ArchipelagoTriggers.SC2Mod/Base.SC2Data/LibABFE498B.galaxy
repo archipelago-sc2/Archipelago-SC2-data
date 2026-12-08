@@ -60,6 +60,7 @@ include "Mutators/AP_Triggers_SpawnSystem"
 include "Mutators/AP_Triggers_GhostSpawn"
 include "Mutators/AP_Triggers_NydusNetwork"
 include "Mutators/AP_Triggers_MutatorUI"
+include "Libraries/AP_Triggers_VictoryScreen"
 
 void libABFE498B_InitCustomScript () {
 }
@@ -1599,6 +1600,29 @@ bool libABFE498B_gf_AP_HeroChoiceOffer (trigger lp_continueTrigger) {
     return true;
 }
 
+trigger auto_libABFE498B_gf_AP_Triggers_VictoryScreenOpen_Trigger = null;
+
+void libABFE498B_gf_AP_Triggers_VictoryScreenOpen () {
+    if (auto_libABFE498B_gf_AP_Triggers_VictoryScreenOpen_Trigger == null) {
+        auto_libABFE498B_gf_AP_Triggers_VictoryScreenOpen_Trigger = TriggerCreate("auto_libABFE498B_gf_AP_Triggers_VictoryScreenOpen_TriggerFunc");
+    }
+
+    TriggerExecute(auto_libABFE498B_gf_AP_Triggers_VictoryScreenOpen_Trigger, false, false);
+}
+
+bool auto_libABFE498B_gf_AP_Triggers_VictoryScreenOpen_TriggerFunc (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Implementation
+    AP_VictoryScreenOpen();
+    return true;
+}
+
+void libABFE498B_gf_AP_Triggers_VictoryScreenStatOverride (int lp_index, text lp_name, text lp_value) {
+    // Automatic Variable Declarations
+    // Implementation
+    AP_VictoryScreen_overrideStat(lp_index, lp_name, lp_value);
+}
+
 void libABFE498B_gf_AP_Triggers_Base_detect (int lp_player) {
     // Automatic Variable Declarations
     // Implementation
@@ -2197,6 +2221,7 @@ bool libABFE498B_gt_AP_Triggers_PatchesInit_Func (bool testConds, bool runAction
     AP_Triggers_UnlockSystemInit();
     AP_Triggers_ItemDatabaseInit();
     AP_Triggers_MutatorUI_Init();
+    AP_Triggers_VictoryScreenInit();
     TriggerExecute(lib6EE41A55_gt_AP_Patches_Constructor, true, false);
     return true;
 }
@@ -2700,7 +2725,7 @@ bool libABFE498B_gt_AP_Triggers_Debug_updatePrompt_Func (bool testConds, bool ru
     }
 
     TriggerDebugOutput(1, (StringExternal("Param/Value/lib_ABFE498B_E362FDFE")), true);
-    lib5BD4895D_gf_AP_Core_bankUpdatePrompt();
+    lib5BD4895D_gf_AP_Core_bankUpdate(lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_UPDATE);
     return true;
 }
 
@@ -2877,6 +2902,388 @@ bool libABFE498B_gt_AP_Triggers_Debug_grantTech_Func (bool testConds, bool runAc
 void libABFE498B_gt_AP_Triggers_Debug_grantTech_Init () {
     libABFE498B_gt_AP_Triggers_Debug_grantTech = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_grantTech_Func");
     TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_grantTech, c_playerAny, "-tech ", false);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_printMapPath
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_printMapPath_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_level;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TextExpressionSetToken("Param/Expression/lib_ABFE498B_F2DE8395", "A", StringToText(GameMapPath()));
+    TriggerDebugOutput(1, TextExpressionAssemble("Param/Expression/lib_ABFE498B_F2DE8395"), true);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_printMapPath_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_printMapPath = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_printMapPath_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_printMapPath, c_playerAny, "-mappath", true);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_openVictoryScreen
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_openVictoryScreen_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_level;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_CBA8C5CB"), true);
+    AP_VictoryScreenOpen();
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_openVictoryScreen_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_openVictoryScreen = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_openVictoryScreen_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_openVictoryScreen, c_playerAny, "-victoryscreen", true);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_god
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_god_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_6A69F1D8"), true);
+    ConsoleCommand("terribleterribledamage", true, true);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_god_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_god = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_god_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_god, c_playerAny, "-god", true);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_speed
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_speed_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    fixed lv_speedfactor;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    lv_speedfactor = StringToFixed(StringWord(EventChatMessage(false), 2));
+    if ((lv_speedfactor <= 0.0)) {
+        lv_speedfactor = 1.4;
+    }
+
+    if ((lv_speedfactor == 1.4)) {
+        TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_E1560F00"), true);
+    }
+    else {
+        TextExpressionSetToken("Param/Expression/lib_ABFE498B_087127C2", "A", FixedToText(lv_speedfactor, 2));
+        TextExpressionSetToken("Param/Expression/lib_ABFE498B_087127C2", "B", FixedToText((lv_speedfactor / 1.4), 2));
+        TriggerDebugOutput(1, TextExpressionAssemble("Param/Expression/lib_ABFE498B_087127C2"), true);
+    }
+    GameSetGlobalTimeScale(lv_speedfactor);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_speed_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_speed = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_speed_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_speed, c_playerAny, "-speed", false);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_gimme
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_gimme_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_911A099A"), true);
+    PlayerModifyPropertyInt(EventPlayer(), c_playerPropMinerals, c_playerPropOperAdd, 5000);
+    PlayerModifyPropertyInt(EventPlayer(), c_playerPropVespene, c_playerPropOperAdd, 5000);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_gimme_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_gimme = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_gimme_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_gimme, c_playerAny, "-gimme", true);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_food
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_food_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_42A4C74F"), true);
+    ConsoleCommand("Bunker55AliveInside", true, true);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_food_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_food = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_food_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_food, c_playerAny, "-food", true);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_free
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_free_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_AA6539BE"), true);
+    ConsoleCommand("MoreDotsMoreDots", true, true);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_free_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_free = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_free_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_free, c_playerAny, "-free", true);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_showmap
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_showmap_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_4A434314"), true);
+    ConsoleCommand("TookTheRedPill", true, true);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_showmap_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_showmap = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_showmap_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_showmap, c_playerAny, "-showmap", true);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_fastbuild
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_fastbuild_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_DF293C17"), true);
+    ConsoleCommand("CatFoodForPrawnGuns", true, true);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_fastbuild_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_fastbuild = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_fastbuild_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_fastbuild, c_playerAny, "-fastbuild", true);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_upgrade
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_upgrade_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_DAF9811C"), true);
+    TechTreeUpgradeAddLevel(EventPlayer(), (StringWord(EventChatMessage(false), 2)), 1);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_upgrade_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_upgrade = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_upgrade_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_upgrade, c_playerAny, "-upgrade", false);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_effect
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_effect_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    string lv_type;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_type = StringWord(EventChatMessage(false), 2);
+
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_40E320F5"), true);
+    if ((lv_type == "")) {
+        lv_type = "NukeDamage";
+    }
+
+    PlayerCreateEffectPoint(EventPlayer(), (lv_type), CameraGetTarget(EventPlayer()));
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_effect_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_effect = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_effect_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_effect, c_playerAny, "-effect", false);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Triggers_Debug_makeunit
+//--------------------------------------------------------------------------------------------------
+bool libABFE498B_gt_AP_Triggers_Debug_makeunit_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_player;
+    int lv_count;
+    string lv_type;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_type = StringWord(EventChatMessage(false), 2);
+
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_4F2B0D8A"), true);
+    TechTreeUpgradeAddLevel(EventPlayer(), (StringWord(EventChatMessage(false), 2)), 1);
+    lv_count = MaxI(StringToInt(StringWord(EventChatMessage(false), 3)), 1);
+    lv_player = MinI(MaxI(StringToInt(StringWord(EventChatMessage(false), 4)), 1), 16);
+    if ((lv_type == "")) {
+        lv_type = "AP_Marine";
+    }
+
+    UnitCreate(lv_count, (lv_type), 0, lv_player, CameraGetTarget(EventPlayer()), 270.0);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libABFE498B_gt_AP_Triggers_Debug_makeunit_Init () {
+    libABFE498B_gt_AP_Triggers_Debug_makeunit = TriggerCreate("libABFE498B_gt_AP_Triggers_Debug_makeunit_Func");
+    TriggerAddEventChatMessage(libABFE498B_gt_AP_Triggers_Debug_makeunit, c_playerAny, "-makeunit", false);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3322,7 +3729,7 @@ bool libABFE498B_gt_AP_Triggers_Debug_killMutators_Func (bool testConds, bool ru
     else {
         TriggerDebugOutput(1, TextExpressionAssemble("Param/Expression/lib_ABFE498B_AECDE6A0"), true);
         libABFE498B_gv_aP_Triggers_MutatorKillswitch = false;
-        lib5BD4895D_gf_AP_Core_bankUpdatePrompt();
+        lib5BD4895D_gf_AP_Core_bankUpdate(lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_UPDATE);
     }
     return true;
 }
@@ -4228,6 +4635,18 @@ void libABFE498B_InitTriggers () {
     libABFE498B_gt_AP_Triggers_Debug_addAffectedPlayer_Init();
     libABFE498B_gt_AP_Triggers_Debug_takeControl_Init();
     libABFE498B_gt_AP_Triggers_Debug_grantTech_Init();
+    libABFE498B_gt_AP_Triggers_Debug_printMapPath_Init();
+    libABFE498B_gt_AP_Triggers_Debug_openVictoryScreen_Init();
+    libABFE498B_gt_AP_Triggers_Debug_god_Init();
+    libABFE498B_gt_AP_Triggers_Debug_speed_Init();
+    libABFE498B_gt_AP_Triggers_Debug_gimme_Init();
+    libABFE498B_gt_AP_Triggers_Debug_food_Init();
+    libABFE498B_gt_AP_Triggers_Debug_free_Init();
+    libABFE498B_gt_AP_Triggers_Debug_showmap_Init();
+    libABFE498B_gt_AP_Triggers_Debug_fastbuild_Init();
+    libABFE498B_gt_AP_Triggers_Debug_upgrade_Init();
+    libABFE498B_gt_AP_Triggers_Debug_effect_Init();
+    libABFE498B_gt_AP_Triggers_Debug_makeunit_Init();
     libABFE498B_gt_AP_Triggers_Debug_makeHero_Init();
     libABFE498B_gt_AP_Triggers_Debug_reviveHeroes_Init();
     libABFE498B_gt_AP_Triggers_Debug_ArtanisAspectsAll_Init();

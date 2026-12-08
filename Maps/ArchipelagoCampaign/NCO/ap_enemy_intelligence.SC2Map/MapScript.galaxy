@@ -1,9 +1,9 @@
 //==================================================================================================
-//
+// 
 // Generated Map Script
-//
+// 
 // Name:   Enemy Intelligence
-//
+// 
 //==================================================================================================
 include "TriggerLibs/NativeLib"
 include "TriggerLibs/LibertyLib"
@@ -8861,7 +8861,7 @@ bool gt_Victory_Func (bool testConds, bool runActions) {
     VictoryPanelAddTrackedStatistic("StructuresLostCount");
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/BB612C74"), IntToText(gv_victoryStat_SupplyReached));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/05D115F6"), IntToText(gv_victoryStat_DOMKills));
-    GameOver(gv_pLAYER_01_USER, c_gameOverVictory, false, false);
+    AP_VictoryScreenOpen();
     return true;
 }
 
@@ -11527,7 +11527,7 @@ bool gt_IntroCleanup_Func (bool testConds, bool runActions) {
         libABFE498B_gf_AP_Triggers_HeroHide(gv_nova);
     }
 
-    lib5BD4895D_gf_AP_Core_bankUpdatePrompt();
+    lib5BD4895D_gf_AP_Core_bankUpdate(lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_UPDATE);
     TriggerExecute(gt_StartAI, true, false);
     Wait(0.5, c_timeReal);
     if ((gv_cinematicCompleted == true)) {
