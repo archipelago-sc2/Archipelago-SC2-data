@@ -2,8 +2,9 @@ include "Mutators/AP_Triggers_MutatorUI_h"
 
 // Constants
 static const string FRAME_MAIN_REF = "$ap_MutatorBar";
-static const int MUTATOR_MAX_COUNT = 3;
+static const int MUTATOR_MAX_COUNT = 4;
 static const int MUTATOR_UI_MAX_COUNT = 5; // Layout currently supports 5 different mutator icons
+static const int STAT_MUTATORS_UI_INDEX = 3;
 
 // Globals
 static int FrameMain;
@@ -127,6 +128,25 @@ void AP_MutatorUIUpdate(int mutator, int level) {
     MutatorSetLevel(mutator, level);
 }
 
+void AP_MutatorUIUpdateStatMutators(string activeNames) {
+    int mutator = STAT_MUTATORS_UI_INDEX;
+    int slot;
+    int iconBackground;
+    if (activeNames == "") {
+        AP_MutatorUIUpdate(mutator, 0);
+    } else {
+        AP_MutatorUIUpdate(mutator, 1);
+        DialogControlSetPropertyAsText(MutatorDatabase[mutator].DialogItemIcon, c_triggerControlPropertyTooltip,
+            user, StringToText(MutatorDatabase[mutator].Name + "\n" + activeNames));
+    }
+    slot = MutatorDatabase[mutator].Slot;
+    if (slot >= 0) {
+        iconBackground = DialogControlHookup(FrameButtonContainer, c_triggerControlTypeImage,
+            "MutatorIcon0" + IntToString(slot));
+        DialogControlSetVisible(iconBackground, user, activeNames != "");
+    }
+}
+
 static void RegisterMutator(int id, string iconPath, string name, string tooltip, int maxLevel) {
     if (id >= MUTATOR_MAX_COUNT || MutatorDatabase[id].Id != -1) {
         log("Warning: Invalid mutator id registered");
@@ -174,6 +194,8 @@ void RegisterMutators() {
     name = "Nydus Network";
     tooltip = "Nydus Worms will emerge in your base.";
     RegisterMutator(2, path, name, tooltip, 5);
+    RegisterMutator(STAT_MUTATORS_UI_INDEX, "Assets\\Textures\\btn-ability-zerg-dehaka-levelup.dds",
+        "Stat Mutators", "", 1);
 }
 
 static void DatabaseInit() {

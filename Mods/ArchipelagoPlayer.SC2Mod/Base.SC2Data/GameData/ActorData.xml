@@ -3973,6 +3973,7 @@
         <DamageMap index="None" Model="SiegeTankSiegedAttackDamage"/>
         <DamageModel value="AP_SiegeTankAttackDamageModel"/>
         <ShieldFlashType value="Full"/>
+        <ImpactModel value="AP_StatMutatorExplosiveImpactTank"/>
     </CActorAction>
     <CActorModel id="AP_SiegeTankSiegedAttackAirliftAttackLaunchModel" parent="GenericAttackModel">
         <Host Subject="AP_SiegeTankLoadTransit"/>
@@ -7751,6 +7752,7 @@
         <Macros value="ActionTargetTeleportDestroy"/>
         <Model value="ArchonAttackBeam"/>
         <Scale value="0.500000"/>
+        <On Terms="ActorCreation; ValidateCreationEffect AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
     </CActorBeamSimple>
     <CActorSound id="AP_Archon_Death" parent="SoundOneShot">
         <On Terms="UnitDeathCustomize.AP_Archon; ValidateUnit IsNotHallucination; PassChance 25.000000" Send="Create"/>
@@ -8720,6 +8722,8 @@
         <On Terms="Upgrade.AP_HotsSplitterling.Add" Send="Destroy"/>
         <On Terms="ActorCreation; ValidateUnit AP_HaveHotSSplitterling" Send="Create AP_HotSSplitterlingBig"/>
         <On Terms="ActorCreation; ValidateUnit AP_HaveHotSSplitterling" Send="Destroy"/>
+        <On Terms="WeaponStart.*.AttackStart; ValidateUnit AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
+        <On Terms="Abil.*.SourceCastStart; IsStatus DeathSuicide 1; ValidateUnit AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
     </CActorUnit>
     <CActorMissile id="AP_HotSHunter" parent="AP_BanelingBase" unitName="AP_HotSHunter">
         <Model value="AP_Hunter"/>
@@ -16580,6 +16584,8 @@
             <Image value="Assets\Textures\Wireframe-Zerg-splitterling.dds"/>
         </Wireframe>
         <WireframeShieldColor value="255,0,128,0"/>
+        <On Terms="WeaponStart.*.AttackStart; ValidateUnit AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
+        <On Terms="Abil.*.SourceCastStart; IsStatus DeathSuicide 1; ValidateUnit AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
     </CActorUnit>
     <CActorSplat id="AP_HotSSplitterlingMediumBurrowedSplat" parent="BurrowedSplat" unitName="AP_HotSSplitterlingMedium"/>
     <CActorModel id="AP_RegenerativeBileBuff" parent="ModelAnimationStyleOneShot">
@@ -17485,6 +17491,7 @@
         <On Terms="ActorCreation" Send="AnimBracketStart BSD Birth Stand Death ContentPlayOnce"/>
         <On Terms="ActorOrphan" Send="AnimBracketStop BSD"/>
         <On Terms="AnimBracketState.*.AfterClosing; AnimName BSD" Send="Destroy"/>
+        <On Terms="ActorCreation; ValidateCreationEffect AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
     </CActorBeamSimple>
     <CActorModel id="AP_DarkArchonConfusionCastModel" parent="ModelAnimationStyleOneShot">
         <HostSiteOps Ops="SOpAttachWeapon"/>
@@ -30554,6 +30561,7 @@
         <ImpactMap index="None" Sound="SiegeTank_SiegedAttackImpact"/>
         <DamageSiteOps Ops="SOpAttachHarness"/>
         <ShieldFlashType value="Full"/>
+        <ImpactModel value="AP_StatMutatorExplosiveImpactTank"/>
     </CActorAction>
     <CActorAction id="AP_SiegeBreakerSiegedAttackDirected" parent="GenericAttack" effectAttack="AP_ArcliteShockCannonDirected">
         <LaunchAssets Sound="SiegeTank_SiegedAttackLaunch"/>
@@ -41557,6 +41565,7 @@
         <DamageSiteOps Ops="SOpAttachHarness"/>
         <DamageModel value="AP_SiegeTankMengskAttackDamageModel"/>
         <ShieldFlashType value="Full"/>
+        <ImpactModel value="AP_StatMutatorExplosiveImpactTank"/>
     </CActorAction>
     <CActorTurret id="AP_SiegeTankMengskSiegedTurret">
         <On Terms="TurretEnable.AP_SiegeTankMengskSieged" Send="Create"/>
@@ -41871,6 +41880,7 @@
         <DamageMap index="Shield" Sound="AP_SiegeTankMengskSiegedAttackDamageShield" ModelReaction="AP_SiegeTankMengskSiegedAttackDamageReactionShield"/>
         <DamageModel value="AP_SiegeTankMengskAttackImprovedAoEDamageModel"/>
         <ShieldFlashType value="Full"/>
+        <ImpactModel value="AP_StatMutatorExplosiveImpactTank"/>
     </CActorAction>
     <CActorModel id="AP_SiegeTankMengskNapalmRounds" parent="ModelAnimationStyleContinuous">
         <On Terms="Effect.AP_SiegeTankMengskNapalmRoundsCP.Start" Send="Create"/>
@@ -41894,6 +41904,7 @@
         <ImpactMap index="None" Model="AP_SiegeTankMengskAttackImpact" Sound="SiegeTank_AttackImpact"/>
         <ImpactPhysics Name="90mmCannonImpact" MatchKeys="Basic" Physics="SiegeTankAttackForce"/>
         <ShieldFlashType value="None"/>
+        <ImpactModel value="AP_StatMutatorExplosiveImpactTank"/>
     </CActorAction>
     <CActorAction id="AP_SiegeTankMengskTankModeImprovedSplashAttack" parent="GenericAttack" effectAttack="AP_SiegeTankMengskTankModeImprovedSplash">
         <LaunchAttachQuery Methods="AMPatternRollingStripe"/>
@@ -41901,6 +41912,7 @@
         <ImpactMap index="None" Model="AP_SiegeTankMengskAttackImpact" Sound="SiegeTank_AttackImpact"/>
         <ImpactPhysics Name="90mmCannonImpact" MatchKeys="Basic" Physics="SiegeTankAttackForce"/>
         <ShieldFlashType value="None"/>
+        <ImpactModel value="AP_StatMutatorExplosiveImpactTank"/>
     </CActorAction>
     <CActorAction id="AP_SiegeTankMengskSiegedAttackImprovedAoEDirected" parent="GenericAttack" effectAttack="AP_SiegeTankMengskSiegedDirected">
         <LaunchAssets Model="AP_SiegeTankMengskSiegedAttackDirectedLaunch" Sound="SiegeTank_SiegedAttackLaunch"/>
@@ -42026,6 +42038,7 @@
         <DamageModel value="AP_SiegeTankMengskAirliftAttackDamageModel"/>
         <ShieldFlashType value="Full"/>
         <ImpactSiteOps Ops="SOpAttachCenterStationary" HoldPosition="1" HoldRotation="1"/>
+        <ImpactModel value="AP_StatMutatorExplosiveImpactTank"/>
     </CActorAction>
     <CActorAction id="AP_SiegeTankMengskAirliftSiegedAttack" parent="GenericAttack" effectAttack="AP_SiegeTankMengskAirliftBlast">
         <LaunchAssets Model="AP_SiegeTankMengskSiegedAttackLaunch" Sound="SiegeTank_SiegedAttackLaunch"/>
@@ -42037,6 +42050,7 @@
         <ShieldFlashType value="Full"/>
         <LaunchModel value="AP_SiegeTankMengskAirliftAttackLaunchModel"/>
         <ImpactSiteOps Ops="SOpAttachCenterStationary" HoldPosition="1" HoldRotation="1"/>
+        <ImpactModel value="AP_StatMutatorExplosiveImpactTank"/>
     </CActorAction>
     <CActorModel id="AP_FactoryMengskBuild" parent="TerranBuildingBuild"/>
     <CActorUnit id="AP_FactoryMengsk" parent="TerranBuildingFlyerEx" unitName="AP_FactoryMengsk">
@@ -45691,6 +45705,7 @@
         <On Terms="ActorCreation" Send="AnimBracketStart BSD Birth Stand Death ContentPlayOnce 2.000000 AsTimeScale"/>
         <Model value="AP_ArchonAttackUpgradeBeam"/>
         <Scale value="1.200000"/>
+        <On Terms="ActorCreation; ValidateCreationEffect AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
     </CActorBeamSimple>
     <CActorModel id="AP_ArchonFloatModel" parent="ModelAddition">
         <EditorCategories value=""/>
@@ -45783,6 +45798,7 @@
         <On Terms="TimerExpired; TimerName AP_ArchonSuicideForce" Send="Create AP_ArchonSuicideForce"/>
         <Model value="AP_ArchonSuicideImpact"/>
         <Scale value="0.100000,0.100000,1.000000"/>
+        <On Terms="ActorCreation; ValidateCreationEffect AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
     </CActorModel>
     <CActorForceSphere id="AP_ArchonSuicideForce">
         <Duration value="8.000000"/>
@@ -45812,6 +45828,7 @@
         <On Terms="AnimDone; AnimName AP_ArchonSuicide" Send="Destroy"/>
         <On Terms="Effect.AP_ArchonSuicideImpact.Start; At Target" Send="Create"/>
         <Model value="ArchonDeath"/>
+        <On Terms="ActorCreation; ValidateCreationEffect AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
     </CActorModel>
     <CActorRange id="AP_ArchonSiphonRange" parent="RangeAbil" abil="Ap_ArchonSiphon"/>
     <CActorMissile id="AP_MothershipTaldarimDeathHealDummyAttackMissile" parent="GenericAttackMissile" unitName="AP_MothershipTaldarimDeathHealDummyAttackMissile"/>
@@ -49726,4 +49743,133 @@
         <StageArray AnimProps="Birth,C,Stand,Alternate"/>
         <Supporter Subject="_RoyalGuardAddonBuildBody"/>
     </CActorProgress>
+    <CActorSimple id="AP_StatMutatorTitansScale">
+        <On Terms="Behavior.AP_StatMutatorTitansOfWar.On" Send="Create"/>
+        <On Terms="ActorCreation" Target="_Unit" Send="SetScale 1.200000 0.000000 APStatMutatorTitans"/>
+        <On Terms="Behavior.AP_StatMutatorTitansOfWar.Off" Target="_Unit" Send="ClearScale 0.000000 APStatMutatorTitans"/>
+        <On Terms="Behavior.AP_StatMutatorTitansOfWar.Off" Send="Destroy"/>
+        <On Terms="UnitDeath" Send="Destroy"/>
+    </CActorSimple>
+    <CActorModel default="1" id="AP_StatMutatorAerialDodgeBase">
+        <?token id="unitType" type="CValidatorLink" value="Bogus"?>
+        <On Terms="Behavior.AP_StatMutatorAerialMasters.DamageHandled; ValidateUnit ##unitType##" Send="Create"/>
+        <On Terms="ActorCreation" Send="AnimPlay Stand Stand PlayForever"/>
+        <On Terms="ActorCreation" Send="SetTintColor {160,160,160 1.000000}"/>
+        <On Terms="ActorCreation" Send="SetOpacity 0.200000"/>
+        <On Terms="ActorCreation" Send="SetOpacity 0.000000 0.300000"/>
+        <On Terms="ActorCreation" Send="SetScale 1.200000 0.300000"/>
+        <On Terms="ActorCreation" Send="TimerSet 0.250000"/>
+        <On Terms="TimerExpired" Send="Destroy"/>
+        <Host Subject="_Selectable"/>
+        <ModelFlags index="AllowHitTest" value="0"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeScout" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsVanillaScout">
+        <Model value="Scout"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeScoutMP" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsScoutAiur">
+        <Model value="AP_ScoutMP"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeScoutNerazim" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsScoutNerazim">
+        <Model value="AP_ScoutNerazim"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeScoutPurifier" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsScoutPurifier">
+        <Model value="AP_ScoutPurifier"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeScoutTaldarim" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsScoutTaldarimOrMorphed">
+        <Model value="AP_ScoutTaldarim"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgePhoenix" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsVanillaPhoenix">
+        <Model value="Phoenix"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgePhoenixAiur" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsVanillaPhoenixAiur">
+        <Model value="PhoenixAiur"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgePhoenixPurifier" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsVanillaPhoenixPurifier">
+        <Model value="PhoenixPurifier"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeAPPhoenixAiur" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsPhoenixAiur">
+        <Model value="AP_PhoenixAiur"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeAPPhoenixPurifier" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsPhoenixPurifier">
+        <Model value="AP_PhoenixPurifier"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgePhoenixTaldarim" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsPhoenixTaldarim">
+        <Model value="Phoenix_Taldarim_Collection"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeUrun" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsUrun">
+        <Model value="Urun"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeMutalisk" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsVanillaMutalisk">
+        <Model value="Mutalisk"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeAPMutalisk" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsAPMutalisk">
+        <Model value="AP_Mutalisk"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeMutaliskBroodlord" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsMutaliskBroodlord">
+        <Model value="MutaliskBroodlord"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeMutaliskViper" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsMutaliskViper">
+        <Model value="MutaliskViper"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgePrimalMutalisk" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsPrimalMutalisk">
+        <Model value="PrimalMutalisk"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeVikingFighter" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsVikingFighter">
+        <Model value="VikingFighter"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeVikingAssault" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsVikingAssault">
+        <Model value="VikingAssault"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeMengskVikingFighter" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsMengskVikingFighter">
+        <Model value="MengskVikingFighter"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeMengskVikingAssault" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsMengskVikingAssault">
+        <Model value="MengskVikingAssault"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeHelsAngelFighter" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsHelsAngelFighter">
+        <Model value="HelsAngelFighter"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeHelsAngelAssault" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsHelsAngelAssault">
+        <Model value="HelsAngelAssault"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeAPHelsAngelFighter" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsAPHelsAngelFighter">
+        <Model value="AP_HelsAngelFighter"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeAPHelsAngelAssault" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsAPHelsAngelAssault">
+        <Model value="AP_HelsAngelAssault"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeWraith" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsVanillaWraith">
+        <Model value="Wraith"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeAPWraith" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsAPWraith">
+        <Model value="AP_Wraith"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeMengskWraith" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsMengskWraith">
+        <Model value="MengskWraith"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorAerialDodgeMercWraith" parent="AP_StatMutatorAerialDodgeBase" unitType="AP_IsMercWraith">
+        <Model value="AP_Wraith_Junker_Collection"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorDebilitated" parent="ModelAddition">
+        <Inherits index="Visibility" value="1"/>
+        <On Terms="Behavior.AP_StatMutatorDebilitated.On" Send="Create"/>
+        <On Terms="Behavior.AP_StatMutatorDebilitated.Off" Send="AnimBracketStop BSD"/>
+        <On Terms="ActorCreation" Send="SetOpacity 0.80000"/>
+        <Host Subject="_Selectable"/>
+        <HostSiteOps Ops="SOpAttachOrigin" HoldRotation="1"/>
+        <AutoScaleFactor value="0.500000"/>
+    </CActorModel>
+    <CActorModel id="AP_StatMutatorExplosiveImpactTank" parent="GenericAttackImpactModel">
+        <On Terms="ActorCreation; ValidateCreationEffect AP_StatMutatorCasterExplosive" Send="SetScale 1.400000 0.000000 APStatMutatorExplosive"/>
+    </CActorModel>
+    <CActorAction id="SiegeTankSiegedAttack">
+        <ImpactModel value="AP_StatMutatorExplosiveImpactTank"/>
+    </CActorAction>
+    <CActorUnit id="Baneling">
+        <On Terms="WeaponStart.*.AttackStart; ValidateUnit AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
+        <On Terms="Abil.*.SourceCastStart; IsStatus DeathSuicide 1; ValidateUnit AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
+    </CActorUnit>
+    <CActorBeamSimple id="ArchonAttackBeam">
+        <On Terms="ActorCreation; ValidateCreationEffect AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
+    </CActorBeamSimple>
 </Catalog>

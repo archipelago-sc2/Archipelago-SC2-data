@@ -28355,4 +28355,41 @@
         <ImpactUnit Value="Caster"/>
         <ModifyTurret Action="ClearTarget" Turret="AP_RoyalGuardStationYaw"/>
     </CEffectModifyUnit>
+    <CEffectApplyBehavior id="AP_StatMutatorDebilitate">
+        <WhichUnit Value="Target"/>
+        <Behavior value="AP_StatMutatorDebilitated"/>
+    </CEffectApplyBehavior>
+    <CEffectRemoveBehavior id="AP_StatMutatorResetDodge">
+        <WhichUnit Value="Target"/>
+        <BehaviorLink value="AP_StatMutatorDodgeHits"/>
+        <Count value="3"/>
+    </CEffectRemoveBehavior>
+    <CEffectApplyBehavior id="AP_StatMutatorCountDodgeHit">
+        <WhichUnit Value="Target"/>
+        <Behavior value="AP_StatMutatorDodgeHits"/>
+    </CEffectApplyBehavior>
+    <CEffectEnumArea id="AP_StatMutatorLifeAuraSearch">
+        <SearchFilters value="-;Self,Neutral,Enemy,Structure,Missile,Dead,Hidden,Stasis"/>
+        <AreaArray Radius="5" Effect="AP_StatMutatorLifeAuraApply"/>
+    </CEffectEnumArea>
+    <CEffectEnumArea id="AP_StatMutatorShieldAuraSearch">
+        <SearchFilters value="-;Self,Neutral,Enemy,Structure,Missile,Dead,Hidden,Stasis"/>
+        <AreaArray Radius="5" Effect="AP_StatMutatorShieldAuraApply"/>
+    </CEffectEnumArea>
+    <CEffectApplyBehavior id="AP_StatMutatorLifeAuraApply">
+        <WhichUnit Value="Target"/>
+        <Behavior value="AP_StatMutatorLifeAuraRegen"/>
+    </CEffectApplyBehavior>
+    <CEffectApplyBehavior id="AP_StatMutatorShieldAuraApply">
+        <WhichUnit Value="Target"/>
+        <Behavior value="AP_StatMutatorShieldAuraRegen"/>
+    </CEffectApplyBehavior>
+    <CEffectModifyUnit id="AP_StatMutatorLifeAuraHeal">
+        <ImpactUnit Value="Target"/>
+        <VitalArray index="Life" Change="1"/>
+    </CEffectModifyUnit>
+    <CEffectModifyUnit id="AP_StatMutatorShieldAuraHeal">
+        <ImpactUnit Value="Target"/>
+        <VitalArray index="Shields" Change="1"/>
+    </CEffectModifyUnit>
 </Catalog>
