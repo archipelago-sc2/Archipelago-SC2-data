@@ -1,0 +1,379 @@
+static const int STAT_TINY = 0;
+static const int STAT_ARMOR = 1;
+static const int STAT_WEAPONS = 2;
+static const int STAT_TITANS = 3;
+static const int STAT_AERIAL = 4;
+static const int STAT_EXPLOSIVE = 5;
+static const int STAT_AURA = 6;
+static const int STAT_COUNT = 7;
+static const int STAT_SHIELD_AURA = 7;
+static const int BEHAVIOR_COUNT = 8;
+static const int PLAYER_COUNT = 16;
+static const string DODGE_COUNT = "AP_StatMutatorAerialCount";
+static const string DODGE_HITS = "AP_StatMutatorDodgeHits";
+static const string DEBILITATED = "AP_StatMutatorDebilitated";
+static const string UNIT_FAMILY_KEY = "AP_StatMutators.Unit.";
+static const string SPLASH_RADIUS_KEY = "AP_StatMutators.Radius.";
+
+// Include both the core campaign effects and the Archipelago equivalents when loaded.
+static const string SPLASH_EFFECTS_SIEGE_TANK =
+    "CrucioShockCannonBlast CrucioShockCannonFriendlyDamage CrucioShockCannonEnemyDamage "
+    + "ArcliteShockCannonBlast ArcliteShockCannonFriendlyDamage ArcliteShockCannonEnemyDamage "
+    + "AP_CrucioShockCannonBlast AP_CrucioShockCannonFriendlyDamage AP_CrucioShockCannonEnemyDamage "
+    + "AP_ArcliteShockCannonBlast AP_ArcliteShockCannonFriendlyDamage AP_ArcliteShockCannonEnemyDamage "
+    + "MengskSiegeTankSiegedBlast MengskSiegeTankSiegedFriendlyDamage MengskSiegeTankSiegedEnemyDamage "
+    + "AP_SiegeTankMengskSiegedBlast AP_SiegeTankMengskSiegedImprovedAoEBlast "
+    + "AP_SiegeTankMengskAirliftBlast AP_SiegeTankMengskAirliftImprovedAoEBlast "
+    + "AP_SiegeTankMengskTankModeSplash AP_SiegeTankMengskTankModeImprovedSplash "
+    + "AP_SiegeTankMengskNapalmRoundsSearch AP_SiegeTankMengskNapalmRoundsImprovedSearch "
+    + "AP_SiegeTankMengskSiegedStunSearch AP_SiegeTankMengskSiegedImprovedAoEStunSearch "
+    + "AP_SiegeTankMengskAirliftStunSearch AP_SiegeTankMengskAirliftImprovedAoEStunSearch ";
+static const string SPLASH_EFFECTS_BANELING =
+    "VolatileBurstU VolatileBurstU2 AP_VolatileBurstU VolatileBurstViscousDischargeSearch "
+    + "HunterVolatileBurstViscousDischargeSearch HotSSplitterlingVolatileBurstViscousDischargeSearch "
+    + "HunterVolatileBurstUnitDamage HunterVolatileBurstBuildingDamage HotSBanelingExplodeLargeSearch "
+    + "HotSBanelingExplodeLargeSearchAll HotSBanelingExplodeSmallSearch HotSBanelingExplodeSmallSearchAll "
+    + "HotSSplitterlingVolatileBurstUnitDamageBig HotSSplitterlingVolatileBurstBuildingDamageBig "
+    + "HotSSplitterlingVolatileBurstUnitDamageMedium HotSSplitterlingVolatileBurstBuildingDamageMedium "
+    + "HotSSplitterlingVolatileBurstUnitDamageSmall HotSSplitterlingVolatileBurstBuildingDamageSmall "
+    + "AP_HotSBanelingExplodeLargeSearch AP_HotSBanelingExplodeLargeSearchAll "
+    + "AP_HotSBanelingExplodeSmallSearch AP_HotSBanelingExplodeSmallSearchAll "
+    + "AP_BanelingLaunchExplodeDamageSmall AP_BanelingLaunchExplodeSearch ";
+static const string SPLASH_EFFECTS_ARCHON =
+    "PsionicShockwaveDamage ArchonAdvancedDamage ShadowArchonDamage AP_PsionicShockwaveDamage "
+    + "AP_PsionicShockwaveDamageUpgrade AP_ArchonSuicideDamage DarkArchonWeaponDamage "
+    + "AP_DarkArchonWeaponDamage ";
+
+static string[STAT_COUNT] StatNames;
+static string[BEHAVIOR_COUNT] Behaviors;
+static unitgroup[BEHAVIOR_COUNT] BuffedUnits;
+static bool[PLAYER_COUNT] SplashEnabled;
+static int ReceivedMask;
+static int ActiveMask;
+static int User;
+static bool Initialized;
+static trigger ReconcileTrigger;
+static trigger CreatedTrigger;
+
+static bool IsEnemy(int player) {
+    return player > 0 && player != User && libNtve_gf_PlayerIsEnemy(User, player, libNtve_ge_PlayerRelation_Enemy);
+}
+
+static bool IsActive(int stat) {
+    return (ActiveMask & (1 << stat)) != 0;
+}
+
+static void RegisterUnits(int index, string types) {
+    int word = 1;
+    string type = StringWord(types, word);
+    while (type != "") {
+        DataTableSetInt(true, UNIT_FAMILY_KEY + type, index + 1);
+        word += 1;
+        type = StringWord(types, word);
+    }
+}
+
+static int EligibleBehavior(unit target) {
+    int index;
+    int stat;
+    string key;
+    if (!UnitIsAlive(target) || !IsEnemy(UnitGetOwner(target))) {
+        return -1;
+    }
+    key = UNIT_FAMILY_KEY + UnitGetType(target);
+    if (!DataTableValueExists(true, key)) {
+        return -1;
+    }
+    index = DataTableGetInt(true, key) - 1;
+    stat = MinI(index, STAT_AURA);
+    if (!IsActive(stat)) {
+        return -1;
+    }
+    return index;
+}
+
+static void SetUnitBuff(unit target, int index, bool enable) {
+    bool changesLife = index == STAT_TINY || index == STAT_TITANS;
+    fixed lifePercent;
+    if (changesLife) {
+        lifePercent = UnitGetPropertyFixed(target, c_unitPropLifePercent, c_unitPropCurrent);
+    }
+    if (enable) {
+        UnitBehaviorAdd(target, Behaviors[index], target, 1);
+        if (index == STAT_AERIAL) {
+            UnitBehaviorAdd(target, DODGE_COUNT, target, 1);
+        }
+    } else {
+        UnitBehaviorRemove(target, Behaviors[index], c_unitBehaviorCountAll);
+        if (index == STAT_AERIAL) {
+            UnitBehaviorRemove(target, DODGE_COUNT, c_unitBehaviorCountAll);
+            UnitBehaviorRemove(target, DODGE_HITS, c_unitBehaviorCountAll);
+        }
+    }
+    if (changesLife) {
+        UnitSetPropertyFixed(target, c_unitPropLifePercent, lifePercent);
+    }
+}
+
+static void AddUnitBuff(unit target) {
+    int index = EligibleBehavior(target);
+    if (index >= 0 && !UnitHasBehavior(target, Behaviors[index])) {
+        SetUnitBuff(target, index, true);
+        UnitGroupAdd(BuffedUnits[index], target);
+    }
+}
+
+static void RemoveIneligibleBuffs() {
+    int index;
+    int entry;
+    unit target;
+    for (index = 0; index < BEHAVIOR_COUNT; index += 1) {
+        if (Behaviors[index] == "") {
+            continue;
+        }
+        entry = UnitGroupCount(BuffedUnits[index], c_unitCountAll);
+        while (entry > 0) {
+            target = UnitGroupUnit(BuffedUnits[index], entry);
+            if (EligibleBehavior(target) != index) {
+                if (UnitIsValid(target) && UnitHasBehavior(target, Behaviors[index])) {
+                    SetUnitBuff(target, index, false);
+                }
+                UnitGroupRemove(BuffedUnits[index], target);
+            }
+            entry -= 1;
+        }
+    }
+}
+
+static void SetSplashRadius(int player, string effect, string field, fixed multiplier, bool snapshot, bool enable) {
+    string key = SPLASH_RADIUS_KEY + IntToString(player) + "." + effect + "." + field;
+    string original;
+    fixed radius;
+    if (snapshot) {
+        original = CatalogFieldValueGet(c_gameCatalogEffect, effect, field, player);
+        if (StringToFixed(original) > 0.0) {
+            DataTableSetString(true, key, original);
+        }
+        return;
+    }
+    if (!DataTableValueExists(true, key)) {
+        return;
+    }
+    original = DataTableGetString(true, key);
+    if (enable) {
+        radius = StringToFixed(original);
+        if (!CatalogFieldValueSet(c_gameCatalogEffect, effect, field, player, FixedToString(radius * multiplier, 6))) {
+            DataTableValueRemove(true, key);
+        }
+    } else {
+        CatalogFieldValueSet(c_gameCatalogEffect, effect, field, player, original);
+        DataTableValueRemove(true, key);
+    }
+}
+
+static void UpdateSplashFamily(int player, string effects, fixed multiplier, bool snapshot, bool enable) {
+    int word;
+    int count;
+    int area;
+    string effect;
+    string field;
+    for (word = 1; ; word += 1) {
+        effect = StringWord(effects, word);
+        if (effect == "") {
+            break;
+        }
+        if (!CatalogEntryIsValid(c_gameCatalogEffect, effect)) {
+            continue;
+        }
+        count = CatalogFieldValueCount(c_gameCatalogEffect, effect, "AreaArray", player);
+        for (area = 0; area < count; area += 1) {
+            field = "AreaArray[" + IntToString(area) + "].Radius";
+            SetSplashRadius(player, effect, field, multiplier, snapshot, enable);
+        }
+    }
+}
+
+static void UpdatePlayerSplash(int player, bool snapshot, bool enable) {
+    UpdateSplashFamily(player, SPLASH_EFFECTS_SIEGE_TANK, 1.4, snapshot, enable);
+    UpdateSplashFamily(player, SPLASH_EFFECTS_BANELING, 1.5, snapshot, enable);
+    UpdateSplashFamily(player, SPLASH_EFFECTS_ARCHON, 1.5, snapshot, enable);
+}
+
+static void ReconcileSplash() {
+    int player;
+    bool enable;
+    for (player = 1; player < PLAYER_COUNT; player += 1) {
+        enable = IsActive(STAT_EXPLOSIVE) && IsEnemy(player);
+        if (SplashEnabled[player] == enable) {
+            continue;
+        }
+        SplashEnabled[player] = enable;
+        if (enable) {
+            UpdatePlayerSplash(player, true, true);
+        }
+        UpdatePlayerSplash(player, false, enable);
+    }
+}
+
+static void ReconcileUnits(bool clearDebilitation) {
+    unitgroup units;
+    unit target;
+    int entry;
+    RemoveIneligibleBuffs();
+    if (!clearDebilitation && ActiveMask == 0) {
+        return;
+    }
+    units = UnitGroup(null, c_playerAny, RegionEntireMap(),
+        UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32))), 0);
+    for (entry = UnitGroupCount(units, c_unitCountAlive); entry > 0; entry -= 1) {
+        target = UnitGroupUnit(units, entry);
+        if (clearDebilitation && UnitHasBehavior(target, DEBILITATED)) {
+            UnitBehaviorRemove(target, DEBILITATED, c_unitBehaviorCountAll);
+        }
+        AddUnitBuff(target);
+    }
+}
+
+static void Refresh() {
+    int mask = ReceivedMask;
+    int index;
+    int previousMask = ActiveMask;
+    string names = "";
+    if (!libABFE498B_gv_aP_Triggers_isBuild || libABFE498B_gv_aP_Triggers_IsNoBuild
+        || libABFE498B_gv_aP_Triggers_MutatorKillswitch) {
+        mask = 0;
+    }
+    if (mask != previousMask) {
+        ActiveMask = mask;
+        for (index = 0; index < STAT_COUNT; index += 1) {
+            if (IsActive(index)) {
+                if (names != "") {
+                    names += "\n";
+                }
+                names += StatNames[index];
+            }
+        }
+        AP_MutatorUIUpdateStatMutators(names);
+        TriggerEnable(CreatedTrigger, mask != 0);
+        TriggerEnable(ReconcileTrigger, mask != 0);
+    }
+    if (mask != 0 || previousMask != 0) {
+        ReconcileUnits((previousMask & (1 << STAT_WEAPONS)) != 0 && !IsActive(STAT_WEAPONS));
+        ReconcileSplash();
+    }
+}
+
+bool AP_StatMutators_Reconcile(bool testConds, bool runActions) {
+    if (runActions) {
+        Refresh();
+    }
+    return true;
+}
+
+bool AP_StatMutators_Created(bool testConds, bool runActions) {
+    if (runActions) {
+        AddUnitBuff(EventUnitCreatedUnit());
+    }
+    return true;
+}
+
+void AP_StatMutators_Refresh() {
+    if (Initialized) {
+        Refresh();
+    }
+}
+
+void AP_StatMutators_SetMask(int mask) {
+    ReceivedMask = mask & ((1 << STAT_COUNT) - 1);
+    AP_StatMutators_Refresh();
+}
+
+void AP_StatMutators_Init() {
+    int index;
+    if (Initialized) {
+        return;
+    }
+    User = lib5BD4895D_gf_AP_Core_getUser();
+    StatNames[STAT_TINY] = "Tiny but Mighty";
+    StatNames[STAT_ARMOR] = "Resilient Armor";
+    StatNames[STAT_WEAPONS] = "Debilitating Weapons";
+    StatNames[STAT_TITANS] = "Titans of War";
+    StatNames[STAT_AERIAL] = "Aerial Masters";
+    StatNames[STAT_EXPLOSIVE] = "Explosive Tendencies";
+    StatNames[STAT_AURA] = "Rejuvenating Aura";
+
+    Behaviors[STAT_TINY] = "AP_StatMutatorTinyButMighty";
+    Behaviors[STAT_ARMOR] = "AP_StatMutatorResilientArmor";
+    Behaviors[STAT_WEAPONS] = "AP_StatMutatorDebilitatingWeapons";
+    Behaviors[STAT_TITANS] = "AP_StatMutatorTitansOfWar";
+    Behaviors[STAT_AERIAL] = "AP_StatMutatorAerialMasters";
+    Behaviors[STAT_EXPLOSIVE] = "AP_StatMutatorExplosiveTendencies";
+    Behaviors[STAT_AURA] = "AP_StatMutatorLifeAura";
+    Behaviors[STAT_SHIELD_AURA] = "AP_StatMutatorShieldAura";
+    for (index = 0; index < BEHAVIOR_COUNT; index += 1) {
+        BuffedUnits[index] = UnitGroupEmpty();
+    }
+
+    RegisterUnits(STAT_TINY,
+        "Zergling ZerglingBurrowed AP_Zergling AP_ZerglingBurrowed "
+        + "PrimalZergling PrimalZerglingBurrowed AP_PrimalZergling AP_PrimalZerglingBurrowed "
+        + "HotSRaptor HotSRaptorBurrowed HotSSwarmling HotSSwarmlingBurrowed Swarmling AP_MercZergling AP_MercZerglingBurrowed "
+        + "Marine AP_Marine MengskMarine WarPig AP_WarPig "
+        + "Zealot ZealotAiur ZealotShakuras ZealotPurifier AP_ZealotAiur AP_ZealotShakuras AP_ZealotPurifier "
+        + "PrisonZealot ShadowOfTheVoidZealot "
+        + "Separatist "
+        + "InfestedCivilian InfestedCivilianBurrowed AP_InfestedCivilian AP_InfestedCivilianBurrowed");
+    RegisterUnits(STAT_ARMOR,
+        "Marauder AP_Marauder HammerSecurity AP_HammerSecurity MengskMarauder "
+        + "Firebat AP_Firebat AP_FirebatOptimizedLogistics DevilDog AP_DevilDog AP_DevilDogOptimizedLogistics MengskFirebat "
+        + "Roach RoachBurrowed AP_Roach AP_RoachBurrowed RoachCorpser RoachCorpserBurrowed RoachVile RoachVileBurrowed "
+        + "PrimalRoach PrimalRoachBurrowed AP_PrimalRoach AP_PrimalRoachBurrowed AP_MercRoach AP_MercRoachBurrowed "
+        + "Immortal ImmortalAiur ImmortalShakuras ImmortalTaldarim "
+        + "AP_Immortal AP_ImmortalAiur AP_ImmortalShakuras AP_ImmortalTaldarim AP_ImmortalPurifier "
+        + "Aberration InfestedAbomination InfestedAbominationBurrowed AP_InfestedAbomination AP_InfestedAbominationBurrowed");
+    RegisterUnits(STAT_WEAPONS,
+        "Stalker StalkerShakuras StalkerPurifier AP_Stalker AP_StalkerShakuras AP_StalkerPurifier AP_Slayer "
+        + "Dragoon AP_Dragoon Hydralisk HydraliskBurrowed AP_Hydralisk AP_HydraliskBurrowed "
+        + "HydraliskImpaler HydraliskImpalerBurrowed HydraliskLurker HydraliskLurkerBurrowed "
+        + "PrimalHydralisk PrimalHydraliskBurrowed AP_PrimalHydralisk AP_PrimalHydraliskBurrowed "
+        + "HunterKiller HunterKillerBurrowed AP_HunterKiller AP_HunterKillerBurrowed "
+        + "Goliath AP_Goliath MengskGoliath SpartanCompany AP_SpartanCompany "
+        + "InfestedTerranCampaign InfestedTerranCampaignBurrowed StukovInfestedTerran "
+        + "AP_SIInfestedMarine AP_SIInfestedMarineBurrowed AP_SIInfestedTrooper AP_SIInfestedTrooperBurrowed");
+    RegisterUnits(STAT_TITANS,
+        "Thor ThorAP AP_Thor AP_ThorAP Odin MengskThor AP_MercThor AP_MercThorAP "
+        + "Colossus ColossusPurifier ColossusTaldarim AP_Colossus AP_ColossusPurifier AP_ColossusTaldarim "
+        + "Reaver AP_Reaver "
+        + "Ultralisk UltraliskBurrowed AP_Ultralisk AP_UltraliskBurrowed AP_UltraliskResourceEfficiency "
+        + "HotSTorrasque HotSTorrasqueBurrowed HotSNoxious HotSNoxiousBurrowed "
+        + "PrimalUltralisk PrimalUltraliskBurrowed AP_PrimalUltralisk AP_PrimalUltraliskBurrowed AP_MercUltralisk AP_MercUltraliskBurrowed");
+    RegisterUnits(STAT_AERIAL,
+        "Scout AP_ScoutMP AP_ScoutNerazim AP_ScoutPurifier AP_ScoutTaldarim AP_ScoutTaldarimMorphed "
+        + "Phoenix PhoenixAiur PhoenixPurifier AP_PhoenixAiur AP_PhoenixPurifier AP_PhoenixTaldarim Urun "
+        + "Mutalisk AP_Mutalisk MutaliskBroodlord MutaliskViper PrimalMutalisk "
+        + "Viking VikingFighter VikingAssault AP_VikingFighter AP_VikingAssault MengskVikingFighter MengskVikingAssault "
+        + "HelsAngelFighter HelsAngelAssault AP_HelsAngelFighter AP_HelsAngelAssault "
+        + "Wraith AP_Wraith MengskWraith AP_MercWraith");
+    RegisterUnits(STAT_EXPLOSIVE,
+        "SiegeTank SiegeTankSieged AP_SiegeTank AP_SiegeTankSieged AP_SiegeTankSiegedTransportable "
+        + "MengskSiegeTank MengskSiegeTankSieged AP_SiegeTankMengsk AP_SiegeTankMengskSieged AP_SiegeTankMengskSiegedTransportable "
+        + "Baneling BanelingBurrowed AP_Baneling AP_BanelingBurrowed HotSHunter HotSHunterBurrowed "
+        + "HotSSplitterlingBig HotSSplitterlingBigBurrowed HotSSplitterlingMedium HotSSplitterlingMediumBurrowed "
+        + "AP_HotSSplitterlingMedium AP_HotSSplitterlingMediumBurrowed "
+        + "Archon AP_Archon DarkArchon AP_DarkArchon");
+    RegisterUnits(STAT_AURA,
+        "Queen QueenBurrowed AP_Queen AP_QueenBurrowed QueenClassic AP_SIQueen AP_HiveQueen AP_HiveQueenBurrowed "
+        + "BroodMother BroodMotherBurrowed ZaGara ZaGaraBurrowed "
+        + "Medic AP_Medic MercMedic AP_MercMedic MengskMedic InfestedMedic AP_InfestedMedic Medivac AP_Medivac");
+    RegisterUnits(STAT_SHIELD_AURA,
+        "Sentry SentryPhasing SentryAiur SentryPurifier AP_SentryPhasing AP_SentryAiur AP_SentryPurifier Monitor AP_Monitor");
+
+    ReconcileTrigger = TriggerCreate("AP_StatMutators_Reconcile");
+    TriggerAddEventTimePeriodic(ReconcileTrigger, 1, c_timeGame);
+    TriggerEnable(ReconcileTrigger, false);
+    CreatedTrigger = TriggerCreate("AP_StatMutators_Created");
+    TriggerAddEventUnitCreated(CreatedTrigger, null, null, null);
+    TriggerEnable(CreatedTrigger, false);
+    Initialized = true;
+    Refresh();
+}

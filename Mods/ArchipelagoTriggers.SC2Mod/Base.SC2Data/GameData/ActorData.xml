@@ -1,5 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Catalog>
+    <CActorAction id="SiegeBreakerSiegedAttack">
+        <ImpactModel value="AP_StatMutatorExplosiveImpactTank"/>
+    </CActorAction>
+    <CActorAction id="MengskSiegeTankSiegedAttack">
+        <ImpactModel value="AP_StatMutatorExplosiveImpactTank"/>
+    </CActorAction>
+    <CActorMissile id="HotSHunter">
+        <On Terms="WeaponStart.*.AttackStart; ValidateUnit AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
+        <On Terms="Abil.*.SourceCastStart; IsStatus DeathSuicide 1; ValidateUnit AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
+    </CActorMissile>
+    <CActorUnit id="HotSSplitterlingBig">
+        <On Terms="WeaponStart.*.AttackStart; ValidateUnit AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
+        <On Terms="Abil.*.SourceCastStart; IsStatus DeathSuicide 1; ValidateUnit AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
+    </CActorUnit>
+    <CActorUnit id="HotSSplitterlingMedium">
+        <On Terms="WeaponStart.*.AttackStart; ValidateUnit AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
+        <On Terms="Abil.*.SourceCastStart; IsStatus DeathSuicide 1; ValidateUnit AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
+    </CActorUnit>
+    <CActorBeamSimple id="DarkArchonAttackBeam">
+        <On Terms="ActorCreation; ValidateCreationEffect AP_StatMutatorCasterExplosive" Send="SetScale 1.500000 0.000000 APStatMutatorExplosive"/>
+    </CActorBeamSimple>
     <CActorUnit id="AP_Core_SupplyHolder" parent="GenericUnitMinimal" unitName="AP_Core_SupplyHolder">
         <Model value="Invisible"/>
         <StatusBarFlags index="Shields" value="0"/>
