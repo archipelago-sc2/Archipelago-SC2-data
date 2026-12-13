@@ -12381,21 +12381,22 @@
         <!--Override-->
         <Capacity value="50000"/>
     </CBehaviorResource>
-    <CBehaviorBuff id="AP_StatMutatorTinyButMighty">
+    <CBehaviorBuff id="AP_EnemyBuffMutatorTinyButMighty">
         <InfoIcon value="Assets\Textures\btn-ability-zerg-dehaka-levelup.dds"/>
         <Modification>
-            <VitalMaxFractionArray index="Life" value="0.25"/>
+            <VitalMaxFractionArray index="Life" value="0.2001"/>
+            <VitalMaxFractionArray index="Shields" value="0.2001"/>
         </Modification>
     </CBehaviorBuff>
-    <CBehaviorBuff id="AP_StatMutatorResilientArmor">
+    <CBehaviorBuff id="AP_EnemyBuffMutatorResilientArmor">
         <InfoIcon value="Assets\Textures\btn-ability-zerg-dehaka-levelup.dds"/>
         <Modification ShieldArmorBonus="2">
             <LifeArmorBonus value="2"/>
         </Modification>
     </CBehaviorBuff>
-    <CBehaviorBuff id="AP_StatMutatorDebilitatingWeapons">
+    <CBehaviorBuff id="AP_EnemyBuffMutatorDebilitatingWeapons">
         <InfoIcon value="Assets\Textures\btn-ability-zerg-dehaka-levelup.dds"/>
-        <DamageResponse Location="Attacker" Handled="AP_StatMutatorDebilitate" TargetFilters="-;Self,Player,Ally,Neutral">
+        <DamageResponse Location="Attacker" Handled="AP_EnemyBuffMutatorDebilitate" TargetFilters="-;Self,Player,Ally,Neutral">
             <Chance value="1"/>
             <Kind index="Melee" value="1"/>
             <Kind index="Ranged" value="1"/>
@@ -12404,7 +12405,7 @@
             <Kind index="Spell" value="0"/>
         </DamageResponse>
     </CBehaviorBuff>
-    <CBehaviorBuff id="AP_StatMutatorDebilitated">
+    <CBehaviorBuff id="AP_EnemyBuffMutatorDebilitated">
         <Alignment value="Negative"/>
         <InfoIcon value="Assets\Textures\btn-ability-zerg-dehaka-levelup.dds"/>
         <BuffFlags index="RefreshStack" value="1"/>
@@ -12412,64 +12413,57 @@
         <MaxStackCount value="1"/>
         <Modification AttackSpeedMultiplier="0.70"/>
     </CBehaviorBuff>
-    <CBehaviorBuff id="AP_StatMutatorTitansOfWar">
+    <CBehaviorBuff id="AP_EnemyBuffMutatorTitansOfWar">
         <InfoIcon value="Assets\Textures\btn-ability-zerg-dehaka-levelup.dds"/>
         <Modification AttackSpeedMultiplier="1.2" RadiusMultiplier="1.2">
-            <VitalMaxFractionArray index="Shields" value="0.200001"/>
-            <VitalMaxFractionArray index="Life" value="0.200001"/>
+            <VitalMaxFractionArray index="Shields" value="0.2001"/>
+            <VitalMaxFractionArray index="Life" value="0.2001"/>
         </Modification>
     </CBehaviorBuff>
-    <CBehaviorBuff id="AP_StatMutatorAerialMasters">
+    <CBehaviorBuff id="AP_EnemyBuffMutatorAerialMasters">
         <InfoIcon value="Assets\Textures\btn-ability-zerg-dehaka-levelup.dds"/>
-        <DamageResponse Evade="1" Handled="AP_StatMutatorResetDodge" ModifyFraction="0" ModifyMinimumDamage="1" TargetFilters="-;Self,Player,Ally,Neutral">
+        <DamageResponse Evade="1" Handled="AP_EnemyBuffMutatorResetDodge" ModifyFraction="0" ModifyMinimumDamage="1" TargetFilters="-;Self,Player,Ally,Neutral">
             <Chance value="1"/>
             <Kind index="Melee" value="1"/>
             <Kind index="Ranged" value="1"/>
             <Kind index="Splash" value="1"/>
             <Kind index="NoProc" value="0"/>
             <Kind index="Spell" value="0"/>
-            <ValidatorArray value="AP_StatMutatorDodgeReady"/>
+            <ValidatorArray value="AP_EnemyBuffMutatorDodgeReady"/>
             <ProvideCategories index="Evasion" value="1"/>
             <PreventCategories index="Evasion" value="1"/>
         </DamageResponse>
     </CBehaviorBuff>
-    <CBehaviorBuff id="AP_StatMutatorAerialCount" parent="AP_StatMutatorAerialMasters">
+    <CBehaviorBuff id="AP_EnemyBuffMutatorAerialCount" parent="AP_EnemyBuffMutatorAerialMasters">
         <InfoFlags index="Hidden" value="1"/>
-        <DamageResponse Evade="0" Handled="AP_StatMutatorCountDodgeHit" ModifyFraction="1" ModifyMinimumDamage="0">
-            <ValidatorArray index="0" value="AP_StatMutatorDodgeCharging"/>
+        <DamageResponse Evade="0" Handled="AP_EnemyBuffMutatorCountDodgeHit" ModifyFraction="1" ModifyMinimumDamage="0">
+            <ValidatorArray index="0" value="AP_EnemyBuffMutatorDodgeCharging"/>
         </DamageResponse>
     </CBehaviorBuff>
-    <CBehaviorBuff id="AP_StatMutatorDodgeHits">
+    <CBehaviorBuff id="AP_EnemyBuffMutatorDodgeHits">
         <InfoFlags index="Hidden" value="1"/>
         <MaxStackCount value="3"/>
     </CBehaviorBuff>
-    <CBehaviorBuff id="AP_StatMutatorExplosiveTendencies">
+    <CBehaviorBuff id="AP_EnemyBuffMutatorExplosiveTendencies">
         <InfoIcon value="Assets\Textures\btn-ability-zerg-dehaka-levelup.dds"/>
     </CBehaviorBuff>
-    <CBehaviorBuff id="AP_StatMutatorLifeAura">
-        <InfoIcon value="Assets\Textures\btn-ability-zerg-dehaka-levelup.dds"/>
-        <Period value="0.25"/>
-        <PeriodicEffect value="AP_StatMutatorLifeAuraSearch"/>
-    </CBehaviorBuff>
-    <CBehaviorBuff id="AP_StatMutatorShieldAura">
+    <CBehaviorBuff id="AP_EnemyBuffMutatorDampeningAura">
         <InfoIcon value="Assets\Textures\btn-ability-zerg-dehaka-levelup.dds"/>
         <Period value="0.25"/>
-        <PeriodicEffect value="AP_StatMutatorShieldAuraSearch"/>
+        <PeriodicEffect value="AP_EnemyBuffMutatorDampeningAuraSearch"/>
     </CBehaviorBuff>
-    <CBehaviorBuff id="AP_StatMutatorLifeAuraRegen">
-        <InfoFlags index="Hidden" value="1"/>
+    <CBehaviorBuff id="AP_EnemyBuffMutatorDampening">
+        <Alignment value="Positive"/>
+        <InfoIcon value="AP\Assets\Textures\btn-ability-shield-overload.dds"/>
         <BuffFlags index="RefreshStack" value="1"/>
         <MaxStackCount value="1"/>
         <Duration value="0.5"/>
-        <Period value="0.25"/>
-        <PeriodicEffect value="AP_StatMutatorLifeAuraHeal"/>
-    </CBehaviorBuff>
-    <CBehaviorBuff id="AP_StatMutatorShieldAuraRegen">
-        <InfoFlags index="Hidden" value="1"/>
-        <BuffFlags index="RefreshStack" value="1"/>
-        <MaxStackCount value="1"/>
-        <Duration value="0.5"/>
-        <Period value="0.25"/>
-        <PeriodicEffect value="AP_StatMutatorShieldAuraHeal"/>
+        <DamageResponse Chance="1" ModifyFraction="0.67">
+            <Kind index="Melee" value="0"/>
+            <Kind index="Ranged" value="0"/>
+            <Kind index="Spell" value="1"/>
+            <Kind index="Splash" value="1"/>
+            <Kind index="NoProc" value="0"/>
+        </DamageResponse>
     </CBehaviorBuff>
 </Catalog>

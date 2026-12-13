@@ -28355,41 +28355,25 @@
         <ImpactUnit Value="Caster"/>
         <ModifyTurret Action="ClearTarget" Turret="AP_RoyalGuardStationYaw"/>
     </CEffectModifyUnit>
-    <CEffectApplyBehavior id="AP_StatMutatorDebilitate">
+    <CEffectApplyBehavior id="AP_EnemyBuffMutatorDebilitate">
         <WhichUnit Value="Target"/>
-        <Behavior value="AP_StatMutatorDebilitated"/>
+        <Behavior value="AP_EnemyBuffMutatorDebilitated"/>
     </CEffectApplyBehavior>
-    <CEffectRemoveBehavior id="AP_StatMutatorResetDodge">
+    <CEffectRemoveBehavior id="AP_EnemyBuffMutatorResetDodge">
         <WhichUnit Value="Target"/>
-        <BehaviorLink value="AP_StatMutatorDodgeHits"/>
+        <BehaviorLink value="AP_EnemyBuffMutatorDodgeHits"/>
         <Count value="3"/>
     </CEffectRemoveBehavior>
-    <CEffectApplyBehavior id="AP_StatMutatorCountDodgeHit">
+    <CEffectApplyBehavior id="AP_EnemyBuffMutatorCountDodgeHit">
         <WhichUnit Value="Target"/>
-        <Behavior value="AP_StatMutatorDodgeHits"/>
+        <Behavior value="AP_EnemyBuffMutatorDodgeHits"/>
     </CEffectApplyBehavior>
-    <CEffectEnumArea id="AP_StatMutatorLifeAuraSearch">
+    <CEffectEnumArea id="AP_EnemyBuffMutatorDampeningAuraSearch">
         <SearchFilters value="-;Self,Neutral,Enemy,Structure,Missile,Dead,Hidden,Stasis"/>
-        <AreaArray Radius="5" Effect="AP_StatMutatorLifeAuraApply"/>
+        <AreaArray Radius="5" Effect="AP_EnemyBuffMutatorDampeningAuraApply"/>
     </CEffectEnumArea>
-    <CEffectEnumArea id="AP_StatMutatorShieldAuraSearch">
-        <SearchFilters value="-;Self,Neutral,Enemy,Structure,Missile,Dead,Hidden,Stasis"/>
-        <AreaArray Radius="5" Effect="AP_StatMutatorShieldAuraApply"/>
-    </CEffectEnumArea>
-    <CEffectApplyBehavior id="AP_StatMutatorLifeAuraApply">
+    <CEffectApplyBehavior id="AP_EnemyBuffMutatorDampeningAuraApply">
         <WhichUnit Value="Target"/>
-        <Behavior value="AP_StatMutatorLifeAuraRegen"/>
+        <Behavior value="AP_EnemyBuffMutatorDampening"/>
     </CEffectApplyBehavior>
-    <CEffectApplyBehavior id="AP_StatMutatorShieldAuraApply">
-        <WhichUnit Value="Target"/>
-        <Behavior value="AP_StatMutatorShieldAuraRegen"/>
-    </CEffectApplyBehavior>
-    <CEffectModifyUnit id="AP_StatMutatorLifeAuraHeal">
-        <ImpactUnit Value="Target"/>
-        <VitalArray index="Life" Change="1"/>
-    </CEffectModifyUnit>
-    <CEffectModifyUnit id="AP_StatMutatorShieldAuraHeal">
-        <ImpactUnit Value="Target"/>
-        <VitalArray index="Shields" Change="1"/>
-    </CEffectModifyUnit>
 </Catalog>

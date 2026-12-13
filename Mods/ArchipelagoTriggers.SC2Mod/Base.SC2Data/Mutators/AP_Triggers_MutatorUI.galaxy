@@ -4,7 +4,7 @@ include "Mutators/AP_Triggers_MutatorUI_h"
 static const string FRAME_MAIN_REF = "$ap_MutatorBar";
 static const int MUTATOR_MAX_COUNT = 4;
 static const int MUTATOR_UI_MAX_COUNT = 5; // Layout currently supports 5 different mutator icons
-static const int STAT_MUTATORS_UI_INDEX = 3;
+static const int ENEMY_BUFF_MUTATORS_UI_INDEX = 3;
 
 // Globals
 static int FrameMain;
@@ -128,8 +128,8 @@ void AP_MutatorUIUpdate(int mutator, int level) {
     MutatorSetLevel(mutator, level);
 }
 
-void AP_MutatorUIUpdateStatMutators(string activeNames) {
-    int mutator = STAT_MUTATORS_UI_INDEX;
+void AP_MutatorUIUpdateEnemyBuffMutators(string activeNames) {
+    int mutator = ENEMY_BUFF_MUTATORS_UI_INDEX;
     int slot;
     int iconBackground;
     if (activeNames == "") {
@@ -137,7 +137,8 @@ void AP_MutatorUIUpdateStatMutators(string activeNames) {
     } else {
         AP_MutatorUIUpdate(mutator, 1);
         DialogControlSetPropertyAsText(MutatorDatabase[mutator].DialogItemIcon, c_triggerControlPropertyTooltip,
-            user, StringToText(MutatorDatabase[mutator].Name + "\n" + activeNames));
+            user, StringToText(MutatorDatabase[mutator].Name + "\n"
+                + MutatorDatabase[mutator].Tooltip + "\n\n" + activeNames));
     }
     slot = MutatorDatabase[mutator].Slot;
     if (slot >= 0) {
@@ -194,8 +195,8 @@ void RegisterMutators() {
     name = "Nydus Network";
     tooltip = "Nydus Worms will emerge in your base.";
     RegisterMutator(2, path, name, tooltip, 5);
-    RegisterMutator(STAT_MUTATORS_UI_INDEX, "Assets\\Textures\\btn-ability-zerg-dehaka-levelup.dds",
-        "Stat Mutators", "", 1);
+    RegisterMutator(ENEMY_BUFF_MUTATORS_UI_INDEX, "Assets\\Textures\\btn-ability-zerg-dehaka-levelup.dds",
+        "Enemy Buff Mutators", "The following Enemy Buff Mutators are active\n(see client for info):", 1);
 }
 
 static void DatabaseInit() {
