@@ -286,48 +286,6 @@ include "AP_Player_LotVShowHideCampaignTeachingHook_h"
 include "AP_Player_CanAutoHarvest_h"
 include "AP_Player_StickyProtossBuildButtons"
 
-// Keep the current selection when no selected town hall has available larvae.
-bool AP_SelectAdvancedLarva(int player) {
-    unitfilter available = UnitFilter(0, 0, 0,
-        (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32)));
-    unitgroup selected = UnitGroupSelected(player);
-    unitgroup halls = UnitGroup("AP_Hatchery", player, RegionEntireMap(), available, 0);
-    unitgroup larvae = UnitGroup("AP_Larva", player, RegionEntireMap(), available, 0);
-    unitgroup result = UnitGroupEmpty();
-    unit larva;
-    unit hall;
-    int i = UnitGroupCount(larvae, c_unitCountAll);
-
-    UnitGroupAddUnitGroup(halls, UnitGroup("AP_Lair", player, RegionEntireMap(), available, 0));
-    UnitGroupAddUnitGroup(halls, UnitGroup("AP_Hive", player, RegionEntireMap(), available, 0));
-    if (UnitGroupCount(halls, c_unitCountAll) == 0) {
-        return false;
-    }
-
-    while (i > 0) {
-        larva = UnitGroupUnit(larvae, i);
-        i -= 1;
-        hall = UnitGetOriginalCaster(larva);
-        if (hall == null || !UnitGroupHasUnit(halls, hall)) {
-            // For larvae without a source, check the closest hall, including unselected ones.
-            hall = UnitGroupClosestToPoint(halls, UnitGetPosition(larva));
-            if (hall == null || DistanceBetweenPoints(UnitGetPosition(larva), UnitGetPosition(hall)) > 5.0) {
-                continue;
-            }
-        }
-        if (UnitGroupHasUnit(selected, hall)) {
-            UnitGroupAdd(result, larva);
-        }
-    }
-
-    if (UnitGroupCount(result, c_unitCountAll) == 0) {
-        return false;
-    }
-    UnitClearSelection(player);
-    UnitGroupSelect(result, player, true);
-    return true;
-}
-
 void lib15EF4C78_InitCustomScript () {
     initStickyBuildKeys();
 }
@@ -10648,13 +10606,54 @@ void lib15EF4C78_gt_AP_Player_GreaterSpireFixFacing_Init () {
 // Trigger: AP_Player_OpenAdvancedLarva
 //--------------------------------------------------------------------------------------------------
 bool lib15EF4C78_gt_AP_Player_OpenAdvancedLarva_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_player;
+    unitgroup lv_selected;
+    unitgroup lv_halls;
+    unitgroup lv_larvae;
+    unitgroup lv_result;
+    unit lv_larva;
+    unit lv_hall;
+    int lv_index;
+
     // Automatic Variable Declarations
+    // Variable Initialization
+    lv_player = EventPlayer();
+    lv_selected = UnitGroupSelected(lv_player);
+    lv_halls = UnitGroup("AP_Hatchery", lv_player, RegionEntireMap(), UnitFilter(0, 0, 0, (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    lv_larvae = UnitGroup("AP_Larva", lv_player, RegionEntireMap(), UnitFilter(0, 0, 0, (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    lv_result = UnitGroupEmpty();
+    lv_index = UnitGroupCount(lv_larvae, c_unitCountAll);
+
     // Actions
     if (!runActions) {
         return true;
     }
 
-    if (!AP_SelectAdvancedLarva(EventPlayer())) { return true; }
+    UnitGroupAddUnitGroup(lv_halls, UnitGroup("AP_Lair", lv_player, RegionEntireMap(), UnitFilter(0, 0, 0, (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0));
+    UnitGroupAddUnitGroup(lv_halls, UnitGroup("AP_Hive", lv_player, RegionEntireMap(), UnitFilter(0, 0, 0, (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0));
+    if ((UnitGroupCount(lv_halls, c_unitCountAll) == 0)) {
+        return true;
+    }
+    while ((lv_index > 0)) {
+        lv_larva = UnitGroupUnit(lv_larvae, lv_index);
+        lv_index = (lv_index - 1);
+        lv_hall = UnitGetOriginalCaster(lv_larva);
+        if (((lv_hall == null) || (!(UnitGroupHasUnit(lv_halls, lv_hall))))) {
+            lv_hall = UnitGroupClosestToPoint(lv_halls, UnitGetPosition(lv_larva));
+            if (((lv_hall == null) || (DistanceBetweenPoints(UnitGetPosition(lv_larva), UnitGetPosition(lv_hall)) > 5.0))) {
+                continue;
+            }
+        }
+        if (UnitGroupHasUnit(lv_selected, lv_hall)) {
+            UnitGroupAdd(lv_result, lv_larva);
+        }
+    }
+    if ((UnitGroupCount(lv_result, c_unitCountAll) == 0)) {
+        return true;
+    }
+    UnitClearSelection(lv_player);
+    UnitGroupSelect(lv_result, lv_player, true);
     if ((lib15EF4C78_gv_aP_Player_AdvancedLarvaPanel == c_invalidDialogControlId)) {
         DialogControlHookupStandard(c_triggerControlTypeCommandPanel, "UIContainer/ConsoleUIContainer/CommandPanel");
         lib15EF4C78_gv_aP_Player_AdvancedLarvaPanel = DialogControlLastCreated();
