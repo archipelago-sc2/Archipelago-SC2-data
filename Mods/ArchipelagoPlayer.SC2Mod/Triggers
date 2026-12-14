@@ -3348,6 +3348,48 @@
                 include &quot;AP_Player_LotVShowHideCampaignTeachingHook_h&quot;
                 include &quot;AP_Player_CanAutoHarvest_h&quot;
                 include &quot;AP_Player_StickyProtossBuildButtons&quot;
+
+                // Keep the current selection when no selected town hall has available larvae.
+                bool AP_SelectAdvancedLarva(int player) {
+                    unitfilter available = UnitFilter(0, 0, 0,
+                        (1 &lt;&lt; (c_targetFilterDead - 32)) | (1 &lt;&lt; (c_targetFilterHidden - 32)));
+                    unitgroup selected = UnitGroupSelected(player);
+                    unitgroup halls = UnitGroup("AP_Hatchery", player, RegionEntireMap(), available, 0);
+                    unitgroup larvae = UnitGroup("AP_Larva", player, RegionEntireMap(), available, 0);
+                    unitgroup result = UnitGroupEmpty();
+                    unit larva;
+                    unit hall;
+                    int i = UnitGroupCount(larvae, c_unitCountAll);
+
+                    UnitGroupAddUnitGroup(halls, UnitGroup("AP_Lair", player, RegionEntireMap(), available, 0));
+                    UnitGroupAddUnitGroup(halls, UnitGroup("AP_Hive", player, RegionEntireMap(), available, 0));
+                    if (UnitGroupCount(halls, c_unitCountAll) == 0) {
+                        return false;
+                    }
+
+                    while (i &gt; 0) {
+                        larva = UnitGroupUnit(larvae, i);
+                        i -= 1;
+                        hall = UnitGetOriginalCaster(larva);
+                        if (hall == null || !UnitGroupHasUnit(halls, hall)) {
+                            // For larvae without a source, check the closest hall, including unselected ones.
+                            hall = UnitGroupClosestToPoint(halls, UnitGetPosition(larva));
+                            if (hall == null || DistanceBetweenPoints(UnitGetPosition(larva), UnitGetPosition(hall)) &gt; 5.0) {
+                                continue;
+                            }
+                        }
+                        if (UnitGroupHasUnit(selected, hall)) {
+                            UnitGroupAdd(result, larva);
+                        }
+                    }
+
+                    if (UnitGroupCount(result, c_unitCountAll) == 0) {
+                        return false;
+                    }
+                    UnitClearSelection(player);
+                    UnitGroupSelect(result, player, true);
+                    return true;
+                }
             </ScriptCode>
             <InitFunc>initStickyBuildKeys</InitFunc>
         </Element>
@@ -97320,6 +97362,8 @@
             <Item Type="Category" Library="15EF4C78" Id="8561E237"/>
             <Item Type="FunctionDef" Library="15EF4C78" Id="C88BAABB"/>
             <Item Type="Trigger" Library="15EF4C78" Id="D1744077"/>
+            <Item Type="Variable" Library="15EF4C78" Id="5A1C0E02"/>
+            <Item Type="Trigger" Library="15EF4C78" Id="5A1C0E01"/>
             <Item Type="FunctionDef" Library="15EF4C78" Id="B0D3DDB6"/>
         </Element>
         <Element Type="Category" Id="8561E237">
@@ -98520,6 +98564,132 @@
         </Element>
         <Element Type="FunctionCall" Id="4D33A284">
             <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000092"/>
+        </Element>
+        <Element Type="Variable" Id="5A1C0E02">
+            <Identifier>aP_Player_AdvancedLarvaPanel</Identifier>
+            <Internal/>
+            <VariableType>
+                <Type Value="control"/>
+            </VariableType>
+            <Value Type="Param" Library="15EF4C78" Id="5A1C0E03"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E03">
+            <Preset Type="PresetValue" Library="Ntve" Id="FAC49C47"/>
+        </Element>
+        <Element Type="Trigger" Id="5A1C0E01">
+            <Identifier>AP_Player_OpenAdvancedLarva</Identifier>
+            <Event Type="FunctionCall" Library="15EF4C78" Id="5A1C0E04"/>
+            <Action Type="FunctionCall" Library="15EF4C78" Id="5A1C0E20"/>
+            <Action Type="FunctionCall" Library="15EF4C78" Id="5A1C0E07"/>
+            <Action Type="FunctionCall" Library="15EF4C78" Id="5A1C0E13"/>
+        </Element>
+        <Element Type="FunctionCall" Id="5A1C0E04">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="4537C855"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E05"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E06"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E05">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="19E462A8"/>
+            <Preset Type="PresetValue" Library="Ntve" Id="2999701E"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E06">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="92855A3A"/>
+            <Value>AP_SelectAdvancedLarva</Value>
+            <ValueType Type="gamelink"/>
+            <ValueGameType Type="Button"/>
+        </Element>
+        <Element Type="FunctionCall" Id="5A1C0E20">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+            <ScriptCode>
+                if (!AP_SelectAdvancedLarva(EventPlayer())) { return true; }
+            </ScriptCode>
+        </Element>
+        <Element Type="FunctionCall" Id="5A1C0E07">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000137"/>
+            <FunctionCall Type="FunctionCall" Library="15EF4C78" Id="5A1C0E08"/>
+            <FunctionCall Type="FunctionCall" Library="15EF4C78" Id="5A1C0E0C"/>
+            <FunctionCall Type="FunctionCall" Library="15EF4C78" Id="5A1C0E0F"/>
+        </Element>
+        <Element Type="FunctionCall" Id="5A1C0E08">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
+            <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000003"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E09"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E0A"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E0B"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E09">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="ABB380C4"/>
+            <Variable Type="Variable" Library="15EF4C78" Id="5A1C0E02"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E0A">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="51567265"/>
+            <Preset Type="PresetValue" Library="Ntve" Id="1E7A4625"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E0B">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
+            <Preset Type="PresetValue" Library="Ntve" Id="FAC49C47"/>
+        </Element>
+        <Element Type="FunctionCall" Id="5A1C0E0C">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="CC29332F"/>
+            <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E0D"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E0E"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E0D">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="06C1424C"/>
+            <Preset Type="PresetValue" Library="Ntve" Id="4DAB0557"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E0E">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="AEF92396"/>
+            <Value>UIContainer/ConsoleUIContainer/CommandPanel</Value>
+            <ValueType Type="string"/>
+        </Element>
+        <Element Type="FunctionCall" Id="5A1C0E0F">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000136"/>
+            <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E10"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E11"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E10">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="00000219"/>
+            <Variable Type="Variable" Library="15EF4C78" Id="5A1C0E02"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E11">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="00000220"/>
+            <FunctionCall Type="FunctionCall" Library="15EF4C78" Id="5A1C0E12"/>
+        </Element>
+        <Element Type="FunctionCall" Id="5A1C0E12">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="4AB42F83"/>
+        </Element>
+        <Element Type="FunctionCall" Id="5A1C0E13">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="9E3E4BF5"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E14"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E15"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E16"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E14">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="C8322B30"/>
+            <Variable Type="Variable" Library="15EF4C78" Id="5A1C0E02"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E15">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="33F8C5A8"/>
+            <Value>advm</Value>
+            <ValueType Type="string"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E16">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="8DF1BBAD"/>
+            <FunctionCall Type="FunctionCall" Library="15EF4C78" Id="5A1C0E17"/>
+        </Element>
+        <Element Type="FunctionCall" Id="5A1C0E17">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000057"/>
+            <Parameter Type="Param" Library="15EF4C78" Id="5A1C0E18"/>
+        </Element>
+        <Element Type="Param" Id="5A1C0E18">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="00000094"/>
+            <FunctionCall Type="FunctionCall" Library="15EF4C78" Id="5A1C0E19"/>
+        </Element>
+        <Element Type="FunctionCall" Id="5A1C0E19">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000053"/>
         </Element>
         <Element Type="FunctionDef" Id="B0D3DDB6">
             <Label Type="Label" Library="Ntve" Id="00000007"/>
