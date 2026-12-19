@@ -93,6 +93,7 @@ unitgroup gv_s1HoldOutUnitGroup;
 unit gv_s1HoldOutInvisiblePylon;
 timer gv_holdoutTimer;
 int gv_holdoutTimerWindow;
+unit gv_s1ChasmBeacon;
 unit gv_s1DoubleDoorSphere;
 unit gv_s1DoubleDoorCube;
 point gv_s1DoubleDoorSphereTarget;
@@ -202,6 +203,11 @@ void gf_FlyInWarpPrism (point lp_point);
 void gf_ActivateHybridDominatorAI (unit lp_hybrid);
 void gf_CreatePlanetCrackerPath (point lp_startPoint, point lp_endPoint);
 void gf_MakeHybridStopAttackingShrine (unit lp_hybridUnit);
+void gf_ResetArtanisResurgence ();
+string gf_ArtanisAbility (string lp_ability);
+bool gf_ArtanisAbilityUnlocked (string lp_ability);
+void gf_ShowInfiniteCycleChanges ();
+void gf_BindHeroEvents ();
 void gf_AstralWindHighlight (unitgroup lp_attackGroup);
 void gf_ActivateXelNagaConstructAI (unit lp_construct);
 void gf_ActivateChargedCrystalAI (unit lp_crystal);
@@ -994,6 +1000,77 @@ void gf_MakeHybridStopAttackingShrine (unit lp_hybridUnit) {
 
 }
 
+void gf_ResetArtanisResurgence () {
+    // Automatic Variable Declarations
+    // Implementation
+    if (UnitGetType(gv_aRTANIS) == "AP_ArtanisHero") {
+        UnitBehaviorRemove(gv_aRTANIS, "AP_ArtanisResurgenceDisable", 1);
+        UnitBehaviorRemove(gv_aRTANIS, "AP_ArtanisResurgenceInvulnerable", 1);
+        UnitBehaviorRemove(gv_aRTANIS, "AP_ArtanisResurgenceStun", 1);
+    }
+    else {
+        UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceDisable", 1);
+        UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceInvulnerable", 1);
+        UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceRegen", 1);
+        UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceStun", 1);
+    }
+}
+
+string gf_ArtanisAbility (string lp_ability) {
+    // Automatic Variable Declarations
+    // Implementation
+    if (UnitGetType(gv_aRTANIS) == "AP_ArtanisHero") {
+        return "AP_" + lp_ability;
+    }
+    return lp_ability;
+}
+
+bool gf_ArtanisAbilityUnlocked (string lp_ability) {
+    // Automatic Variable Declarations
+    // Implementation
+    return UnitGetType(gv_aRTANIS) != "AP_ArtanisHero" || TechTreeUpgradeCount(gv_pLAYER_01_USER, "AP_" + lp_ability, c_techCountCompleteOnly) > 0;
+}
+
+void gf_ShowInfiniteCycleChanges () {
+    // Automatic Variable Declarations
+    // Implementation
+    bool apArtanis = UnitGetType(gv_aRTANIS) == "AP_ArtanisHero";
+    bool hasChanges = false;
+    text changes = StringToText("");
+    if (apArtanis && gf_ArtanisAbilityUnlocked("ArtanisAstralWind")) {
+        changes = changes + StringExternal("Tip/Description/AP_InfiniteCycleAstralWind");
+        hasChanges = true;
+    }
+    if (TechTreeUpgradeCount(gv_pLAYER_01_USER, "AP_K5Mend", c_techCountCompleteOnly) > 0) {
+        changes = changes + StringExternal("Tip/Description/AP_InfiniteCycleMend");
+        hasChanges = true;
+    }
+    if (apArtanis && UnitHasBehavior(gv_aRTANIS, "AP_ArtanisShadowWalk")) {
+        changes = changes + StringExternal("Tip/Description/AP_ArtanisShadowWalk");
+        if (gf_ArtanisAbilityUnlocked("ArtanisResurgence")) {
+            changes = changes + StringExternal("Tip/Description/AP_ArtanisResurgence");
+        }
+        hasChanges = true;
+    }
+    if (hasChanges) {
+        HelpPanelAddTip(PlayerGroupSingle(gv_pLAYER_01_USER), libNtve_gf_FormatTipTitle(StringExternal("Tip/Name/AP_ArchipelagoChanges"), libNtve_ge_TipType_MissionStrategy), changes, StringExternal("Tip/Name/AP_ArchipelagoChanges"), "AP\\Assets\\Textures\\AP_icon.dds");
+    }
+}
+
+void gf_BindHeroEvents () {
+    // Automatic Variable Declarations
+    // Implementation
+    TriggerAddEventUnitDied(gt_DefeatPrimaryObjectiveFailed, UnitRefFromUnit(gv_aRTANIS));
+    TriggerAddEventUnitDied(gt_DefeatPrimaryObjectiveFailed, UnitRefFromUnit(gv_kERRIGAN));
+    TriggerAddEventUnitAbility(gt_S1LightningDashUsed, UnitRefFromUnit(gv_aRTANIS), AbilityCommand("ArtanisLightningDash", 0), c_unitAbilStageExecute, false);
+    TriggerAddEventUnitAbility(gt_S1LightningDashUsed, UnitRefFromUnit(gv_aRTANIS), AbilityCommand("AP_ArtanisLightningDash", 0), c_unitAbilStageExecute, false);
+    TriggerAddEventUnitRegion(gt_S1HallReached, UnitRefFromUnit(gv_aRTANIS), RegionFromId(70), true);
+    TriggerAddEventUnitRegion(gt_S2HallBeaconReached, UnitRefFromUnit(gv_aRTANIS), RegionFromId(137), true);
+    TriggerAddEventUnitRegion(gt_S3HallReached, UnitRefFromUnit(gv_aRTANIS), RegionFromId(39), true);
+    TriggerAddEventUnitProperty(gt_TeachAstralWindQ, UnitRefFromUnit(gv_kERRIGAN), c_unitPropLife);
+    TriggerAddEventUnitProperty(gt_TeachAstralWindQ, UnitRefFromUnit(gv_aRTANIS), c_unitPropShields);
+}
+
 trigger auto_gf_AstralWindHighlight_Trigger = null;
 unitgroup auto_gf_AstralWindHighlight_lp_attackGroup;
 
@@ -1012,11 +1089,14 @@ bool auto_gf_AstralWindHighlight_TriggerFunc (bool testConds, bool runActions) {
 
     // Automatic Variable Declarations
     // Implementation
-    UISetButtonFaceHighlighted(PlayerGroupAll(), "ArtanisAstralWind", true);
+    if (!gf_ArtanisAbilityUnlocked("ArtanisAstralWind")) {
+        return true;
+    }
+    UISetButtonFaceHighlighted(PlayerGroupAll(), gf_ArtanisAbility("ArtanisAstralWind"), true);
     while (!(((libNtve_gf_UnitGroupIsDead(lp_attackGroup) == true) || (gv_hallsReached > 0)))) {
         Wait(1.0, c_timeGame);
     }
-    UISetButtonFaceHighlighted(PlayerGroupAll(), "ArtanisAstralWind", false);
+    UISetButtonFaceHighlighted(PlayerGroupAll(), gf_ArtanisAbility("ArtanisAstralWind"), false);
     return true;
 }
 
@@ -1563,6 +1643,11 @@ bool gt_Initialization_Func (bool testConds, bool runActions) {
         return true;
     }
 
+    // Init03Units runs before the options bank loads. Choose Artanis here, before the intro.
+    gv_aRTANIS = libABFE498B_gf_AP_CreateStoryArtanis(gv_pLAYER_01_USER, PointFromId(462));
+    gf_BindHeroEvents();
+    UnitStatusBarOverride(gv_aRTANIS, c_unitStatusGroupOwner);
+    UnitSetState(gv_aRTANIS, c_unitStateFidget, false);
     TriggerExecute(gt_Init01Technology, true, false);
     TriggerExecute(gt_Init04MusicSound, true, false);
     TriggerExecute(gt_Init05Environment, true, false);
@@ -1699,10 +1784,6 @@ bool gt_Init03Units_Func (bool testConds, bool runActions) {
         return true;
     }
 
-    libNtve_gf_CreateUnitsAtPoint2(1, "ArtanisVoid", 0, gv_pLAYER_01_USER, PointFromId(462));
-    gv_aRTANIS = UnitLastCreated();
-    UnitStatusBarOverride(gv_aRTANIS, c_unitStatusGroupOwner);
-    UnitSetState(gv_aRTANIS, c_unitStateFidget, false);
     libNtve_gf_CreateUnitsAtPoint2(1, "AP_K5Kerrigan", 0, gv_pLAYER_01_USER, PointFromId(463));
     gv_kERRIGAN = UnitLastCreated();
     UnitStatusBarOverride(gv_kERRIGAN, c_unitStatusGroupOwner);
@@ -2516,9 +2597,11 @@ bool gt_StartGameStage01Q_Func (bool testConds, bool runActions) {
 
     gv_currentStage = 1;
     TriggerExecute(gt_InitHeroes, true, false);
+    libABFE498B_gf_AP_GrantShadowWalk(gv_aRTANIS);
     VisRevealArea(gv_pLAYER_01_USER, RegionCircle(PointFromId(664), 5.0), 0.1, false);
     VisRevealArea(gv_pLAYER_01_USER, RegionCircle(PointFromId(664), 3.0), 0.0, false);
     Wait(2.0, c_timeReal);
+    gf_ShowInfiniteCycleChanges();
     TriggerQueueEnter();
     TriggerExecute(gt_ObjectiveHallsofRevelationCreate, true, false);
     TriggerExecute(gt_ObjectiveSurviveCreate, true, true);
@@ -2624,7 +2707,10 @@ bool gt_S1ReachedFirstDoorQ_Func (bool testConds, bool runActions) {
         return true;
     }
 
-    UISetButtonFaceHighlighted(PlayerGroupAll(), "ArtanisLightningDash", true);
+    if (!gf_ArtanisAbilityUnlocked("ArtanisLightningDash")) {
+        return true;
+    }
+    UISetButtonFaceHighlighted(PlayerGroupAll(), gf_ArtanisAbility("ArtanisLightningDash"), true);
     libVCMI_gf_CreateReticleEffectAndTextTagAtPoint(libVCMI_ge_CampaginReticleType_ProtossEnemy, libVCMI_ge_CampaginReticleSize_Medium, StringExternal("Param/Value/2E778A86"), PointFromId(1505));
     gv_s1FirstEncounterReticleActor = libNtve_gf_ActorLastCreated();
     gv_s1FirstEncounterReticleTextTag = TextTagLastCreated();
@@ -2677,10 +2763,13 @@ bool gt_S1FirstEncounterTargetsDead_Func (bool testConds, bool runActions) {
     }
 
     TriggerEnable(TriggerGetCurrent(), false);
-    libNtve_gf_KillModel(gv_s1FirstEncounterReticleActor);
-    TextTagDestroy(gv_s1FirstEncounterReticleTextTag);
-    UISetButtonFaceHighlighted(PlayerGroupAll(), "ArtanisLightningDash", false);
-    TransmissionClear(gv_s1FirstEncounterTransmission);
+    if (gv_s1FirstEncounterReticleTextTag != c_textTagNone) {
+        libNtve_gf_KillModel(gv_s1FirstEncounterReticleActor);
+        TextTagDestroy(gv_s1FirstEncounterReticleTextTag);
+        gv_s1FirstEncounterReticleTextTag = c_textTagNone;
+        UISetButtonFaceHighlighted(PlayerGroupAll(), gf_ArtanisAbility("ArtanisLightningDash"), false);
+        TransmissionClear(gv_s1FirstEncounterTransmission);
+    }
     TriggerExecute(gt_S1AwakenOrangeConstruct01Q, true, false);
     return true;
 }
@@ -2719,10 +2808,13 @@ bool gt_S1LightningDashUsed_Func (bool testConds, bool runActions) {
 
     TriggerEnable(TriggerGetCurrent(), false);
     gv_s1LightningDashUsed = true;
-    libNtve_gf_KillModel(gv_s1FirstEncounterReticleActor);
-    TextTagDestroy(gv_s1FirstEncounterReticleTextTag);
-    UISetButtonFaceHighlighted(PlayerGroupAll(), "ArtanisLightningDash", false);
-    TransmissionClear(gv_s1FirstEncounterTransmission);
+    if (gv_s1FirstEncounterReticleTextTag != c_textTagNone) {
+        libNtve_gf_KillModel(gv_s1FirstEncounterReticleActor);
+        TextTagDestroy(gv_s1FirstEncounterReticleTextTag);
+        gv_s1FirstEncounterReticleTextTag = c_textTagNone;
+        UISetButtonFaceHighlighted(PlayerGroupAll(), gf_ArtanisAbility("ArtanisLightningDash"), false);
+        TransmissionClear(gv_s1FirstEncounterTransmission);
+    }
     return true;
 }
 
@@ -2730,7 +2822,6 @@ bool gt_S1LightningDashUsed_Func (bool testConds, bool runActions) {
 void gt_S1LightningDashUsed_Init () {
     gt_S1LightningDashUsed = TriggerCreate("gt_S1LightningDashUsed_Func");
     TriggerEnable(gt_S1LightningDashUsed, false);
-    TriggerAddEventUnitAbility(gt_S1LightningDashUsed, UnitRefFromVariable("gv_aRTANIS"), AbilityCommand("ArtanisLightningDash", 0), c_unitAbilStageExecute, false);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3071,6 +3162,7 @@ bool gt_S1Room2BlueConstructDead_Func (bool testConds, bool runActions) {
     }
 
     TriggerEnable(TriggerGetCurrent(), false);
+    TriggerEnable(gt_S1AwakenOrangeConstruct02, true);
     gv_s1DoubleDoorSphereTarget = PointFromId(518);
     Wait(1.8, c_timeGame);
     libNtve_gf_CreateUnitsWithDefaultFacing(1, "ArtifactUlnarA", c_unitCreateIgnorePlacement, gv_pLAYER_02_DOMINION3, lv_constructPoint);
@@ -3097,7 +3189,6 @@ bool gt_S1Room2BlueConstructDead_Func (bool testConds, bool runActions) {
 
     libNtve_gf_ShareVisionofUnit(gv_s1DoubleDoorSphere, false, gv_pLAYER_01_USER);
     PingDestroy(libHots_gf_PingStoredForUnit(gv_s1DoubleDoorSphere, 1));
-    TriggerExecute(gt_IntroLightningDashQ, true, false);
     TriggerExecute(gt_S1OpenSecondDoor, true, false);
     return true;
 }
@@ -3126,10 +3217,6 @@ bool gt_S1AwakenOrangeConstruct02_Func (bool testConds, bool runActions) {
         if (!((TriggerIsEnabled(TriggerGetCurrent()) == true))) {
             return false;
         }
-
-        if (!((libNtve_gf_UnitInRegion(gv_aRTANIS, RegionFromId(37)) == true))) {
-            return false;
-        }
     }
 
     // Actions
@@ -3137,8 +3224,27 @@ bool gt_S1AwakenOrangeConstruct02_Func (bool testConds, bool runActions) {
         return true;
     }
 
+    if (!VisIsVisibleForPlayer(gv_pLAYER_01_USER, PointFromId(1872766818))) {
+        if (gv_s1ChasmBeacon != null && !libNtve_gf_UnitIsHidden(gv_s1ChasmBeacon)) {
+            libNtve_gf_ShowHideUnit(gv_s1ChasmBeacon, false);
+        }
+        return false;
+    }
+    if (gv_s1ChasmBeacon == null) {
+        UnitCreate(1, "Beacon_Protoss", c_unitCreateIgnorePlacement, 0, PointFromId(1872766818), 0.0);
+        gv_s1ChasmBeacon = UnitLastCreated();
+        libVCMI_gf_SetUnitInfoTextCampaign(gv_s1ChasmBeacon, StringExternal("Param/Value/A701222B"), StringExternal("Param/Value/A226E50B"), null);
+        MinimapPing(PlayerGroupSingle(gv_pLAYER_01_USER), PointFromId(1872766818), 5.0, Color(0.00, 100.00, 0.00));
+        return false;
+    }
+    if (libNtve_gf_UnitIsHidden(gv_s1ChasmBeacon)) {
+        libNtve_gf_ShowHideUnit(gv_s1ChasmBeacon, true);
+    }
+    if (!UnitIsAlive(gv_aRTANIS) || DistanceBetweenPoints(UnitGetPosition(gv_aRTANIS), PointFromId(1872766818)) > 1.875) {
+        return false;
+    }
     TriggerEnable(TriggerGetCurrent(), false);
-    TriggerEnable(gt_IntroLightningDashQ, false);
+    UnitKill(gv_s1ChasmBeacon);
     VisRevealArea(gv_pLAYER_01_USER, RegionFromId(37), 12.0, false);
     MinimapPing(PlayerGroupAll(), UnitGetPosition(UnitFromId(455)), 3.0, Color(100.00, 0.00, 0.00));
     UIAlertUnit("Trigger", gv_pLAYER_01_USER, StringExternal("Param/Value/F32FFD48"), null, UnitFromId(455));
@@ -3170,7 +3276,8 @@ bool gt_S1AwakenOrangeConstruct02_Func (bool testConds, bool runActions) {
 //--------------------------------------------------------------------------------------------------
 void gt_S1AwakenOrangeConstruct02_Init () {
     gt_S1AwakenOrangeConstruct02 = TriggerCreate("gt_S1AwakenOrangeConstruct02_Func");
-    TriggerAddEventTimePeriodic(gt_S1AwakenOrangeConstruct02, 0.5, c_timeGame);
+    TriggerEnable(gt_S1AwakenOrangeConstruct02, false);
+    TriggerAddEventTimePeriodic(gt_S1AwakenOrangeConstruct02, 0.125, c_timeGame);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3348,6 +3455,10 @@ bool gt_S1HallReached_Func (bool testConds, bool runActions) {
     // Automatic Variable Declarations
     // Conditions
     if (testConds) {
+        if (!(((gv_currentStage == 1 && EventUnit() == gv_aRTANIS) == true))) {
+            return false;
+        }
+
         if (!((TriggerIsEnabled(TriggerGetCurrent()) == true))) {
             return false;
         }
@@ -3386,7 +3497,6 @@ bool gt_S1HallReached_Func (bool testConds, bool runActions) {
 //--------------------------------------------------------------------------------------------------
 void gt_S1HallReached_Init () {
     gt_S1HallReached = TriggerCreate("gt_S1HallReached_Func");
-    TriggerAddEventUnitRegion(gt_S1HallReached, UnitRefFromVariable("gv_aRTANIS"), RegionFromId(70), true);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5482,6 +5592,10 @@ bool gt_S2HallBeaconReached_Func (bool testConds, bool runActions) {
     // Automatic Variable Declarations
     // Conditions
     if (testConds) {
+        if (!(((gv_currentStage == 2 && EventUnit() == gv_aRTANIS) == true))) {
+            return false;
+        }
+
         if (!((TriggerIsEnabled(TriggerGetCurrent()) == true))) {
             return false;
         }
@@ -5515,7 +5629,6 @@ bool gt_S2HallBeaconReached_Func (bool testConds, bool runActions) {
 void gt_S2HallBeaconReached_Init () {
     gt_S2HallBeaconReached = TriggerCreate("gt_S2HallBeaconReached_Func");
     TriggerEnable(gt_S2HallBeaconReached, false);
-    TriggerAddEventUnitRegion(gt_S2HallBeaconReached, UnitRefFromVariable("gv_aRTANIS"), RegionFromId(137), true);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6972,6 +7085,10 @@ bool gt_S3HallReached_Func (bool testConds, bool runActions) {
     // Automatic Variable Declarations
     // Conditions
     if (testConds) {
+        if (!(((gv_currentStage == 3 && EventUnit() == gv_aRTANIS) == true))) {
+            return false;
+        }
+
         if (!((TriggerIsEnabled(TriggerGetCurrent()) == true))) {
             return false;
         }
@@ -7008,7 +7125,6 @@ bool gt_S3HallReached_Func (bool testConds, bool runActions) {
 void gt_S3HallReached_Init () {
     gt_S3HallReached = TriggerCreate("gt_S3HallReached_Func");
     TriggerEnable(gt_S3HallReached, false);
-    TriggerAddEventUnitRegion(gt_S3HallReached, UnitRefFromVariable("gv_aRTANIS"), RegionFromId(39), true);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7021,7 +7137,12 @@ bool gt_InitHeroes_Func (bool testConds, bool runActions) {
         return true;
     }
 
-    libVCUI_gf_SetHeroPanelUnit(1, gv_aRTANIS);
+    if (UnitGetType(gv_aRTANIS) == "AP_ArtanisHero") {
+        lib15EF4C78_gf_SetHeroPanelUnit(1, gv_aRTANIS, gv_pLAYER_01_USER);
+    }
+    else {
+        libVCUI_gf_SetHeroPanelUnit(1, gv_aRTANIS);
+    }
     lib15EF4C78_gf_SetHeroPanelUnit(2, gv_kERRIGAN, 1);
     UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeHeroPanel, true);
     return true;
@@ -7059,7 +7180,6 @@ bool gt_InitialLightningDashUsed_Func (bool testConds, bool runActions) {
 //--------------------------------------------------------------------------------------------------
 void gt_InitialLightningDashUsed_Init () {
     gt_InitialLightningDashUsed = TriggerCreate("gt_InitialLightningDashUsed_Func");
-    TriggerAddEventUnitRegion(gt_InitialLightningDashUsed, UnitRefFromVariable("gv_aRTANIS"), RegionFromId(37), true);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7095,7 +7215,7 @@ bool gt_IntroLightningDashQ_Func (bool testConds, bool runActions) {
     MinimapPing(PlayerGroupAll(), UnitGetPosition(UnitFromId(455)), 5.0, Color(0.00, 100.00, 0.00));
     Wait(1.0, c_timeReal);
     libVoiC_gf_SetAllSoundChannelVolumesCampaign(libVoiC_ge_VolumeChannelModeCampaign_Speech);
-    if ((gv_initialLightningDashUsed == false)) {
+    if (((gv_initialLightningDashUsed || !gf_ArtanisAbilityUnlocked("ArtanisLightningDash")) == false)) {
         TriggerExecute(gt_TeachLightningDash, true, false);
         if ((RegionContainsPoint(RegionCircle(PointFromId(422), 16.0), CameraGetTarget(gv_pLAYER_01_USER)) == true)) {
             SoundPlayForPlayer(SoundLink("PUlnar02_ReticuleAppears", -1), c_maxPlayers, PlayerGroupAll(), 100.0, 0.0);
@@ -7128,11 +7248,11 @@ bool gt_TeachLightningDash_Func (bool testConds, bool runActions) {
     }
 
     libVCMI_gf_CreateReticleEffectAndTextTagAtPoint(libVCMI_ge_CampaginReticleType_ProtossMainObjective, libVCMI_ge_CampaginReticleSize_Medium, StringExternal("Param/Value/18F0DFB9"), PointFromId(422));
-    UISetButtonHighlighted(PlayerGroupAll(), AbilityCommand("ArtanisLightningDash", 0), true);
+    UISetButtonHighlighted(PlayerGroupAll(), AbilityCommand(gf_ArtanisAbility("ArtanisLightningDash"), 0), true);
     while (!(((gv_initialLightningDashUsed == true) || (gv_hallsReached > 0)))) {
         Wait(1.0, c_timeGame);
     }
-    UISetButtonHighlighted(PlayerGroupAll(), AbilityCommand("ArtanisLightningDash", 0), false);
+    UISetButtonHighlighted(PlayerGroupAll(), AbilityCommand(gf_ArtanisAbility("ArtanisLightningDash"), 0), false);
     libNtve_gf_KillModel(libNtve_gf_ActorLastCreated());
     TextTagDestroy(TextTagLastCreated());
     return true;
@@ -7160,6 +7280,9 @@ bool gt_TeachAstralWindQ_Func (bool testConds, bool runActions) {
         return true;
     }
 
+    if (!gf_ArtanisAbilityUnlocked("ArtanisAstralWind")) {
+        return true;
+    }
     if ((((EventUnit() == gv_kERRIGAN) && (UnitGetPropertyFixed(gv_kERRIGAN, c_unitPropLife, c_unitPropCurrent) < 400.0)) || ((EventUnit() == gv_aRTANIS) && (UnitGetPropertyFixed(gv_aRTANIS, c_unitPropShields, c_unitPropCurrent) < 150.0)))) {
         TriggerEnable(TriggerGetCurrent(), false);
         TriggerExecute(gt_AstralWindHighlight, true, false);
@@ -7177,8 +7300,6 @@ bool gt_TeachAstralWindQ_Func (bool testConds, bool runActions) {
 //--------------------------------------------------------------------------------------------------
 void gt_TeachAstralWindQ_Init () {
     gt_TeachAstralWindQ = TriggerCreate("gt_TeachAstralWindQ_Func");
-    TriggerAddEventUnitProperty(gt_TeachAstralWindQ, UnitRefFromVariable("gv_kERRIGAN"), c_unitPropLife);
-    TriggerAddEventUnitProperty(gt_TeachAstralWindQ, UnitRefFromVariable("gv_aRTANIS"), c_unitPropShields);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7191,11 +7312,11 @@ bool gt_AstralWindHighlight_Func (bool testConds, bool runActions) {
         return true;
     }
 
-    UISetButtonHighlighted(PlayerGroupAll(), AbilityCommand("ArtanisAstralWind", 0), true);
+    UISetButtonHighlighted(PlayerGroupAll(), AbilityCommand(gf_ArtanisAbility("ArtanisAstralWind"), 0), true);
     while (!((UnitGetPropertyFixed(gv_kERRIGAN, c_unitPropLife, c_unitPropCurrent) > 500.0) && (UnitGetPropertyFixed(gv_aRTANIS, c_unitPropLifePercent, c_unitPropCurrent) > 95.0) && (UnitGetPropertyFixed(gv_aRTANIS, c_unitPropShields, c_unitPropCurrent) > 100.0))) {
         Wait(1.0, c_timeGame);
     }
-    UISetButtonHighlighted(PlayerGroupAll(), AbilityCommand("ArtanisAstralWind", 0), false);
+    UISetButtonHighlighted(PlayerGroupAll(), AbilityCommand(gf_ArtanisAbility("ArtanisAstralWind"), 0), false);
     return true;
 }
 
@@ -7481,9 +7602,19 @@ void gt_Autorevealers_Init () {
 // Trigger: Defeat Primary Objective Failed
 //--------------------------------------------------------------------------------------------------
 bool gt_DefeatPrimaryObjectiveFailed_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    unit lv_deadHero;
+
     // Automatic Variable Declarations
+    // Variable Initialization
+    lv_deadHero = EventUnit();
+
     // Conditions
     if (testConds) {
+        if (!(((lv_deadHero != null && (lv_deadHero == gv_aRTANIS || lv_deadHero == gv_kERRIGAN)) == true))) {
+            return false;
+        }
+
         if (!((libVCMI_gf_GameIsOver() == false))) {
             return false;
         }
@@ -7494,13 +7625,17 @@ bool gt_DefeatPrimaryObjectiveFailed_Func (bool testConds, bool runActions) {
         return true;
     }
 
+    // The map script also guards forced executions that skip trigger conditions.
+    if (!testConds && (lv_deadHero == null || (lv_deadHero != gv_aRTANIS && lv_deadHero != gv_kERRIGAN))) {
+        return false;
+    }
     TriggerEnable(TriggerGetCurrent(), false);
     libVCMI_gf_GameOver(libVCMI_ge_CampaignMissionGameResultType_Defeat);
     TriggerQueuePause(true);
     TriggerQueueClear(c_triggerQueueRemove);
     Wait(2.0, c_timeReal);
     TriggerExecute(gt_ObjectiveSurviveFailed, true, false);
-    if ((EventUnit() == gv_aRTANIS)) {
+    if ((lv_deadHero == gv_aRTANIS)) {
         libVCMI_gf_DisplayCampaignMessage(PlayerGroupAll(), libVCMI_ge_CampaignMessageType_MissionFailed, StringExternal("Param/Value/3F8252B2"), libVCMI_ge_CampaignMessageFormatNotFormat_FormatMessage);
     }
     else {
@@ -7514,8 +7649,6 @@ bool gt_DefeatPrimaryObjectiveFailed_Func (bool testConds, bool runActions) {
 //--------------------------------------------------------------------------------------------------
 void gt_DefeatPrimaryObjectiveFailed_Init () {
     gt_DefeatPrimaryObjectiveFailed = TriggerCreate("gt_DefeatPrimaryObjectiveFailed_Func");
-    TriggerAddEventUnitDied(gt_DefeatPrimaryObjectiveFailed, UnitRefFromVariable("gv_aRTANIS"));
-    TriggerAddEventUnitDied(gt_DefeatPrimaryObjectiveFailed, UnitRefFromVariable("gv_kERRIGAN"));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7984,6 +8117,7 @@ bool gt_StatsLightningDashDamage_Func (bool testConds, bool runActions) {
 void gt_StatsLightningDashDamage_Init () {
     gt_StatsLightningDashDamage = TriggerCreate("gt_StatsLightningDashDamage_Func");
     TriggerAddEventUnitDamaged(gt_StatsLightningDashDamage, null, c_unitDamageTypeAny, c_unitDamageEither, "ArtanisLightningDashDamage");
+    TriggerAddEventUnitDamaged(gt_StatsLightningDashDamage, null, c_unitDamageTypeAny, c_unitDamageEither, "AP_ArtanisLightningDashDamage");
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8015,6 +8149,7 @@ bool gt_StatsResurgenceActivated_Func (bool testConds, bool runActions) {
 void gt_StatsResurgenceActivated_Init () {
     gt_StatsResurgenceActivated = TriggerCreate("gt_StatsResurgenceActivated_Func");
     TriggerAddEventPlayerEffectUsed(gt_StatsResurgenceActivated, gv_pLAYER_01_USER, "ArtanisResurgenceSet");
+    TriggerAddEventPlayerEffectUsed(gt_StatsResurgenceActivated, gv_pLAYER_01_USER, "AP_ArtanisResurgenceSet");
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8819,10 +8954,7 @@ bool gt_MidHoldoutSetup_Func (bool testConds, bool runActions) {
         }
 
     }
-    UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceDisable", 1);
-    UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceInvulnerable", 1);
-    UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceRegen", 1);
-    UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceStun", 1);
+    gf_ResetArtanisResurgence();
     UnitSetPropertyFixed(gv_kERRIGAN, c_unitPropLifePercent, 100.0);
     UnitSetPropertyFixed(gv_kERRIGAN, c_unitPropEnergyPercent, 100.0);
     UnitSetPropertyFixed(gv_aRTANIS, c_unitPropLifePercent, 100.0);
@@ -9182,10 +9314,7 @@ bool gt_MidShrine1Setup_Func (bool testConds, bool runActions) {
         UnitClearSelection(gv_pLAYER_01_USER);
         UnitSetState(gv_aRTANIS, c_unitStateSelectable, false);
         UnitSetState(gv_kERRIGAN, c_unitStateSelectable, false);
-        UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceDisable", 1);
-        UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceInvulnerable", 1);
-        UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceRegen", 1);
-        UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceStun", 1);
+        gf_ResetArtanisResurgence();
         if ((libNtve_gf_UnitInRegion(gv_aRTANIS, RegionFromId(62)) == true)) {
             UnitSetPosition(gv_aRTANIS, PointFromId(679), false);
         }
@@ -9232,10 +9361,7 @@ bool gt_MidShrine1Setup_Func (bool testConds, bool runActions) {
     UnitSetState(gv_aRTANIS, c_unitStateFidget, false);
     if ((gv_midSeamlessIntro == false)) {
         UnitClearSelection(gv_pLAYER_01_USER);
-        UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceDisable", 1);
-        UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceInvulnerable", 1);
-        UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceRegen", 1);
-        UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceStun", 1);
+        gf_ResetArtanisResurgence();
         UnitIssueOrder(gv_aRTANIS, Order(AbilityCommand("stop", 0)), c_orderQueueReplace);
         UnitSetPosition(gv_aRTANIS, PointFromId(697), false);
         UnitIssueOrder(gv_aRTANIS, OrderTargetingPoint(AbilityCommand("move", 4), PointFromId(669)), c_orderQueueReplace);
@@ -9619,10 +9745,7 @@ bool gt_MidShrine2Setup_Func (bool testConds, bool runActions) {
         if (auto4CB92903_var == null) { break; }
         libNtve_gf_ShowHideUnit(auto4CB92903_var, false);
     }
-    UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceDisable", 1);
-    UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceInvulnerable", 1);
-    UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceRegen", 1);
-    UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceStun", 1);
+    gf_ResetArtanisResurgence();
     UnitSetPropertyFixed(gv_kERRIGAN, c_unitPropLifePercent, 100.0);
     UnitSetPropertyFixed(gv_kERRIGAN, c_unitPropEnergyPercent, 100.0);
     UnitSetPropertyFixed(gv_aRTANIS, c_unitPropLifePercent, 100.0);
@@ -10089,10 +10212,7 @@ bool gt_VictorySetup_Func (bool testConds, bool runActions) {
         }
 
     }
-    UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceDisable", 1);
-    UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceInvulnerable", 1);
-    UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceRegen", 1);
-    UnitBehaviorRemove(gv_aRTANIS, "ArtanisResurgenceStun", 1);
+    gf_ResetArtanisResurgence();
     UnitSetPropertyFixed(gv_kERRIGAN, c_unitPropLifePercent, 100.0);
     UnitSetPropertyFixed(gv_kERRIGAN, c_unitPropEnergyPercent, 100.0);
     UnitSetPropertyFixed(gv_aRTANIS, c_unitPropLifePercent, 100.0);

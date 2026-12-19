@@ -609,6 +609,7 @@
             <Item Type="Comment" Library="ABFE498B" Id="84A3B65C"/>
             <Item Type="Variable" Library="ABFE498B" Id="61B76725"/>
             <Item Type="Comment" Library="ABFE498B" Id="F672B33F"/>
+            <Item Type="Variable" Library="ABFE498B" Id="D4A061E1"/>
             <Item Type="Variable" Library="ABFE498B" Id="018A78F6"/>
             <Item Type="Comment" Library="ABFE498B" Id="236142CB"/>
             <Item Type="Variable" Library="ABFE498B" Id="E2BE6D72"/>
@@ -2964,6 +2965,7 @@
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="8A660172"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="AE4FAA2F"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="D1A2479E"/>
+            <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="2432B23F"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="B2DFF8B6"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="57B2A086"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="7544AE51"/>
@@ -13183,6 +13185,8 @@
             <Item Type="Variable" Library="ABFE498B" Id="D92F80AC"/>
             <Item Type="Variable" Library="ABFE498B" Id="C4FD02F2"/>
             <Item Type="Variable" Library="ABFE498B" Id="8FEFB590"/>
+            <Item Type="FunctionDef" Library="ABFE498B" Id="AD7A22CD"/>
+            <Item Type="FunctionDef" Library="ABFE498B" Id="2DF5B5F5"/>
             <Item Type="FunctionDef" Library="ABFE498B" Id="799643CF"/>
             <Item Type="FunctionDef" Library="ABFE498B" Id="501827DD"/>
             <Item Type="FunctionDef" Library="ABFE498B" Id="12511FEC"/>
@@ -34093,6 +34097,75 @@
             <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
             <Value>1</Value>
             <ValueType Type="int"/>
+        </Element>
+        <Element Type="Variable" Id="D4A061E1">
+            <VariableType>
+                <Type Value="int"/>
+            </VariableType>
+        </Element>
+        <Element Type="FunctionCall" Id="2432B23F">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+            <ScriptCode>
+                // Bank word 12 uses HeroFlag bits (Nova 2, Artanis 4). Keep the previous Nova-only value working.
+                libABFE498B_gv_aP_Triggers_Option_storyHeroReplacements = StringToInt(lv_storyHeroReplacements);
+            </ScriptCode>
+        </Element>
+        <Element Type="FunctionDef" Id="AD7A22CD">
+            <FlagAction/>
+            <Parameter Type="ParamDef" Library="ABFE498B" Id="2A7F219C"/>
+            <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="98F95A25"/>
+        </Element>
+        <Element Type="ParamDef" Id="2A7F219C">
+            <ParameterType>
+                <Type Value="unit"/>
+            </ParameterType>
+        </Element>
+        <Element Type="FunctionCall" Id="98F95A25">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+            <ScriptCode>
+                if (lp_artanis == null || UnitGetType(lp_artanis) != &quot;AP_ArtanisHero&quot; || UnitHasBehavior(lp_artanis, &quot;AP_ArtanisShadowWalk&quot;)) {
+                    return;
+                }
+                UnitBehaviorAdd(lp_artanis, &quot;AP_ArtanisShadowWalk&quot;, lp_artanis, 1);
+            </ScriptCode>
+        </Element>
+        <Element Type="FunctionDef" Id="2DF5B5F5">
+            <FlagCall/>
+            <ReturnType>
+                <Type Value="unit"/>
+            </ReturnType>
+            <Parameter Type="ParamDef" Library="ABFE498B" Id="777FE51C"/>
+            <Parameter Type="ParamDef" Library="ABFE498B" Id="83DAF382"/>
+            <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="BA9C0A9D"/>
+        </Element>
+        <Element Type="ParamDef" Id="777FE51C">
+            <ParameterType>
+                <Type Value="int"/>
+            </ParameterType>
+        </Element>
+        <Element Type="ParamDef" Id="83DAF382">
+            <ParameterType>
+                <Type Value="point"/>
+            </ParameterType>
+        </Element>
+        <Element Type="FunctionCall" Id="BA9C0A9D">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+            <ScriptCode>
+                if (libABFE498B_gf_AP_HeroChoiceHasBit(libABFE498B_gv_aP_Triggers_Option_storyHeroReplacements, 4)) {
+                    // Resurgence prevents lethal damage. A real death must reach the map's defeat trigger without a cocoon.
+                    lib15EF4C78_gf_EnableDisableHeroReviveSystem(false, lp_player);
+                    if (libABFE498B_gv_aP_Triggers_Option_grantStoryTech) {
+                        libNtve_gf_SetUpgradeLevelForPlayer(lp_player, &quot;AP_ArtanisLightningDash&quot;, 1);
+                        libNtve_gf_SetUpgradeLevelForPlayer(lp_player, &quot;AP_ArtanisAstralWind&quot;, 1);
+                        libNtve_gf_SetUpgradeLevelForPlayer(lp_player, &quot;AP_ArtanisResurgence&quot;, 1);
+                    }
+                    libNtve_gf_CreateUnitsAtPoint2(1, &quot;AP_ArtanisHero&quot;, 0, lp_player, lp_position);
+                }
+                else {
+                    libNtve_gf_CreateUnitsAtPoint2(1, &quot;ArtanisVoid&quot;, 0, lp_player, lp_position);
+                }
+                return UnitLastCreated();
+            </ScriptCode>
         </Element>
     </Library>
 </TriggerData>

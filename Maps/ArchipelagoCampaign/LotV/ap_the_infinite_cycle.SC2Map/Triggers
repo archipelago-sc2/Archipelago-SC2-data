@@ -1007,6 +1007,7 @@
         <Action Type="Comment" Id="5AF531B9"/>
         <Action Type="Comment" Id="BE1673C9"/>
         <Action Type="Comment" Id="EDBA24CA"/>
+        <Action Type="FunctionCall" Id="17C04B32"/>
         <Action Type="FunctionCall" Id="040E2D1D"/>
         <Action Type="FunctionCall" Id="9A33CE7B"/>
         <Action Type="FunctionCall" Id="392FA0F3"/>
@@ -1048,6 +1049,16 @@
         <Comment>
             Initialization
         </Comment>
+    </Element>
+    <Element Type="FunctionCall" Id="17C04B32">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            // Init03Units runs before the options bank loads. Choose Artanis here, before the intro.
+            gv_aRTANIS = libABFE498B_gf_AP_CreateStoryArtanis(gv_pLAYER_01_USER, PointFromId(462));
+            gf_BindHeroEvents();
+            UnitStatusBarOverride(gv_aRTANIS, c_unitStatusGroupOwner);
+            UnitSetState(gv_aRTANIS, c_unitStateFidget, false);
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="040E2D1D">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000116"/>
@@ -2447,10 +2458,6 @@
     </Element>
     <Element Type="Trigger" Id="5C369C5C">
         <Action Type="Comment" Id="93DA279F"/>
-        <Action Type="FunctionCall" Id="DDB93276"/>
-        <Action Type="FunctionCall" Id="A1A6EAB6"/>
-        <Action Type="FunctionCall" Id="D35E93C5"/>
-        <Action Type="FunctionCall" Id="0EFDF5A1"/>
         <Action Type="Comment" Id="8E150E07"/>
         <Action Type="FunctionCall" Id="1E1865F4"/>
         <Action Type="FunctionCall" Id="C3A0FF12"/>
@@ -2526,87 +2533,6 @@
         <Comment>
             Artanis
         </Comment>
-    </Element>
-    <Element Type="FunctionCall" Id="DDB93276">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="F20A0011"/>
-        <Parameter Type="Param" Id="794445CC"/>
-        <Parameter Type="Param" Id="9C669E59"/>
-        <Parameter Type="Param" Id="5AA28CF9"/>
-        <Parameter Type="Param" Id="55420A37"/>
-        <Parameter Type="Param" Id="1907CDF4"/>
-    </Element>
-    <Element Type="Param" Id="794445CC">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="535CF74C"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="9C669E59">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="E0EEA51B"/>
-        <ValueType Type="preset"/>
-        <ValueElement Type="Preset" Library="Ntve" Id="E85564CA"/>
-    </Element>
-    <Element Type="Param" Id="5AA28CF9">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="83C13034"/>
-        <Variable Type="Variable" Id="CB61C69D"/>
-    </Element>
-    <Element Type="Param" Id="55420A37">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="99ECA820"/>
-        <Value>ArtanisVoid</Value>
-        <ValueType Type="gamelink"/>
-        <ValueId Id="4294967295"/>
-        <ValueGameType Type="Unit"/>
-    </Element>
-    <Element Type="Param" Id="1907CDF4">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="8178E420"/>
-        <ValueType Type="point"/>
-        <ValueId Id="462"/>
-    </Element>
-    <Element Type="FunctionCall" Id="A1A6EAB6">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000136"/>
-        <Parameter Type="Param" Id="A2BC149D"/>
-        <Parameter Type="Param" Id="B5524AFF"/>
-    </Element>
-    <Element Type="Param" Id="A2BC149D">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000219"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="Param" Id="B5524AFF">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000220"/>
-        <FunctionCall Type="FunctionCall" Id="9A1F6388"/>
-    </Element>
-    <Element Type="FunctionCall" Id="9A1F6388">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000076"/>
-    </Element>
-    <Element Type="FunctionCall" Id="D35E93C5">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="2DCE16C1"/>
-        <Parameter Type="Param" Id="3C37B5EC"/>
-        <Parameter Type="Param" Id="6D962FBD"/>
-    </Element>
-    <Element Type="Param" Id="3C37B5EC">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="027BBA1F"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="Param" Id="6D962FBD">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="143276AA"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="D9DEC6A3"/>
-    </Element>
-    <Element Type="FunctionCall" Id="0EFDF5A1">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="6B296A7A"/>
-        <Parameter Type="Param" Id="5EC518F8"/>
-        <Parameter Type="Param" Id="A60D0183"/>
-        <Parameter Type="Param" Id="8F8D191D"/>
-    </Element>
-    <Element Type="Param" Id="5EC518F8">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="ABC3F662"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="36876A7E"/>
-    </Element>
-    <Element Type="Param" Id="A60D0183">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="2DB2B028"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000545"/>
-    </Element>
-    <Element Type="Param" Id="8F8D191D">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="204235DD"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
     </Element>
     <Element Type="Comment" Id="8E150E07">
         <Comment>
@@ -12266,6 +12192,7 @@
         <Item Type="Trigger" Id="483D010A"/>
         <Item Type="Trigger" Id="AC268536"/>
         <Item Type="Comment" Id="0BFD4B16"/>
+        <Item Type="Variable" Id="FB182A92"/>
         <Item Type="Variable" Id="FF8DB264"/>
         <Item Type="Variable" Id="9221DD22"/>
         <Item Type="Variable" Id="E1A196A0"/>
@@ -12955,10 +12882,12 @@
         <Action Type="FunctionCall" Id="C127F216"/>
         <Action Type="Comment" Id="03026DBE"/>
         <Action Type="FunctionCall" Id="04F169AC"/>
+        <Action Type="FunctionCall" Id="68C18686"/>
         <Action Type="FunctionCall" Id="EE1DC2CB"/>
         <Action Type="FunctionCall" Id="7F432156"/>
         <Action Type="Comment" Id="902BC50B"/>
         <Action Type="FunctionCall" Id="A657F327"/>
+        <Action Type="FunctionCall" Id="D94FA720"/>
         <Action Type="FunctionCall" Id="21229A4D"/>
     </Element>
     <Element Type="Comment" Id="B2EB65C9">
@@ -13003,6 +12932,12 @@
         <ParameterDef Type="ParamDef" Library="Ntve" Id="00000182"/>
         <ValueType Type="trigger"/>
         <ValueElement Type="Trigger" Id="44CC4ED5"/>
+    </Element>
+    <Element Type="FunctionCall" Id="68C18686">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            libABFE498B_gf_AP_GrantShadowWalk(gv_aRTANIS);
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="EE1DC2CB">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="685AF92D"/>
@@ -13100,6 +13035,12 @@
     <Element Type="Param" Id="ADCA05B1">
         <ParameterDef Type="ParamDef" Library="Ntve" Id="00000420"/>
         <Preset Type="PresetValue" Library="Ntve" Id="00000012"/>
+    </Element>
+    <Element Type="FunctionCall" Id="D94FA720">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            gf_ShowInfiniteCycleChanges();
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="21229A4D">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="74DFFAD8"/>
@@ -14178,27 +14119,13 @@
         </Comment>
     </Element>
     <Element Type="FunctionCall" Id="15EB8AC5">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="5967E3C2"/>
-        <Parameter Type="Param" Id="41B51CB0"/>
-        <Parameter Type="Param" Id="5E3AF6C5"/>
-        <Parameter Type="Param" Id="C0784D25"/>
-    </Element>
-    <Element Type="Param" Id="41B51CB0">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="029FB01B"/>
-        <FunctionCall Type="FunctionCall" Id="0676D54F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="0676D54F">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000192"/>
-    </Element>
-    <Element Type="Param" Id="5E3AF6C5">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="3AEC6B48"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000538"/>
-    </Element>
-    <Element Type="Param" Id="C0784D25">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="9B7439E4"/>
-        <Value>ArtanisLightningDash</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Button"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            if (!gf_ArtanisAbilityUnlocked(&quot;ArtanisLightningDash&quot;)) {
+                return true;
+            }
+            UISetButtonFaceHighlighted(PlayerGroupAll(), gf_ArtanisAbility(&quot;ArtanisLightningDash&quot;), true);
+        </ScriptCode>
     </Element>
     <Element Type="Comment" Id="DEFADC09">
         <Comment>
@@ -14446,9 +14373,6 @@
         <Condition Type="FunctionCall" Id="ACBD0AD1"/>
         <Action Type="FunctionCall" Id="CDBB56EE"/>
         <Action Type="FunctionCall" Id="99E3B1D8"/>
-        <Action Type="FunctionCall" Id="0F3A6651"/>
-        <Action Type="FunctionCall" Id="65EDE1DB"/>
-        <Action Type="FunctionCall" Id="013E7467"/>
         <Action Type="FunctionCall" Id="D2AA1AD8"/>
     </Element>
     <Element Type="FunctionCall" Id="65A9B9BB">
@@ -14588,51 +14512,16 @@
         <Preset Type="PresetValue" Library="Ntve" Id="00000545"/>
     </Element>
     <Element Type="FunctionCall" Id="99E3B1D8">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="04454841"/>
-        <Parameter Type="Param" Id="C7D70426"/>
-    </Element>
-    <Element Type="Param" Id="C7D70426">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="392026CE"/>
-        <Variable Type="Variable" Id="611DD063"/>
-    </Element>
-    <Element Type="FunctionCall" Id="0F3A6651">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="0E10EA33"/>
-        <Parameter Type="Param" Id="1E4FECAF"/>
-    </Element>
-    <Element Type="Param" Id="1E4FECAF">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="3BDA8A4A"/>
-        <Variable Type="Variable" Id="482D9D6B"/>
-    </Element>
-    <Element Type="FunctionCall" Id="65EDE1DB">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="5967E3C2"/>
-        <Parameter Type="Param" Id="359FF378"/>
-        <Parameter Type="Param" Id="A5B1B199"/>
-        <Parameter Type="Param" Id="EFE4C576"/>
-    </Element>
-    <Element Type="Param" Id="359FF378">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="029FB01B"/>
-        <FunctionCall Type="FunctionCall" Id="C0425056"/>
-    </Element>
-    <Element Type="FunctionCall" Id="C0425056">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000192"/>
-    </Element>
-    <Element Type="Param" Id="A5B1B199">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="3AEC6B48"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000545"/>
-    </Element>
-    <Element Type="Param" Id="EFE4C576">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="9B7439E4"/>
-        <Value>ArtanisLightningDash</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Button"/>
-    </Element>
-    <Element Type="FunctionCall" Id="013E7467">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="F14A27E9"/>
-        <Parameter Type="Param" Id="09DF7FAF"/>
-    </Element>
-    <Element Type="Param" Id="09DF7FAF">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="4A02BF9D"/>
-        <Variable Type="Variable" Id="782BB9E0"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            if (gv_s1FirstEncounterReticleTextTag != c_textTagNone) {
+                libNtve_gf_KillModel(gv_s1FirstEncounterReticleActor);
+                TextTagDestroy(gv_s1FirstEncounterReticleTextTag);
+                gv_s1FirstEncounterReticleTextTag = c_textTagNone;
+                UISetButtonFaceHighlighted(PlayerGroupAll(), gf_ArtanisAbility(&quot;ArtanisLightningDash&quot;), false);
+                TransmissionClear(gv_s1FirstEncounterTransmission);
+            }
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="D2AA1AD8">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000116"/>
@@ -14655,40 +14544,12 @@
     </Element>
     <Element Type="Trigger" Id="A2049566">
         <InitOff/>
-        <Event Type="FunctionCall" Id="49A15EE4"/>
         <Condition Type="FunctionCall" Id="3D238757"/>
         <Condition Type="FunctionCall" Id="4EA5EDC1"/>
         <Condition Type="FunctionCall" Id="9524897C"/>
         <Action Type="FunctionCall" Id="50D38533"/>
         <Action Type="FunctionCall" Id="217AEE76"/>
         <Action Type="FunctionCall" Id="37E3C5C5"/>
-        <Action Type="FunctionCall" Id="2C67BAFA"/>
-        <Action Type="FunctionCall" Id="D7E34496"/>
-        <Action Type="FunctionCall" Id="340B53CC"/>
-    </Element>
-    <Element Type="FunctionCall" Id="49A15EE4">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="D00F9D6F"/>
-        <Parameter Type="Param" Id="BDD2EE37"/>
-        <Parameter Type="Param" Id="65B0B49C"/>
-        <Parameter Type="Param" Id="6DD1667B"/>
-        <Parameter Type="Param" Id="4D8CDA34"/>
-    </Element>
-    <Element Type="Param" Id="BDD2EE37">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EE631277"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="Param" Id="65B0B49C">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="BB4C37B6"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000259"/>
-    </Element>
-    <Element Type="Param" Id="6DD1667B">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="ACC52290"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="03977D39"/>
-    </Element>
-    <Element Type="Param" Id="4D8CDA34">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="3F2584C8"/>
-        <Value>ArtanisLightningDash</Value>
-        <ValueType Type="abilcmd"/>
     </Element>
     <Element Type="FunctionCall" Id="3D238757">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
@@ -14795,51 +14656,16 @@
         <ValueType Type="bool"/>
     </Element>
     <Element Type="FunctionCall" Id="37E3C5C5">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="04454841"/>
-        <Parameter Type="Param" Id="34A40B89"/>
-    </Element>
-    <Element Type="Param" Id="34A40B89">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="392026CE"/>
-        <Variable Type="Variable" Id="611DD063"/>
-    </Element>
-    <Element Type="FunctionCall" Id="2C67BAFA">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="0E10EA33"/>
-        <Parameter Type="Param" Id="FB3F1A5A"/>
-    </Element>
-    <Element Type="Param" Id="FB3F1A5A">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="3BDA8A4A"/>
-        <Variable Type="Variable" Id="482D9D6B"/>
-    </Element>
-    <Element Type="FunctionCall" Id="D7E34496">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="5967E3C2"/>
-        <Parameter Type="Param" Id="F35D7624"/>
-        <Parameter Type="Param" Id="D10BA197"/>
-        <Parameter Type="Param" Id="D3A40738"/>
-    </Element>
-    <Element Type="Param" Id="F35D7624">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="029FB01B"/>
-        <FunctionCall Type="FunctionCall" Id="0798AEA9"/>
-    </Element>
-    <Element Type="FunctionCall" Id="0798AEA9">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000192"/>
-    </Element>
-    <Element Type="Param" Id="D10BA197">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="3AEC6B48"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000545"/>
-    </Element>
-    <Element Type="Param" Id="D3A40738">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="9B7439E4"/>
-        <Value>ArtanisLightningDash</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Button"/>
-    </Element>
-    <Element Type="FunctionCall" Id="340B53CC">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="F14A27E9"/>
-        <Parameter Type="Param" Id="1D84AE43"/>
-    </Element>
-    <Element Type="Param" Id="1D84AE43">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="4A02BF9D"/>
-        <Variable Type="Variable" Id="782BB9E0"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            if (gv_s1FirstEncounterReticleTextTag != c_textTagNone) {
+                libNtve_gf_KillModel(gv_s1FirstEncounterReticleActor);
+                TextTagDestroy(gv_s1FirstEncounterReticleTextTag);
+                gv_s1FirstEncounterReticleTextTag = c_textTagNone;
+                UISetButtonFaceHighlighted(PlayerGroupAll(), gf_ArtanisAbility(&quot;ArtanisLightningDash&quot;), false);
+                TransmissionClear(gv_s1FirstEncounterTransmission);
+            }
+        </ScriptCode>
     </Element>
     <Element Type="Trigger" Id="09F6DA42">
         <Condition Type="FunctionCall" Id="79A89304"/>
@@ -16601,6 +16427,15 @@
             ---------
         </Comment>
     </Element>
+    <Element Type="Variable" Id="FB182A92">
+        <VariableType>
+            <Type Value="unit"/>
+        </VariableType>
+        <Value Type="Param" Id="FB182A93"/>
+    </Element>
+    <Element Type="Param" Id="FB182A93">
+        <Preset Type="PresetValue" Library="Ntve" Id="D6EA4D09"/>
+    </Element>
     <Element Type="Variable" Id="FF8DB264">
         <VariableType>
             <Type Value="unit"/>
@@ -17150,6 +16985,7 @@
         <Condition Type="FunctionCall" Id="04AE6ABC"/>
         <Condition Type="FunctionCall" Id="EE1F1DA3"/>
         <Action Type="FunctionCall" Id="B5469004"/>
+        <Action Type="FunctionCall" Id="B32EC104"/>
         <Action Type="FunctionCall" Id="F247C1E0"/>
         <Action Type="FunctionCall" Id="0037E3A4"/>
         <Action Type="FunctionCall" Id="6270F0BB"/>
@@ -17165,8 +17001,6 @@
         <Action Type="FunctionCall" Id="509EA4B2"/>
         <Action Type="FunctionCall" Id="4EB28CD4"/>
         <Action Type="FunctionCall" Id="1DEE52DC"/>
-        <Action Type="Comment" Id="E87A68D0"/>
-        <Action Type="FunctionCall" Id="B32EC104"/>
         <Action Type="Comment" Id="4067C886"/>
         <Action Type="FunctionCall" Id="E8D67610"/>
     </Element>
@@ -17309,6 +17143,12 @@
     <Element Type="Param" Id="EB1ED8B3">
         <ParameterDef Type="ParamDef" Library="Ntve" Id="00000177"/>
         <Preset Type="PresetValue" Library="Ntve" Id="00000545"/>
+    </Element>
+    <Element Type="FunctionCall" Id="B32EC104">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            TriggerEnable(gt_S1AwakenOrangeConstruct02, true);
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="F247C1E0">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000136"/>
@@ -17749,30 +17589,6 @@
         <Value>1</Value>
         <ValueType Type="int"/>
     </Element>
-    <Element Type="Comment" Id="E87A68D0">
-        <Comment>
-            Run the Lightning Dash moment to discover the Orange Construct (if it&apos;s not already awake)
-        </Comment>
-    </Element>
-    <Element Type="FunctionCall" Id="B32EC104">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000116"/>
-        <Parameter Type="Param" Id="C768F4A3"/>
-        <Parameter Type="Param" Id="46F1FDE6"/>
-        <Parameter Type="Param" Id="F079AA17"/>
-    </Element>
-    <Element Type="Param" Id="C768F4A3">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000183"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000065"/>
-    </Element>
-    <Element Type="Param" Id="46F1FDE6">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000184"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000068"/>
-    </Element>
-    <Element Type="Param" Id="F079AA17">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000182"/>
-        <ValueType Type="trigger"/>
-        <ValueElement Type="Trigger" Id="4A0D0C99"/>
-    </Element>
     <Element Type="Comment" Id="4067C886">
         <Comment>
             Check if the Door needs to be opened (only if both Constructs are down)
@@ -17798,11 +17614,12 @@
         <ValueElement Type="Trigger" Id="5634AFF2"/>
     </Element>
     <Element Type="Trigger" Id="4AF8A0D3">
+        <InitOff/>
         <Event Type="FunctionCall" Id="3B00CD05"/>
         <Condition Type="FunctionCall" Id="2E9856BF"/>
         <Condition Type="FunctionCall" Id="936D7B86"/>
         <Condition Type="FunctionCall" Id="ABA7B0DE"/>
-        <Condition Type="FunctionCall" Id="28C716B4"/>
+        <Action Type="FunctionCall" Id="28C716B4"/>
         <Action Type="FunctionCall" Id="9FE5BE11"/>
         <Action Type="FunctionCall" Id="BF6B8139"/>
         <Action Type="FunctionCall" Id="DF3F6854"/>
@@ -17829,7 +17646,7 @@
     </Element>
     <Element Type="Param" Id="D6175161">
         <ParameterDef Type="ParamDef" Library="Ntve" Id="4AB413B8"/>
-        <Value>0.5</Value>
+        <Value>0.125</Value>
         <ValueType Type="fixed"/>
     </Element>
     <Element Type="Param" Id="996CDB11">
@@ -17911,37 +17728,28 @@
         <ValueType Type="bool"/>
     </Element>
     <Element Type="FunctionCall" Id="28C716B4">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
-        <Parameter Type="Param" Id="19CBB582"/>
-        <Parameter Type="Param" Id="F3EF1EDC"/>
-        <Parameter Type="Param" Id="CC855857"/>
-    </Element>
-    <Element Type="Param" Id="19CBB582">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="ABB380C4"/>
-        <FunctionCall Type="FunctionCall" Id="4C425A4C"/>
-    </Element>
-    <Element Type="FunctionCall" Id="4C425A4C">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="22E8E351"/>
-        <Parameter Type="Param" Id="52C7E5BE"/>
-        <Parameter Type="Param" Id="7F461B21"/>
-    </Element>
-    <Element Type="Param" Id="52C7E5BE">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="54D03063"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="Param" Id="7F461B21">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="9EB21B31"/>
-        <ValueType Type="region"/>
-        <ValueId Id="37"/>
-    </Element>
-    <Element Type="Param" Id="F3EF1EDC">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="51567265"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="1E7A4625"/>
-    </Element>
-    <Element Type="Param" Id="CC855857">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
-        <Value>true</Value>
-        <ValueType Type="bool"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            if (!VisIsVisibleForPlayer(gv_pLAYER_01_USER, PointFromId(1872766818))) {
+                if (gv_s1ChasmBeacon != null &amp;&amp; !libNtve_gf_UnitIsHidden(gv_s1ChasmBeacon)) {
+                    libNtve_gf_ShowHideUnit(gv_s1ChasmBeacon, false);
+                }
+                return false;
+            }
+            if (gv_s1ChasmBeacon == null) {
+                UnitCreate(1, &quot;Beacon_Protoss&quot;, c_unitCreateIgnorePlacement, 0, PointFromId(1872766818), 0.0);
+                gv_s1ChasmBeacon = UnitLastCreated();
+                libVCMI_gf_SetUnitInfoTextCampaign(gv_s1ChasmBeacon, StringExternal(&quot;Param/Value/A701222B&quot;), StringExternal(&quot;Param/Value/A226E50B&quot;), null);
+                MinimapPing(PlayerGroupSingle(gv_pLAYER_01_USER), PointFromId(1872766818), 5.0, Color(0.00, 100.00, 0.00));
+                return false;
+            }
+            if (libNtve_gf_UnitIsHidden(gv_s1ChasmBeacon)) {
+                libNtve_gf_ShowHideUnit(gv_s1ChasmBeacon, true);
+            }
+            if (!UnitIsAlive(gv_aRTANIS) || DistanceBetweenPoints(UnitGetPosition(gv_aRTANIS), PointFromId(1872766818)) &gt; 1.875) {
+                return false;
+            }
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="9FE5BE11">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000111"/>
@@ -17960,18 +17768,10 @@
         <Preset Type="PresetValue" Library="Ntve" Id="00000545"/>
     </Element>
     <Element Type="FunctionCall" Id="BF6B8139">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000111"/>
-        <Parameter Type="Param" Id="FE9191BE"/>
-        <Parameter Type="Param" Id="344512A4"/>
-    </Element>
-    <Element Type="Param" Id="FE9191BE">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000176"/>
-        <ValueType Type="trigger"/>
-        <ValueElement Type="Trigger" Id="4A0D0C99"/>
-    </Element>
-    <Element Type="Param" Id="344512A4">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000177"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000545"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            UnitKill(gv_s1ChasmBeacon);
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="DF3F6854">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="685AF92D"/>
@@ -19634,7 +19434,7 @@
         </Comment>
     </Element>
     <Element Type="Trigger" Id="74DB8B32">
-        <Event Type="FunctionCall" Id="007E22C9"/>
+        <Condition Type="FunctionCall" Id="968FEEDF"/>
         <Condition Type="FunctionCall" Id="81312A4F"/>
         <Condition Type="FunctionCall" Id="831A5ADC"/>
         <Condition Type="FunctionCall" Id="60FB416B"/>
@@ -19650,24 +19450,27 @@
         <Action Type="FunctionCall" Id="3DDCC5DA"/>
         <Action Type="FunctionCall" Id="197A0C10"/>
     </Element>
-    <Element Type="FunctionCall" Id="007E22C9">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000041"/>
-        <Parameter Type="Param" Id="43531B4C"/>
-        <Parameter Type="Param" Id="9752942B"/>
-        <Parameter Type="Param" Id="EADBDD57"/>
+    <Element Type="FunctionCall" Id="968FEEDF">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
+        <Parameter Type="Param" Id="82E5C7E0"/>
+        <Parameter Type="Param" Id="665CA6EF"/>
+        <Parameter Type="Param" Id="B66A37AE"/>
     </Element>
-    <Element Type="Param" Id="43531B4C">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000325"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
+    <Element Type="Param" Id="82E5C7E0">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="ABB380C4"/>
+        <CustomType Type="bool"/>
+        <ScriptCode>
+            (gv_currentStage == 1 &amp;&amp; EventUnit() == gv_aRTANIS)
+        </ScriptCode>
     </Element>
-    <Element Type="Param" Id="9752942B">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000326"/>
-        <ValueType Type="region"/>
-        <ValueId Id="70"/>
+    <Element Type="Param" Id="665CA6EF">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="51567265"/>
+        <Preset Type="PresetValue" Library="Ntve" Id="1E7A4625"/>
     </Element>
-    <Element Type="Param" Id="EADBDD57">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000327"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000145"/>
+    <Element Type="Param" Id="B66A37AE">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
+        <Value>true</Value>
+        <ValueType Type="bool"/>
     </Element>
     <Element Type="FunctionCall" Id="81312A4F">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
@@ -37781,7 +37584,7 @@
     </Element>
     <Element Type="Trigger" Id="B99C0948">
         <InitOff/>
-        <Event Type="FunctionCall" Id="643ED33B"/>
+        <Condition Type="FunctionCall" Id="2EC8F881"/>
         <Condition Type="FunctionCall" Id="63D00F43"/>
         <Condition Type="FunctionCall" Id="B281DD66"/>
         <Condition Type="FunctionCall" Id="F78AEFB7"/>
@@ -37794,24 +37597,27 @@
         <Action Type="FunctionCall" Id="719E16F0"/>
         <Action Type="FunctionCall" Id="44051065"/>
     </Element>
-    <Element Type="FunctionCall" Id="643ED33B">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000041"/>
-        <Parameter Type="Param" Id="AE5F24E6"/>
-        <Parameter Type="Param" Id="D8881C8E"/>
-        <Parameter Type="Param" Id="178FD768"/>
+    <Element Type="FunctionCall" Id="2EC8F881">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
+        <Parameter Type="Param" Id="5E460B13"/>
+        <Parameter Type="Param" Id="0098AD5F"/>
+        <Parameter Type="Param" Id="B48305ED"/>
     </Element>
-    <Element Type="Param" Id="AE5F24E6">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000325"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
+    <Element Type="Param" Id="5E460B13">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="ABB380C4"/>
+        <CustomType Type="bool"/>
+        <ScriptCode>
+            (gv_currentStage == 2 &amp;&amp; EventUnit() == gv_aRTANIS)
+        </ScriptCode>
     </Element>
-    <Element Type="Param" Id="D8881C8E">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000326"/>
-        <ValueType Type="region"/>
-        <ValueId Id="137"/>
+    <Element Type="Param" Id="0098AD5F">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="51567265"/>
+        <Preset Type="PresetValue" Library="Ntve" Id="1E7A4625"/>
     </Element>
-    <Element Type="Param" Id="178FD768">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000327"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000145"/>
+    <Element Type="Param" Id="B48305ED">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
+        <Value>true</Value>
+        <ValueType Type="bool"/>
     </Element>
     <Element Type="FunctionCall" Id="63D00F43">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
@@ -49245,7 +49051,7 @@
     </Element>
     <Element Type="Trigger" Id="2D66B869">
         <InitOff/>
-        <Event Type="FunctionCall" Id="6900530C"/>
+        <Condition Type="FunctionCall" Id="443A0078"/>
         <Condition Type="FunctionCall" Id="E60F18D5"/>
         <Condition Type="FunctionCall" Id="15F2E8BA"/>
         <Condition Type="FunctionCall" Id="20E13DBD"/>
@@ -49258,24 +49064,27 @@
         <Action Type="FunctionCall" Id="70C58C51"/>
         <Action Type="FunctionCall" Id="4D6F5E0B"/>
     </Element>
-    <Element Type="FunctionCall" Id="6900530C">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000041"/>
-        <Parameter Type="Param" Id="338D2679"/>
-        <Parameter Type="Param" Id="294ACC1D"/>
-        <Parameter Type="Param" Id="8F72616B"/>
+    <Element Type="FunctionCall" Id="443A0078">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
+        <Parameter Type="Param" Id="786F594C"/>
+        <Parameter Type="Param" Id="6224B482"/>
+        <Parameter Type="Param" Id="29011EA5"/>
     </Element>
-    <Element Type="Param" Id="338D2679">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000325"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
+    <Element Type="Param" Id="786F594C">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="ABB380C4"/>
+        <CustomType Type="bool"/>
+        <ScriptCode>
+            (gv_currentStage == 3 &amp;&amp; EventUnit() == gv_aRTANIS)
+        </ScriptCode>
     </Element>
-    <Element Type="Param" Id="294ACC1D">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000326"/>
-        <ValueType Type="region"/>
-        <ValueId Id="39"/>
+    <Element Type="Param" Id="6224B482">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="51567265"/>
+        <Preset Type="PresetValue" Library="Ntve" Id="1E7A4625"/>
     </Element>
-    <Element Type="Param" Id="8F72616B">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000327"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000145"/>
+    <Element Type="Param" Id="29011EA5">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
+        <Value>true</Value>
+        <ValueType Type="bool"/>
     </Element>
     <Element Type="FunctionCall" Id="E60F18D5">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
@@ -49496,6 +49305,11 @@
         <Item Type="Variable" Id="80CAA1AE"/>
         <Item Type="Variable" Id="9403257F"/>
         <Item Type="Variable" Id="9EF87789"/>
+        <Item Type="FunctionDef" Id="459929F1"/>
+        <Item Type="FunctionDef" Id="4A6CE284"/>
+        <Item Type="FunctionDef" Id="30191716"/>
+        <Item Type="FunctionDef" Id="D4F1A008"/>
+        <Item Type="FunctionDef" Id="C38ACE8C"/>
         <Item Type="FunctionDef" Id="DB44025D"/>
         <Item Type="Trigger" Id="44CC4ED5"/>
         <Item Type="Trigger" Id="7375E731"/>
@@ -49542,6 +49356,115 @@
     <Element Type="Param" Id="9ADB9FC1">
         <Preset Type="PresetValue" Library="Ntve" Id="4793D9F3"/>
     </Element>
+    <Element Type="FunctionDef" Id="459929F1">
+        <FlagAction/>
+        <FunctionCall Type="FunctionCall" Id="47A6174C"/>
+    </Element>
+    <Element Type="FunctionCall" Id="47A6174C">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            if (UnitGetType(gv_aRTANIS) == &quot;AP_ArtanisHero&quot;) {
+                UnitBehaviorRemove(gv_aRTANIS, &quot;AP_ArtanisResurgenceDisable&quot;, 1);
+                UnitBehaviorRemove(gv_aRTANIS, &quot;AP_ArtanisResurgenceInvulnerable&quot;, 1);
+                UnitBehaviorRemove(gv_aRTANIS, &quot;AP_ArtanisResurgenceStun&quot;, 1);
+            }
+            else {
+                UnitBehaviorRemove(gv_aRTANIS, &quot;ArtanisResurgenceDisable&quot;, 1);
+                UnitBehaviorRemove(gv_aRTANIS, &quot;ArtanisResurgenceInvulnerable&quot;, 1);
+                UnitBehaviorRemove(gv_aRTANIS, &quot;ArtanisResurgenceRegen&quot;, 1);
+                UnitBehaviorRemove(gv_aRTANIS, &quot;ArtanisResurgenceStun&quot;, 1);
+            }
+        </ScriptCode>
+    </Element>
+    <Element Type="FunctionDef" Id="4A6CE284">
+        <FlagCall/>
+        <ReturnType>
+            <Type Value="string"/>
+        </ReturnType>
+        <Parameter Type="ParamDef" Id="97818EC6"/>
+        <FunctionCall Type="FunctionCall" Id="6607D69D"/>
+    </Element>
+    <Element Type="ParamDef" Id="97818EC6">
+        <ParameterType>
+            <Type Value="string"/>
+        </ParameterType>
+    </Element>
+    <Element Type="FunctionCall" Id="6607D69D">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            if (UnitGetType(gv_aRTANIS) == &quot;AP_ArtanisHero&quot;) {
+                return &quot;AP_&quot; + lp_ability;
+            }
+            return lp_ability;
+        </ScriptCode>
+    </Element>
+    <Element Type="FunctionDef" Id="30191716">
+        <FlagCall/>
+        <ReturnType>
+            <Type Value="bool"/>
+        </ReturnType>
+        <Parameter Type="ParamDef" Id="983449CD"/>
+        <FunctionCall Type="FunctionCall" Id="F68858EB"/>
+    </Element>
+    <Element Type="ParamDef" Id="983449CD">
+        <ParameterType>
+            <Type Value="string"/>
+        </ParameterType>
+    </Element>
+    <Element Type="FunctionCall" Id="F68858EB">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            return UnitGetType(gv_aRTANIS) != &quot;AP_ArtanisHero&quot; || TechTreeUpgradeCount(gv_pLAYER_01_USER, &quot;AP_&quot; + lp_ability, c_techCountCompleteOnly) &gt; 0;
+        </ScriptCode>
+    </Element>
+    <Element Type="FunctionDef" Id="D4F1A008">
+        <FlagAction/>
+        <FunctionCall Type="FunctionCall" Id="D4F1A009"/>
+    </Element>
+    <Element Type="FunctionCall" Id="D4F1A009">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            bool apArtanis = UnitGetType(gv_aRTANIS) == &quot;AP_ArtanisHero&quot;;
+            bool hasChanges = false;
+            text changes = StringToText(&quot;&quot;);
+            if (apArtanis &amp;&amp; gf_ArtanisAbilityUnlocked(&quot;ArtanisAstralWind&quot;)) {
+                changes = changes + StringExternal(&quot;Tip/Description/AP_InfiniteCycleAstralWind&quot;);
+                hasChanges = true;
+            }
+            if (TechTreeUpgradeCount(gv_pLAYER_01_USER, &quot;AP_K5Mend&quot;, c_techCountCompleteOnly) &gt; 0) {
+                changes = changes + StringExternal(&quot;Tip/Description/AP_InfiniteCycleMend&quot;);
+                hasChanges = true;
+            }
+            if (apArtanis &amp;&amp; UnitHasBehavior(gv_aRTANIS, &quot;AP_ArtanisShadowWalk&quot;)) {
+                changes = changes + StringExternal(&quot;Tip/Description/AP_ArtanisShadowWalk&quot;);
+                if (gf_ArtanisAbilityUnlocked(&quot;ArtanisResurgence&quot;)) {
+                    changes = changes + StringExternal(&quot;Tip/Description/AP_ArtanisResurgence&quot;);
+                }
+                hasChanges = true;
+            }
+            if (hasChanges) {
+                HelpPanelAddTip(PlayerGroupSingle(gv_pLAYER_01_USER), libNtve_gf_FormatTipTitle(StringExternal(&quot;Tip/Name/AP_ArchipelagoChanges&quot;), libNtve_ge_TipType_MissionStrategy), changes, StringExternal(&quot;Tip/Name/AP_ArchipelagoChanges&quot;), &quot;AP\\Assets\\Textures\\AP_icon.dds&quot;);
+            }
+        </ScriptCode>
+    </Element>
+    <Element Type="FunctionDef" Id="C38ACE8C">
+        <FlagAction/>
+        <FunctionCall Type="FunctionCall" Id="ACB00147"/>
+    </Element>
+    <Element Type="FunctionCall" Id="ACB00147">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            TriggerAddEventUnitDied(gt_DefeatPrimaryObjectiveFailed, UnitRefFromUnit(gv_aRTANIS));
+            TriggerAddEventUnitDied(gt_DefeatPrimaryObjectiveFailed, UnitRefFromUnit(gv_kERRIGAN));
+            TriggerAddEventUnitAbility(gt_S1LightningDashUsed, UnitRefFromUnit(gv_aRTANIS), AbilityCommand(&quot;ArtanisLightningDash&quot;, 0), c_unitAbilStageExecute, false);
+            TriggerAddEventUnitAbility(gt_S1LightningDashUsed, UnitRefFromUnit(gv_aRTANIS), AbilityCommand(&quot;AP_ArtanisLightningDash&quot;, 0), c_unitAbilStageExecute, false);
+            TriggerAddEventUnitRegion(gt_S1HallReached, UnitRefFromUnit(gv_aRTANIS), RegionFromId(70), true);
+            TriggerAddEventUnitRegion(gt_S2HallBeaconReached, UnitRefFromUnit(gv_aRTANIS), RegionFromId(137), true);
+            TriggerAddEventUnitRegion(gt_S3HallReached, UnitRefFromUnit(gv_aRTANIS), RegionFromId(39), true);
+            TriggerAddEventUnitProperty(gt_TeachAstralWindQ, UnitRefFromUnit(gv_kERRIGAN), c_unitPropLife);
+            TriggerAddEventUnitProperty(gt_TeachAstralWindQ, UnitRefFromUnit(gv_aRTANIS), c_unitPropShields);
+        </ScriptCode>
+    </Element>
     <Element Type="FunctionDef" Id="DB44025D">
         <FlagAction/>
         <FlagCreateThread/>
@@ -49556,27 +49479,13 @@
         </ParameterType>
     </Element>
     <Element Type="FunctionCall" Id="5BF5B5AF">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="5967E3C2"/>
-        <Parameter Type="Param" Id="A5B9F26E"/>
-        <Parameter Type="Param" Id="EDA639A9"/>
-        <Parameter Type="Param" Id="E16C5C86"/>
-    </Element>
-    <Element Type="Param" Id="A5B9F26E">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="029FB01B"/>
-        <FunctionCall Type="FunctionCall" Id="D222E180"/>
-    </Element>
-    <Element Type="FunctionCall" Id="D222E180">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000192"/>
-    </Element>
-    <Element Type="Param" Id="EDA639A9">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="3AEC6B48"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000538"/>
-    </Element>
-    <Element Type="Param" Id="E16C5C86">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="9B7439E4"/>
-        <Value>ArtanisAstralWind</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Button"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            if (!gf_ArtanisAbilityUnlocked(&quot;ArtanisAstralWind&quot;)) {
+                return true;
+            }
+            UISetButtonFaceHighlighted(PlayerGroupAll(), gf_ArtanisAbility(&quot;ArtanisAstralWind&quot;), true);
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="1313B133">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="E89F1335"/>
@@ -49648,27 +49557,10 @@
         <ValueType Type="int"/>
     </Element>
     <Element Type="FunctionCall" Id="773CA0F2">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="5967E3C2"/>
-        <Parameter Type="Param" Id="F153277A"/>
-        <Parameter Type="Param" Id="9E6BDF03"/>
-        <Parameter Type="Param" Id="823F0540"/>
-    </Element>
-    <Element Type="Param" Id="F153277A">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="029FB01B"/>
-        <FunctionCall Type="FunctionCall" Id="5AF3721D"/>
-    </Element>
-    <Element Type="FunctionCall" Id="5AF3721D">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000192"/>
-    </Element>
-    <Element Type="Param" Id="9E6BDF03">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="3AEC6B48"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000545"/>
-    </Element>
-    <Element Type="Param" Id="823F0540">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="9B7439E4"/>
-        <Value>ArtanisAstralWind</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Button"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            UISetButtonFaceHighlighted(PlayerGroupAll(), gf_ArtanisAbility(&quot;ArtanisAstralWind&quot;), false);
+        </ScriptCode>
     </Element>
     <Element Type="Trigger" Id="44CC4ED5">
         <Action Type="Comment" Id="9A4ADB0E"/>
@@ -49684,18 +49576,15 @@
         </Comment>
     </Element>
     <Element Type="FunctionCall" Id="D9B5402D">
-        <FunctionDef Type="FunctionDef" Library="VCUI" Id="5D607A3A"/>
-        <Parameter Type="Param" Id="87601E4B"/>
-        <Parameter Type="Param" Id="65E368A7"/>
-    </Element>
-    <Element Type="Param" Id="87601E4B">
-        <ParameterDef Type="ParamDef" Library="VCUI" Id="7C2BC0F4"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="65E368A7">
-        <ParameterDef Type="ParamDef" Library="VCUI" Id="17669F33"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            if (UnitGetType(gv_aRTANIS) == &quot;AP_ArtanisHero&quot;) {
+                lib15EF4C78_gf_SetHeroPanelUnit(1, gv_aRTANIS, gv_pLAYER_01_USER);
+            }
+            else {
+                libVCUI_gf_SetHeroPanelUnit(1, gv_aRTANIS);
+            }
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="86ECF7EE">
         <Disabled/>
@@ -49774,31 +49663,11 @@
         <Preset Type="PresetValue" Library="Ntve" Id="00000120"/>
     </Element>
     <Element Type="Trigger" Id="7375E731">
-        <Event Type="FunctionCall" Id="21D0A247"/>
         <Condition Type="FunctionCall" Id="C2D4FC8D"/>
         <Action Type="FunctionCall" Id="4BB6B6B9"/>
         <Action Type="FunctionCall" Id="19073A80"/>
         <Action Type="FunctionCall" Id="02CAD0A0"/>
         <Action Type="FunctionCall" Id="BD6320B0"/>
-    </Element>
-    <Element Type="FunctionCall" Id="21D0A247">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000041"/>
-        <Parameter Type="Param" Id="A193C0F9"/>
-        <Parameter Type="Param" Id="2820E6A8"/>
-        <Parameter Type="Param" Id="693CF28D"/>
-    </Element>
-    <Element Type="Param" Id="A193C0F9">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000325"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="Param" Id="2820E6A8">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000326"/>
-        <ValueType Type="region"/>
-        <ValueId Id="37"/>
-    </Element>
-    <Element Type="Param" Id="693CF28D">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000327"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000145"/>
     </Element>
     <Element Type="FunctionCall" Id="C2D4FC8D">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
@@ -50149,7 +50018,10 @@
     </Element>
     <Element Type="Param" Id="D558E0F4">
         <ParameterDef Type="ParamDef" Library="Ntve" Id="ABB380C4"/>
-        <Variable Type="Variable" Id="9403257F"/>
+        <CustomType Type="bool"/>
+        <ScriptCode>
+            (gv_initialLightningDashUsed || !gf_ArtanisAbilityUnlocked(&quot;ArtanisLightningDash&quot;))
+        </ScriptCode>
     </Element>
     <Element Type="Param" Id="AFE99022">
         <ParameterDef Type="ParamDef" Library="Ntve" Id="51567265"/>
@@ -50430,26 +50302,10 @@
         <ValueId Id="422"/>
     </Element>
     <Element Type="FunctionCall" Id="825D8BBD">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="EA56A214"/>
-        <Parameter Type="Param" Id="824007B8"/>
-        <Parameter Type="Param" Id="370C2B08"/>
-        <Parameter Type="Param" Id="D6ACC439"/>
-    </Element>
-    <Element Type="Param" Id="824007B8">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="21989AFA"/>
-        <FunctionCall Type="FunctionCall" Id="70304DBE"/>
-    </Element>
-    <Element Type="FunctionCall" Id="70304DBE">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000192"/>
-    </Element>
-    <Element Type="Param" Id="370C2B08">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="C4C46B6A"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000538"/>
-    </Element>
-    <Element Type="Param" Id="D6ACC439">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="6E9906B3"/>
-        <Value>ArtanisLightningDash</Value>
-        <ValueType Type="abilcmd"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            UISetButtonHighlighted(PlayerGroupAll(), AbilityCommand(gf_ArtanisAbility(&quot;ArtanisLightningDash&quot;), 0), true);
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="51B0D8D0">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="E89F1335"/>
@@ -50513,26 +50369,10 @@
         <ValueType Type="int"/>
     </Element>
     <Element Type="FunctionCall" Id="3B47FB92">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="EA56A214"/>
-        <Parameter Type="Param" Id="DFB03B2B"/>
-        <Parameter Type="Param" Id="65C905CF"/>
-        <Parameter Type="Param" Id="1B512029"/>
-    </Element>
-    <Element Type="Param" Id="DFB03B2B">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="21989AFA"/>
-        <FunctionCall Type="FunctionCall" Id="825FF245"/>
-    </Element>
-    <Element Type="FunctionCall" Id="825FF245">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000192"/>
-    </Element>
-    <Element Type="Param" Id="65C905CF">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="C4C46B6A"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000545"/>
-    </Element>
-    <Element Type="Param" Id="1B512029">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="6E9906B3"/>
-        <Value>ArtanisLightningDash</Value>
-        <ValueType Type="abilcmd"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            UISetButtonHighlighted(PlayerGroupAll(), AbilityCommand(gf_ArtanisAbility(&quot;ArtanisLightningDash&quot;), 0), false);
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="4BF2E0E6">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="04454841"/>
@@ -50557,36 +50397,9 @@
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000477"/>
     </Element>
     <Element Type="Trigger" Id="3120084D">
-        <Event Type="FunctionCall" Id="F6506DE3"/>
-        <Event Type="FunctionCall" Id="9E29A774"/>
         <Condition Type="FunctionCall" Id="A6AFFC54"/>
+        <Action Type="FunctionCall" Id="F4C24919"/>
         <Action Type="FunctionCall" Id="2A482A63"/>
-    </Element>
-    <Element Type="FunctionCall" Id="F6506DE3">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="1DE1CB2A"/>
-        <Parameter Type="Param" Id="E071BD4F"/>
-        <Parameter Type="Param" Id="C8BE4C8D"/>
-    </Element>
-    <Element Type="Param" Id="E071BD4F">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="CF01C5C3"/>
-        <Variable Type="Variable" Id="AFA46C0A"/>
-    </Element>
-    <Element Type="Param" Id="C8BE4C8D">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="DBE4165B"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000029"/>
-    </Element>
-    <Element Type="FunctionCall" Id="9E29A774">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="1DE1CB2A"/>
-        <Parameter Type="Param" Id="81845C7F"/>
-        <Parameter Type="Param" Id="5F6602DB"/>
-    </Element>
-    <Element Type="Param" Id="81845C7F">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="CF01C5C3"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="Param" Id="5F6602DB">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="DBE4165B"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000033"/>
     </Element>
     <Element Type="FunctionCall" Id="A6AFFC54">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
@@ -50617,6 +50430,14 @@
         <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
         <Value>true</Value>
         <ValueType Type="bool"/>
+    </Element>
+    <Element Type="FunctionCall" Id="F4C24919">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            if (!gf_ArtanisAbilityUnlocked(&quot;ArtanisAstralWind&quot;)) {
+                return true;
+            }
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="2A482A63">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000137"/>
@@ -50936,26 +50757,10 @@
         <Action Type="FunctionCall" Id="80098032"/>
     </Element>
     <Element Type="FunctionCall" Id="9DA2A1E9">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="EA56A214"/>
-        <Parameter Type="Param" Id="A1835FDB"/>
-        <Parameter Type="Param" Id="475C1081"/>
-        <Parameter Type="Param" Id="13535AC6"/>
-    </Element>
-    <Element Type="Param" Id="A1835FDB">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="21989AFA"/>
-        <FunctionCall Type="FunctionCall" Id="90FD68B7"/>
-    </Element>
-    <Element Type="FunctionCall" Id="90FD68B7">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000192"/>
-    </Element>
-    <Element Type="Param" Id="475C1081">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="C4C46B6A"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000538"/>
-    </Element>
-    <Element Type="Param" Id="13535AC6">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="6E9906B3"/>
-        <Value>ArtanisAstralWind</Value>
-        <ValueType Type="abilcmd"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            UISetButtonHighlighted(PlayerGroupAll(), AbilityCommand(gf_ArtanisAbility(&quot;ArtanisAstralWind&quot;), 0), true);
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="E1B25099">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="E89F1335"/>
@@ -51089,26 +50894,10 @@
         <ValueType Type="fixed"/>
     </Element>
     <Element Type="FunctionCall" Id="80098032">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="EA56A214"/>
-        <Parameter Type="Param" Id="6D2C4188"/>
-        <Parameter Type="Param" Id="0611842A"/>
-        <Parameter Type="Param" Id="2EC39300"/>
-    </Element>
-    <Element Type="Param" Id="6D2C4188">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="21989AFA"/>
-        <FunctionCall Type="FunctionCall" Id="F6A45516"/>
-    </Element>
-    <Element Type="FunctionCall" Id="F6A45516">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000192"/>
-    </Element>
-    <Element Type="Param" Id="0611842A">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="C4C46B6A"/>
-        <Preset Type="PresetValue" Library="Ntve" Id="00000545"/>
-    </Element>
-    <Element Type="Param" Id="2EC39300">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="6E9906B3"/>
-        <Value>ArtanisAstralWind</Value>
-        <ValueType Type="abilcmd"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            UISetButtonHighlighted(PlayerGroupAll(), AbilityCommand(gf_ArtanisAbility(&quot;ArtanisAstralWind&quot;), 0), false);
+        </ScriptCode>
     </Element>
     <Element Type="Category" Id="C869D49A">
         <Item Type="Variable" Id="7E4C902E"/>
@@ -53777,9 +53566,10 @@
         <Item Type="Trigger" Id="7FC8D32C"/>
     </Element>
     <Element Type="Trigger" Id="A832AC50">
-        <Event Type="FunctionCall" Id="51AC5CE2"/>
-        <Event Type="FunctionCall" Id="DE759B9F"/>
+        <Variable Type="Variable" Id="A7047835"/>
+        <Condition Type="FunctionCall" Id="E0AD618D"/>
         <Condition Type="FunctionCall" Id="C62748D7"/>
+        <Action Type="FunctionCall" Id="F9DE031C"/>
         <Action Type="FunctionCall" Id="EF7FC8E4"/>
         <Action Type="FunctionCall" Id="79940DEE"/>
         <Action Type="Comment" Id="B55D97B5"/>
@@ -53792,21 +53582,39 @@
         <Action Type="FunctionCall" Id="1062D318"/>
         <Action Type="FunctionCall" Id="8AF527FC"/>
     </Element>
-    <Element Type="FunctionCall" Id="51AC5CE2">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000090"/>
-        <Parameter Type="Param" Id="400F75F5"/>
+    <Element Type="Variable" Id="A7047835">
+        <VariableType>
+            <Type Value="unit"/>
+        </VariableType>
+        <Value Type="Param" Id="262DE772"/>
     </Element>
-    <Element Type="Param" Id="400F75F5">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000159"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
+    <Element Type="Param" Id="262DE772">
+        <FunctionCall Type="FunctionCall" Id="74E04BCC"/>
     </Element>
-    <Element Type="FunctionCall" Id="DE759B9F">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000090"/>
-        <Parameter Type="Param" Id="76E0F5A4"/>
+    <Element Type="FunctionCall" Id="74E04BCC">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000092"/>
     </Element>
-    <Element Type="Param" Id="76E0F5A4">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="00000159"/>
-        <Variable Type="Variable" Id="AFA46C0A"/>
+    <Element Type="FunctionCall" Id="E0AD618D">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
+        <Parameter Type="Param" Id="7FB3E9C5"/>
+        <Parameter Type="Param" Id="AAFAEF8D"/>
+        <Parameter Type="Param" Id="D472F203"/>
+    </Element>
+    <Element Type="Param" Id="7FB3E9C5">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="ABB380C4"/>
+        <CustomType Type="bool"/>
+        <ScriptCode>
+            (lv_deadHero != null &amp;&amp; (lv_deadHero == gv_aRTANIS || lv_deadHero == gv_kERRIGAN))
+        </ScriptCode>
+    </Element>
+    <Element Type="Param" Id="AAFAEF8D">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="51567265"/>
+        <Preset Type="PresetValue" Library="Ntve" Id="1E7A4625"/>
+    </Element>
+    <Element Type="Param" Id="D472F203">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
+        <Value>true</Value>
+        <ValueType Type="bool"/>
     </Element>
     <Element Type="FunctionCall" Id="C62748D7">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
@@ -53829,6 +53637,15 @@
         <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
         <Value>false</Value>
         <ValueType Type="bool"/>
+    </Element>
+    <Element Type="FunctionCall" Id="F9DE031C">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            // The map script also guards forced executions that skip trigger conditions.
+            if (!testConds &amp;&amp; (lv_deadHero == null || (lv_deadHero != gv_aRTANIS &amp;&amp; lv_deadHero != gv_kERRIGAN))) {
+                return false;
+            }
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="EF7FC8E4">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000111"/>
@@ -53982,10 +53799,7 @@
     </Element>
     <Element Type="Param" Id="9120C6CF">
         <ParameterDef Type="ParamDef" Library="Ntve" Id="ABB380C4"/>
-        <FunctionCall Type="FunctionCall" Id="74E04BCC"/>
-    </Element>
-    <Element Type="FunctionCall" Id="74E04BCC">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000092"/>
+        <Variable Type="Variable" Id="A7047835"/>
     </Element>
     <Element Type="Param" Id="966502B6">
         <ParameterDef Type="ParamDef" Library="Ntve" Id="51567265"/>
@@ -60953,6 +60767,7 @@
     </Element>
     <Element Type="Trigger" Id="C2A66D29">
         <Event Type="FunctionCall" Id="24421A2D"/>
+        <Event Type="FunctionCall" Id="EAE40D35"/>
         <Condition Type="FunctionCall" Id="2843BB44"/>
         <Condition Type="FunctionCall" Id="B2E1ADD6"/>
         <Action Type="FunctionCall" Id="AC606712"/>
@@ -60981,6 +60796,31 @@
     <Element Type="Param" Id="53029408">
         <ParameterDef Type="ParamDef" Library="Ntve" Id="3F9C41F8"/>
         <Value>ArtanisLightningDashDamage</Value>
+        <ValueType Type="gamelink"/>
+        <ValueGameType Type="Effect"/>
+    </Element>
+    <Element Type="FunctionCall" Id="EAE40D35">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="5C010D48"/>
+        <Parameter Type="Param" Id="EF5C07F7"/>
+        <Parameter Type="Param" Id="34142FE8"/>
+        <Parameter Type="Param" Id="2EB83A44"/>
+        <Parameter Type="Param" Id="42057C48"/>
+    </Element>
+    <Element Type="Param" Id="EF5C07F7">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="4421C93A"/>
+        <Preset Type="PresetValue" Library="Ntve" Id="C84C7A78"/>
+    </Element>
+    <Element Type="Param" Id="34142FE8">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="1B5BFFA8"/>
+        <Preset Type="PresetValue" Library="Ntve" Id="9F9C00A9"/>
+    </Element>
+    <Element Type="Param" Id="2EB83A44">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="68EEADB6"/>
+        <Preset Type="PresetValue" Library="Ntve" Id="D33DD35C"/>
+    </Element>
+    <Element Type="Param" Id="42057C48">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="3F9C41F8"/>
+        <Value>AP_ArtanisLightningDashDamage</Value>
         <ValueType Type="gamelink"/>
         <ValueGameType Type="Effect"/>
     </Element>
@@ -61109,6 +60949,7 @@
     </Element>
     <Element Type="Trigger" Id="EAA46DC2">
         <Event Type="FunctionCall" Id="65468574"/>
+        <Event Type="FunctionCall" Id="78DB0A40"/>
         <Condition Type="FunctionCall" Id="C94500DB"/>
         <Condition Type="FunctionCall" Id="3277BB85"/>
         <Action Type="FunctionCall" Id="1E69D3B5"/>
@@ -61125,6 +60966,21 @@
     <Element Type="Param" Id="76F46B04">
         <ParameterDef Type="ParamDef" Library="Ntve" Id="6FB1C942"/>
         <Value>ArtanisResurgenceSet</Value>
+        <ValueType Type="gamelink"/>
+        <ValueGameType Type="Effect"/>
+    </Element>
+    <Element Type="FunctionCall" Id="78DB0A40">
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="9FFA06A7"/>
+        <Parameter Type="Param" Id="BDBA6BA0"/>
+        <Parameter Type="Param" Id="4727D29F"/>
+    </Element>
+    <Element Type="Param" Id="BDBA6BA0">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="44A8E2B6"/>
+        <Variable Type="Variable" Id="CB61C69D"/>
+    </Element>
+    <Element Type="Param" Id="4727D29F">
+        <ParameterDef Type="ParamDef" Library="Ntve" Id="6FB1C942"/>
+        <Value>AP_ArtanisResurgenceSet</Value>
         <ValueType Type="gamelink"/>
         <ValueGameType Type="Effect"/>
     </Element>
@@ -66123,9 +65979,6 @@
         <Action Type="FunctionCall" Id="EBCF7167"/>
         <Action Type="FunctionCall" Id="848ECB29"/>
         <Action Type="FunctionCall" Id="6D9E0F6A"/>
-        <Action Type="FunctionCall" Id="E0D03D5B"/>
-        <Action Type="FunctionCall" Id="0CE48AC7"/>
-        <Action Type="FunctionCall" Id="45F18A9F"/>
         <Action Type="FunctionCall" Id="FFB5C9B7"/>
         <Action Type="FunctionCall" Id="E7353C26"/>
         <Action Type="FunctionCall" Id="FE00A617"/>
@@ -66560,88 +66413,10 @@
         <ValueGameType Type="Unit"/>
     </Element>
     <Element Type="FunctionCall" Id="6D9E0F6A">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <Parameter Type="Param" Id="3E959A82"/>
-        <Parameter Type="Param" Id="A6E2EA83"/>
-        <Parameter Type="Param" Id="E539C517"/>
-    </Element>
-    <Element Type="Param" Id="3E959A82">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="A6E2EA83">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceDisable</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="E539C517">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="E0D03D5B">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <Parameter Type="Param" Id="E941275D"/>
-        <Parameter Type="Param" Id="F8730E6A"/>
-        <Parameter Type="Param" Id="937FF36B"/>
-    </Element>
-    <Element Type="Param" Id="E941275D">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="F8730E6A">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceInvulnerable</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="937FF36B">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="0CE48AC7">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <Parameter Type="Param" Id="8D1CF2AF"/>
-        <Parameter Type="Param" Id="203AE3EF"/>
-        <Parameter Type="Param" Id="CC657CE0"/>
-    </Element>
-    <Element Type="Param" Id="8D1CF2AF">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="203AE3EF">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceRegen</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="CC657CE0">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="45F18A9F">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <Parameter Type="Param" Id="90A2DF04"/>
-        <Parameter Type="Param" Id="62AAF090"/>
-        <Parameter Type="Param" Id="C26CB127"/>
-    </Element>
-    <Element Type="Param" Id="90A2DF04">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="62AAF090">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceStun</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="C26CB127">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            gf_ResetArtanisResurgence();
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="FFB5C9B7">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000087"/>
@@ -70969,9 +70744,6 @@
         <FunctionCall Type="FunctionCall" Id="E7CBDF6E"/>
         <FunctionCall Type="FunctionCall" Id="CCB95321"/>
         <FunctionCall Type="FunctionCall" Id="60695820"/>
-        <FunctionCall Type="FunctionCall" Id="A980404F"/>
-        <FunctionCall Type="FunctionCall" Id="CD8F4135"/>
-        <FunctionCall Type="FunctionCall" Id="BAA0E7ED"/>
         <FunctionCall Type="FunctionCall" Id="D5879BF9"/>
         <FunctionCall Type="FunctionCall" Id="09E95A29"/>
         <FunctionCall Type="FunctionCall" Id="DD81B736"/>
@@ -71032,92 +70804,11 @@
         <Variable Type="Variable" Id="AFA46C0A"/>
     </Element>
     <Element Type="FunctionCall" Id="60695820">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
         <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
-        <Parameter Type="Param" Id="77624946"/>
-        <Parameter Type="Param" Id="E0DA785F"/>
-        <Parameter Type="Param" Id="13DA686F"/>
-    </Element>
-    <Element Type="Param" Id="77624946">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="E0DA785F">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceDisable</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="13DA686F">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="A980404F">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
-        <Parameter Type="Param" Id="797E4522"/>
-        <Parameter Type="Param" Id="7FC5488A"/>
-        <Parameter Type="Param" Id="3F49ADC0"/>
-    </Element>
-    <Element Type="Param" Id="797E4522">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="7FC5488A">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceInvulnerable</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="3F49ADC0">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="CD8F4135">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
-        <Parameter Type="Param" Id="F7EFFA5E"/>
-        <Parameter Type="Param" Id="28B5357C"/>
-        <Parameter Type="Param" Id="A5DAB46A"/>
-    </Element>
-    <Element Type="Param" Id="F7EFFA5E">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="28B5357C">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceRegen</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="A5DAB46A">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="BAA0E7ED">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
-        <Parameter Type="Param" Id="485444F7"/>
-        <Parameter Type="Param" Id="E41F54EF"/>
-        <Parameter Type="Param" Id="2710816E"/>
-    </Element>
-    <Element Type="Param" Id="485444F7">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="E41F54EF">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceStun</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="2710816E">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
+        <ScriptCode>
+            gf_ResetArtanisResurgence();
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="D5879BF9">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000137"/>
@@ -71925,9 +71616,6 @@
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000137"/>
         <FunctionCall Type="FunctionCall" Id="7A518AC0"/>
         <FunctionCall Type="FunctionCall" Id="3A5BDC5B"/>
-        <FunctionCall Type="FunctionCall" Id="2AC898B8"/>
-        <FunctionCall Type="FunctionCall" Id="6192506D"/>
-        <FunctionCall Type="FunctionCall" Id="F8C57BCD"/>
         <FunctionCall Type="FunctionCall" Id="0FBB82B3"/>
         <FunctionCall Type="FunctionCall" Id="A25F0CBA"/>
         <FunctionCall Type="FunctionCall" Id="5CE9C2D9"/>
@@ -71947,92 +71635,11 @@
         <Variable Type="Variable" Id="CB61C69D"/>
     </Element>
     <Element Type="FunctionCall" Id="3A5BDC5B">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
         <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
-        <Parameter Type="Param" Id="002F6121"/>
-        <Parameter Type="Param" Id="53D72A22"/>
-        <Parameter Type="Param" Id="D90AAEDB"/>
-    </Element>
-    <Element Type="Param" Id="002F6121">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="53D72A22">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceDisable</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="D90AAEDB">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="2AC898B8">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
-        <Parameter Type="Param" Id="30850344"/>
-        <Parameter Type="Param" Id="0AB03CB5"/>
-        <Parameter Type="Param" Id="4BF8E688"/>
-    </Element>
-    <Element Type="Param" Id="30850344">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="0AB03CB5">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceInvulnerable</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="4BF8E688">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="6192506D">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
-        <Parameter Type="Param" Id="BDB1EAA6"/>
-        <Parameter Type="Param" Id="52BA337F"/>
-        <Parameter Type="Param" Id="351C9690"/>
-    </Element>
-    <Element Type="Param" Id="BDB1EAA6">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="52BA337F">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceRegen</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="351C9690">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="F8C57BCD">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
-        <Parameter Type="Param" Id="DCCBD621"/>
-        <Parameter Type="Param" Id="512AA946"/>
-        <Parameter Type="Param" Id="214A7627"/>
-    </Element>
-    <Element Type="Param" Id="DCCBD621">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="512AA946">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceStun</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="214A7627">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
+        <ScriptCode>
+            gf_ResetArtanisResurgence();
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="0FBB82B3">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000089"/>
@@ -75527,9 +75134,6 @@
         <Action Type="FunctionCall" Id="99E60CDC"/>
         <Action Type="FunctionCall" Id="4CB92903"/>
         <Action Type="FunctionCall" Id="27F9C21D"/>
-        <Action Type="FunctionCall" Id="032D4C0D"/>
-        <Action Type="FunctionCall" Id="A060CCA7"/>
-        <Action Type="FunctionCall" Id="738C1B94"/>
         <Action Type="FunctionCall" Id="EBE080A5"/>
         <Action Type="FunctionCall" Id="FE476E96"/>
         <Action Type="FunctionCall" Id="99149789"/>
@@ -76160,88 +75764,10 @@
         <Preset Type="PresetValue" Library="Ntve" Id="00000121"/>
     </Element>
     <Element Type="FunctionCall" Id="27F9C21D">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <Parameter Type="Param" Id="B6078B7C"/>
-        <Parameter Type="Param" Id="1CADD9F8"/>
-        <Parameter Type="Param" Id="D6BF1E5A"/>
-    </Element>
-    <Element Type="Param" Id="B6078B7C">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="1CADD9F8">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceDisable</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="D6BF1E5A">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="032D4C0D">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <Parameter Type="Param" Id="E26AD8CF"/>
-        <Parameter Type="Param" Id="FEFD285C"/>
-        <Parameter Type="Param" Id="9936F665"/>
-    </Element>
-    <Element Type="Param" Id="E26AD8CF">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="FEFD285C">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceInvulnerable</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="9936F665">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="A060CCA7">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <Parameter Type="Param" Id="D08A480E"/>
-        <Parameter Type="Param" Id="73CF3E1F"/>
-        <Parameter Type="Param" Id="0725A198"/>
-    </Element>
-    <Element Type="Param" Id="D08A480E">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="73CF3E1F">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceRegen</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="0725A198">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="738C1B94">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <Parameter Type="Param" Id="DD462A61"/>
-        <Parameter Type="Param" Id="2FE846C3"/>
-        <Parameter Type="Param" Id="11B1562A"/>
-    </Element>
-    <Element Type="Param" Id="DD462A61">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="2FE846C3">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceStun</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="11B1562A">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            gf_ResetArtanisResurgence();
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="EBE080A5">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000087"/>
@@ -81443,9 +80969,6 @@
         <Action Type="FunctionCall" Id="19C9D771"/>
         <Action Type="FunctionCall" Id="D44A79B7"/>
         <Action Type="FunctionCall" Id="544BB2D8"/>
-        <Action Type="FunctionCall" Id="3B636E1E"/>
-        <Action Type="FunctionCall" Id="A9FDD90F"/>
-        <Action Type="FunctionCall" Id="C4C29756"/>
         <Action Type="FunctionCall" Id="EB3B58A2"/>
         <Action Type="FunctionCall" Id="2F56689C"/>
         <Action Type="FunctionCall" Id="AAC77A21"/>
@@ -82045,88 +81568,10 @@
         <Variable Type="Variable" Id="AFA46C0A"/>
     </Element>
     <Element Type="FunctionCall" Id="544BB2D8">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <Parameter Type="Param" Id="77923317"/>
-        <Parameter Type="Param" Id="DC698BAB"/>
-        <Parameter Type="Param" Id="7623DE80"/>
-    </Element>
-    <Element Type="Param" Id="77923317">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="DC698BAB">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceDisable</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="7623DE80">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="3B636E1E">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <Parameter Type="Param" Id="774FBCC2"/>
-        <Parameter Type="Param" Id="D33FE077"/>
-        <Parameter Type="Param" Id="749FF89F"/>
-    </Element>
-    <Element Type="Param" Id="774FBCC2">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="D33FE077">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceInvulnerable</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="749FF89F">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="A9FDD90F">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <Parameter Type="Param" Id="DC5DA760"/>
-        <Parameter Type="Param" Id="87775CAE"/>
-        <Parameter Type="Param" Id="A6A7EDEA"/>
-    </Element>
-    <Element Type="Param" Id="DC5DA760">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="87775CAE">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceRegen</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="A6A7EDEA">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
-    </Element>
-    <Element Type="FunctionCall" Id="C4C29756">
-        <FunctionDef Type="FunctionDef" Library="Ntve" Id="09840835"/>
-        <Parameter Type="Param" Id="042407E9"/>
-        <Parameter Type="Param" Id="47A97AF4"/>
-        <Parameter Type="Param" Id="D7B182B2"/>
-    </Element>
-    <Element Type="Param" Id="042407E9">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A45406E1"/>
-        <Value>1</Value>
-        <ValueType Type="int"/>
-    </Element>
-    <Element Type="Param" Id="47A97AF4">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="EB47C731"/>
-        <Value>ArtanisResurgenceStun</Value>
-        <ValueType Type="gamelink"/>
-        <ValueGameType Type="Behavior"/>
-    </Element>
-    <Element Type="Param" Id="D7B182B2">
-        <ParameterDef Type="ParamDef" Library="Ntve" Id="A6600060"/>
-        <Variable Type="Variable" Id="7AD2F26F"/>
+        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+        <ScriptCode>
+            gf_ResetArtanisResurgence();
+        </ScriptCode>
     </Element>
     <Element Type="FunctionCall" Id="EB3B58A2">
         <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000087"/>

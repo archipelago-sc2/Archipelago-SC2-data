@@ -7046,6 +7046,10 @@ bool gt_CavernsStartingSequence_Func (bool testConds, bool runActions) {
     UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeResourcePanel, false);
     UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeSupply, false);
     UIAlertClear(gv_pLAYER_01_USER);
+    libABFE498B_gf_AP_GrantShadowWalk(gv_artanis);
+    if (UnitGetType(gv_artanis) == "AP_ArtanisHero") {
+        HelpPanelAddTip(PlayerGroupSingle(gv_pLAYER_01_USER), libNtve_gf_FormatTipTitle(StringExternal("Tip/Name/AP_ArchipelagoChanges"), libNtve_ge_TipType_MissionStrategy), StringExternal("Tip/Description/AP_ArtanisShadowWalk"), StringExternal("Tip/Name/AP_ArchipelagoChanges"), "AP\\Assets\\Textures\\AP_icon.dds");
+    }
     lib5BD4895D_gf_AP_Core_setObjectiveVisibility(gv_objective_AssembleArmy, false);
     lib5BD4895D_gf_AP_Core_setObjectiveVisibility(gv_objective_TemplePowerStructure, false);
     lib5BD4895D_gf_AP_Core_setObjectiveVisibility(gv_objective_KaraxAndFenixMustSurvive, false);
@@ -7226,6 +7230,7 @@ bool gt_ArtanisHealUsed_Func (bool testConds, bool runActions) {
 void gt_ArtanisHealUsed_Init () {
     gt_ArtanisHealUsed = TriggerCreate("gt_ArtanisHealUsed_Func");
     TriggerAddEventUnitAbility(gt_ArtanisHealUsed, null, AbilityCommand("ArtanisAstralWind", 0), c_unitAbilStageExecute, false);
+    TriggerAddEventUnitAbility(gt_ArtanisHealUsed, null, AbilityCommand("AP_ArtanisAstralWind", 0), c_unitAbilStageExecute, false);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10845,9 +10850,14 @@ bool gt_MidTempleCavernsSetup_Func (bool testConds, bool runActions) {
     UnitSetState(gv_fenix, c_unitStateFidget, false);
     ActorSend(ActorFromDoodad(DoodadFromId(1463)), "SetOpacity 1.000000");
     ActorSend(ActorFromDoodad(DoodadFromId(58)), "SetOpacity 1.000000");
-    libNtve_gf_CreateUnitsAtPoint2(1, "ArtanisVoid", 0, gv_pLAYER_01_USER, PointFromId(57));
-    gv_artanis = UnitLastCreated();
-    libVCUI_gf_SetHeroPanelUnit(1, gv_artanis);
+    gv_artanis = libABFE498B_gf_AP_CreateStoryArtanis(gv_pLAYER_01_USER, PointFromId(57));
+    if (UnitGetType(gv_artanis) == "AP_ArtanisHero") {
+        libVCUI_gf_SetHeroPanelUnit(1, null);
+        lib15EF4C78_gf_SetHeroPanelUnit(1, gv_artanis, gv_pLAYER_01_USER);
+    }
+    else {
+        libVCUI_gf_SetHeroPanelUnit(1, gv_artanis);
+    }
     libVCUI_gf_SetHeroPanelUnit(2, null);
     UnitSetState(gv_artanis, c_unitStateFidget, false);
     auto9B0D6331_g = UnitGroup(null, c_playerAny, RegionFromId(3), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32))), 0);
@@ -11334,8 +11344,7 @@ bool gt_VictorySetup_Func (bool testConds, bool runActions) {
 
     }
     if ((UnitIsAlive(gv_artanis) == false)) {
-        libNtve_gf_CreateUnitsAtPoint2(1, "ArtanisVoid", 0, gv_pLAYER_01_USER, PointFromId(1100));
-        gv_artanis = UnitLastCreated();
+        gv_artanis = libABFE498B_gf_AP_CreateStoryArtanis(gv_pLAYER_01_USER, PointFromId(1100));
     }
 
     UnitSetState(gv_artanis, c_unitStateFidget, false);

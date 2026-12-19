@@ -355,7 +355,7 @@ void libABFE498B_gf_AP_Triggers_setOptions (string lp_inputString) {
     string lv_takeOverAIAllies;
     string lv_soaOptions;
     string lv_missionOrder;
-    string lv_novaFallback;
+    string lv_storyHeroReplacements;
     string lv_storyLevels;
     string lv_enableMorphling;
     string lv_overrideRace;
@@ -383,7 +383,7 @@ void libABFE498B_gf_AP_Triggers_setOptions (string lp_inputString) {
     lv_takeOverAIAllies = "";
     lv_soaOptions = "";
     lv_missionOrder = "";
-    lv_novaFallback = "";
+    lv_storyHeroReplacements = "";
     lv_storyLevels = "";
     lv_enableMorphling = "";
     lv_overrideRace = "";
@@ -407,7 +407,7 @@ void libABFE498B_gf_AP_Triggers_setOptions (string lp_inputString) {
     lv_takeOverAIAllies = StringWord(lp_inputString, 9);
     lv_soaOptions = StringWord(lp_inputString, 10);
     lv_missionOrder = StringWord(lp_inputString, 11);
-    lv_novaFallback = StringWord(lp_inputString, 12);
+    lv_storyHeroReplacements = StringWord(lp_inputString, 12);
     lv_storyLevels = StringWord(lp_inputString, 13);
     lv_enableMorphling = StringWord(lp_inputString, 14);
     lv_overrideRace = StringWord(lp_inputString, 15);
@@ -431,7 +431,9 @@ void libABFE498B_gf_AP_Triggers_setOptions (string lp_inputString) {
     libABFE498B_gv_aP_Triggers_Option_grantStoryTechAllowSubstitutes = StringEqual(lv_storyTech, "2", c_stringCase);
     libABFE498B_gv_aP_Triggers_Option_takeOverAIAllies = StringEqual(lv_takeOverAIAllies, "1", c_stringCase);
     libABFE498B_gv_aP_Triggers_Option_missionOrder = StringToInt(lv_missionOrder);
-    libABFE498B_gv_aP_Triggers_Option_enableNova = StringEqual(lv_novaFallback, "1", c_stringCase);
+    // Bank word 12 uses HeroFlag bits (Nova 2, Artanis 4). Keep the previous Nova-only value working.
+    libABFE498B_gv_aP_Triggers_Option_storyHeroReplacements = StringToInt(lv_storyHeroReplacements);
+    libABFE498B_gv_aP_Triggers_Option_enableNova = StringEqual(lv_storyHeroReplacements, "1", c_stringCase);
     libABFE498B_gv_aP_Triggers_Option_grantStoryLevels = StringToInt(lv_storyLevels);
     libABFE498B_gf_AP_Triggers_setRaceOverride(lv_overrideRace);
     libABFE498B_gf_AP_Triggers_setSoAOptions(StringToInt(lv_soaOptions));
@@ -1348,6 +1350,30 @@ void libABFE498B_gf_AP_Triggers_HeroShow (unit lp_hero) {
     UnitBehaviorRemove(lp_hero, "AP_ImmortalShakurasAntiAirMissileDisableAttack", 1);
     UnitBehaviorRemove(lp_hero, "DragStun", 1);
     libNtve_gf_SendActorMessageToUnit(lp_hero, "SetOpacity 1.000000");
+}
+
+void libABFE498B_gf_AP_GrantShadowWalk (unit lp_artanis) {
+    if (lp_artanis == null || UnitGetType(lp_artanis) != "AP_ArtanisHero" || UnitHasBehavior(lp_artanis, "AP_ArtanisShadowWalk")) {
+        return;
+    }
+    UnitBehaviorAdd(lp_artanis, "AP_ArtanisShadowWalk", lp_artanis, 1);
+}
+
+unit libABFE498B_gf_AP_CreateStoryArtanis (int lp_player, point lp_position) {
+    if (libABFE498B_gf_AP_HeroChoiceHasBit(libABFE498B_gv_aP_Triggers_Option_storyHeroReplacements, 4)) {
+        // Resurgence prevents lethal damage. A real death must reach the map's defeat trigger without a cocoon.
+        lib15EF4C78_gf_EnableDisableHeroReviveSystem(false, lp_player);
+        if (libABFE498B_gv_aP_Triggers_Option_grantStoryTech) {
+            libNtve_gf_SetUpgradeLevelForPlayer(lp_player, "AP_ArtanisLightningDash", 1);
+            libNtve_gf_SetUpgradeLevelForPlayer(lp_player, "AP_ArtanisAstralWind", 1);
+            libNtve_gf_SetUpgradeLevelForPlayer(lp_player, "AP_ArtanisResurgence", 1);
+        }
+        libNtve_gf_CreateUnitsAtPoint2(1, "AP_ArtanisHero", 0, lp_player, lp_position);
+    }
+    else {
+        libNtve_gf_CreateUnitsAtPoint2(1, "ArtanisVoid", 0, lp_player, lp_position);
+    }
+    return UnitLastCreated();
 }
 
 bool libABFE498B_gf_AP_HeroChoiceHasBit (int lp_presence, int lp_bit) {
