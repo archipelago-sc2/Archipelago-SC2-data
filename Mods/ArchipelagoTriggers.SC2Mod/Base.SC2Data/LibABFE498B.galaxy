@@ -2589,7 +2589,6 @@ bool libABFE498B_gt_AP_Triggers_Debug_skipTransmissions_Func (bool testConds, bo
     int auto014580F1_i;
 
     // Variable Initialization
-    lv_duration = StringToInt(StringWord(EventChatMessage(false), 2));
 
     // Conditions
     if (testConds) {
@@ -2987,8 +2986,17 @@ bool libABFE498B_gt_AP_Triggers_Debug_god_Func (bool testConds, bool runActions)
         return true;
     }
 
-    TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_6A69F1D8"), true);
-    ConsoleCommand("terribleterribledamage", true, true);
+    libABFE498B_gv_aP_Triggers_Debug_godModeEnabled = !(libABFE498B_gv_aP_Triggers_Debug_godModeEnabled);
+    if ((libABFE498B_gv_aP_Triggers_Debug_godModeEnabled == true)) {
+        TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_6A69F1D8"), true);
+        PlayerModifyPropertyFixed(EventPlayer(), c_playerPropDamageTakenPercent, c_playerPropOperSetTo, 0.0);
+        PlayerModifyPropertyFixed(EventPlayer(), c_playerPropDamageDealtPercent, c_playerPropOperSetTo, 1000.0);
+    }
+    else {
+        TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_C644A191"), true);
+        PlayerModifyPropertyFixed(EventPlayer(), c_playerPropDamageTakenPercent, c_playerPropOperSetTo, 100.0);
+        PlayerModifyPropertyFixed(EventPlayer(), c_playerPropDamageDealtPercent, c_playerPropOperSetTo, 100.0);
+    }
     return true;
 }
 
@@ -3015,15 +3023,14 @@ bool libABFE498B_gt_AP_Triggers_Debug_speed_Func (bool testConds, bool runAction
 
     lv_speedfactor = StringToFixed(StringWord(EventChatMessage(false), 2));
     if ((lv_speedfactor <= 0.0)) {
-        lv_speedfactor = 1.4;
+        lv_speedfactor = 1.0;
     }
 
-    if ((lv_speedfactor == 1.4)) {
+    if ((lv_speedfactor == 1.0)) {
         TriggerDebugOutput(1, StringExternal("Param/Value/lib_ABFE498B_E1560F00"), true);
     }
     else {
-        TextExpressionSetToken("Param/Expression/lib_ABFE498B_087127C2", "A", FixedToText(lv_speedfactor, 2));
-        TextExpressionSetToken("Param/Expression/lib_ABFE498B_087127C2", "B", FixedToText((lv_speedfactor / 1.4), 2));
+        TextExpressionSetToken("Param/Expression/lib_ABFE498B_087127C2", "A", FixedToText((lv_speedfactor * 100.0), 0));
         TriggerDebugOutput(1, TextExpressionAssemble("Param/Expression/lib_ABFE498B_087127C2"), true);
     }
     GameSetGlobalTimeScale(lv_speedfactor);
