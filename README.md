@@ -56,6 +56,7 @@ cp -r ./Mods/* "$SC2_MODS_DIR"
     See their license.
 - This mod contains some assets created by DaveSpectre, including but not limited to:
     - Purifier Mothership assets
+    - Royal Guard Adjutant portrait
     - Various ability/upgrade icons
     - Infested Diamondback portrait
     - Infested Liberator portrait

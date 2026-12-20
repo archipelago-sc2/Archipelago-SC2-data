@@ -691,41 +691,45 @@
         <CmdButtonArray index="Execute" DefaultButtonFace="AP_SpiderMine" Requirements="AP_HaveReaperSpiderMines"/>
         <Effect index="0" value="AP_SpawnReaperSpiderMineSet"/>
     </CAbilEffectTarget>
-    <CAbilEffectTarget id="AP_MarineMengskSpiderMines">
+    <CAbilEffectInstant id="AP_MarineMengskRoyalStimpack">
+        <AbilSetId value="Stimpack"/>
+        <AINotifyEffect value="Stimpack"/>
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
-        <Placeholder value="SpiderMine"/>
-        <Range value="2"/>
+        <InfoTooltipPriority value="1"/>
+        <Flags index="RequireTargetVision" value="0"/>
+        <Flags index="Transient" value="1"/>
+        <Flags index="PassengerAcquirePassengers" value="1"/>
+        <Effect index="0" value="AP_MarineMengskRoyalStimpack"/>
         <Cost>
-            <Charge Link="Abil/AP_MarineMengskSpiderMines">
-                <CountMax value="5"/>
-                <CountStart value="2"/>
-                <CountUse value="1"/>
-                <Location value="Unit"/>
-            </Charge>
+            <Vital index="Life" value="10"/>
+            <Charge Link="Abil/AP_Stimpack"/>
+            <Cooldown Link="Abil/AP_Stimpack" TimeUse="2"/>
         </Cost>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_SpiderMine" Requirements="AP_HaveMarineMengskVeterancyLevel2"/>
-        <Effect index="0" value="AP_SpawnReaperSpiderMineSet"/>
-    </CAbilEffectTarget>
-    <CAbilEffectTarget id="AP_MarineMengskSpiderMineLob">
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MarineMengskRoyalStimpack" Requirements="AP_MarineMengskStimpackBaseline">
+            <Flags index="ToSelection" value="1"/>
+        </CmdButtonArray>
+    </CAbilEffectInstant>
+    <CAbilEffectInstant id="AP_MarineMengskRoyalStimpackUpgraded">
+        <AbilSetId value="Stimpack"/>
+        <AINotifyEffect value="Stimpack"/>
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
-        <Effect index="0" value="AP_MarineMengskSpiderMineLobLaunchMissile"/>
+        <InfoTooltipPriority value="1"/>
+        <Flags index="AutoCast" value="1"/>
+        <Flags index="AutoCastOn" value="1"/>
+        <Flags index="RequireTargetVision" value="0"/>
+        <Flags index="Transient" value="1"/>
+        <Flags index="PassengerAcquirePassengers" value="1"/>
+        <Effect index="0" value="AP_MarineMengskRoyalStimpackUpgradedSet"/>
         <Cost>
-            <Charge Link="Abil/AP_MarineMengskSpiderMines">
-                <CountMax value="5"/>
-                <CountStart value="2"/>
-                <CountUse value="1"/>
-                <Location value="Unit"/>
-            </Charge>
-            <Cooldown Location="Unit" TimeUse="30"/>
+            <Cooldown Link="Abil/AP_MarineMengskRoyalStimpackUpgraded" Location="Unit" TimeUse="15"/>
         </Cost>
-        <Range value="7"/>
-        <PrepTime value="0.361"/>
-        <UninterruptibleArray index="Prep" value="1"/>
-        <CursorEffect value="AP_MarineMengskSpiderMineLobDamage"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MarineMengskSpiderMineLob" Requirements="AP_HaveMarineMengskSpiderMineLob"/>
-        <Flags index="AllowMovement" value="1"/>
-        <Alignment value="Negative"/>
-    </CAbilEffectTarget>
+        <AutoCastRange value="7"/>
+        <AutoCastFilters value="-;Missile,Stasis,Dead,Hidden"/>
+        <AutoCastValidatorArray value="AP_MarineMengskStimpackAutocast"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MarineMengskRoyalStimpackUpgraded" Requirements="AP_MarineMengskStimpackUpgraded">
+            <Flags index="ToSelection" value="1"/>
+        </CmdButtonArray>
+    </CAbilEffectInstant>
     <CAbilSpecialize id="AP_MakeReaperSpiderMines">
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
         <InfoArray index="Specialize1" Time="12" Alert="SpiderMineComplete" Effect="AP_ReaperReplenishMines">
@@ -1893,7 +1897,7 @@
         <AbilSetId value="AP_LiberatorAATarget"/>
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
         <Effect index="0" value="AP_LiberatorMengskTargetAAMorphOrderSet"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_LiberatorAAMode">
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_LiberatorMengskAAMode">
             <Flags index="ToSelection" value="1"/>
         </CmdButtonArray>
     </CAbilEffectInstant>
@@ -1933,7 +1937,7 @@
         <Effect index="0" value="AP_LiberatorMengskTargetMorphOrderInitialSet"/>
         <Range value="9"/>
         <Arc value="360"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MercLiberatorAGMode">
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_LiberatorMengskAGMode">
             <Flags index="ToSelection" value="1"/>
         </CmdButtonArray>
     </CAbilEffectTarget>
@@ -2015,7 +2019,7 @@
     <CAbilMorph id="AP_LiberatorMengskMorphtoAA">
         <AbilSetId value="LiberatorAA"/>
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MercLiberatorAAMode">
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_LiberatorMengskAAMode">
             <Flags index="ToSelection" value="1"/>
         </CmdButtonArray>
         <Flags index="IgnoreFacing" value="1"/>
@@ -2110,7 +2114,7 @@
     <CAbilMorph id="AP_LiberatorMengskMorphtoAG">
         <AbilSetId value="LiberatorAG"/>
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MercLiberatorAGMode"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_LiberatorMengskAGMode"/>
         <Flags index="IgnoreFacing" value="1"/>
         <Flags index="WaitUntilStopped" value="0"/>
         <InfoArray Unit="AP_LiberatorMengskAG">
@@ -2645,10 +2649,10 @@
         <EditorCategories value="Race:Terran,AbilityorEffectType:Structures"/>
         <BuildMorphAbil value="AP_BarracksLiftOff"/>
         <InfoArray index="Build1" Unit="AP_BarracksTechLab" Time="25">
-            <Button DefaultButtonFace="BuildTechLabBarracks" State="Restricted" Requirements="AP_UnlockBarracksTechLab"/>
+            <Button DefaultButtonFace="AP_TechLabBarracks" State="Restricted" Requirements="AP_UnlockBarracksTechLab"/>
         </InfoArray>
         <InfoArray index="Build2" Unit="AP_BarracksReactor" Time="50">
-            <Button DefaultButtonFace="Reactor" State="Restricted" Requirements="AP_UnlockBarracksReactor"/>
+            <Button DefaultButtonFace="AP_Reactor" State="Restricted" Requirements="AP_UnlockBarracksReactor"/>
         </InfoArray>
         <InfoArray index="Build4" Unit="AP_BarracksTechReactor" Time="25" AddOnParentCmdPriority="-1">
             <Button DefaultButtonFace="AP_TechReactor" State="Restricted" Requirements="AP_UseTechReactor"/>
@@ -2658,7 +2662,6 @@
         <Name value="Abil/Name/AP_BarracksLiftOff"/>
     </CAbilMorph>
     <CAbilMorph id="AP_BarracksMengskLiftOff" parent="TerranBuildingLiftOff" unit="AP_BarracksMengskFlying">
-        <Name value="Abil/Name/AP_BarracksMengskLiftOff"/>
     </CAbilMorph>
     <CAbilMorph id="AP_BarracksReactorMorph">
         <EditorCategories value="Race:Terran,AbilityorEffectType:Structures"/>
@@ -2688,31 +2691,31 @@
         <EditorCategories value="Race:Terran,AbilityorEffectType:Structures"/>
         <Range value="5"/>
         <InfoArray index="Train1" Time="25">
-            <Button DefaultButtonFace="Marine" State="Restricted" Requirements="AP_UnlockMarine"/>
+            <Button DefaultButtonFace="AP_Marine" State="Restricted" Requirements="AP_UnlockMarine"/>
             <Unit value="AP_Marine"/>
         </InfoArray>
         <InfoArray index="Train2" Time="40">
-            <Button DefaultButtonFace="Reaper" State="Restricted" Requirements="AP_UnlockReaper"/>
+            <Button DefaultButtonFace="AP_Reaper" State="Restricted" Requirements="AP_UnlockReaper"/>
             <Unit value="AP_Reaper"/>
         </InfoArray>
         <InfoArray index="Train3" Time="40">
-            <Button DefaultButtonFace="Ghost" State="Restricted" Requirements="AP_UnlockGhost"/>
+            <Button DefaultButtonFace="AP_Ghost" State="Restricted" Requirements="AP_UnlockGhost"/>
             <Unit value="AP_Ghost"/>
         </InfoArray>
         <InfoArray index="Train4" Time="30">
-            <Button DefaultButtonFace="Marauder" State="Restricted"  Requirements="AP_UnlockMarauder"/>
+            <Button DefaultButtonFace="AP_Marauder" State="Restricted"  Requirements="AP_UnlockMarauder"/>
             <Unit value="AP_Marauder"/>
         </InfoArray>
         <InfoArray index="Train5" Time="25">
-            <Button DefaultButtonFace="Medic" State="Restricted"  Requirements="AP_UnlockMedic"/>
+            <Button DefaultButtonFace="AP_Medic" State="Restricted"  Requirements="AP_UnlockMedic"/>
             <Unit value="AP_Medic"/>
         </InfoArray>
         <InfoArray index="Train6" Time="30">
-            <Button DefaultButtonFace="FlameMech" State="Restricted"  Requirements="AP_UnlockFirebat"/>
+            <Button DefaultButtonFace="AP_Firebat" State="Restricted"  Requirements="AP_UnlockFirebat"/>
             <Unit value="AP_Firebat"/>
         </InfoArray>
         <InfoArray index="Train7" Time="50">
-            <Button DefaultButtonFace="Spectre" State="Restricted" Requirements="AP_UnlockSpectre"/>
+            <Button DefaultButtonFace="AP_Spectre" State="Restricted" Requirements="AP_UnlockSpectre"/>
             <Unit value="AP_Spectre"/>
         </InfoArray>
         <InfoArray index="Train8" Time="30">
@@ -2816,7 +2819,6 @@
         </InfoArray>
     </CAbilMorphPlacement>
     <CAbilMorphPlacement id="AP_BarracksMengskLand" parent="TerranBuildingLand" unit="AP_BarracksMengsk">
-        <Name value="Abil/Name/AP_BarracksMengskLand"/>
         <InfoArray index="0" Unit="AP_BarracksMengsk" CollideRange="0">
             <SectionArray index="Abils">
                 <DurationArray index="Delay" value="2"/>
@@ -3360,10 +3362,10 @@
         <EditorCategories value="Race:Terran,AbilityorEffectType:Structures"/>
         <BuildMorphAbil value="AP_FactoryLiftOff"/>
         <InfoArray index="Build1" Unit="AP_FactoryTechLab" Time="25">
-            <Button DefaultButtonFace="BuildTechLabFactory" State="Restricted" Requirements="AP_UnlockFactoryTechLab"/>
+            <Button DefaultButtonFace="AP_TechLabFactory" State="Restricted" Requirements="AP_UnlockFactoryTechLab"/>
         </InfoArray>
         <InfoArray index="Build2" Unit="AP_FactoryReactor" Time="50">
-            <Button DefaultButtonFace="Reactor" State="Restricted" Requirements="AP_UnlockFactoryReactor"/>
+            <Button DefaultButtonFace="AP_Reactor" State="Restricted" Requirements="AP_UnlockFactoryReactor"/>
         </InfoArray>
         <InfoArray index="Build4" Unit="AP_FactoryTechReactor" Time="25" AddOnParentCmdPriority="-1">
             <Button DefaultButtonFace="AP_TechReactor" State="Restricted" Requirements="AP_UseTechReactor"/>
@@ -3374,10 +3376,10 @@
         <EditorCategories value="Race:Terran,AbilityorEffectType:Structures"/>
         <BuildMorphAbil value="AP_StarportLiftOff"/>
         <InfoArray index="Build1" Unit="AP_StarportTechLab" Time="25">
-            <Button DefaultButtonFace="BuildTechLabStarport" State="Restricted" Requirements="AP_UnlockStarportTechLab"/>
+            <Button DefaultButtonFace="AP_TechLabStarport" State="Restricted" Requirements="AP_UnlockStarportTechLab"/>
         </InfoArray>
         <InfoArray index="Build2" Unit="AP_StarportReactor" Time="50">
-            <Button  DefaultButtonFace="Reactor" State="Restricted" Requirements="AP_UnlockStarportReactor"/>
+            <Button  DefaultButtonFace="AP_Reactor" State="Restricted" Requirements="AP_UnlockStarportReactor"/>
         </InfoArray>
         <InfoArray index="Build4" Unit="AP_StarportTechReactor" Time="25" AddOnParentCmdPriority="-1">
             <Button DefaultButtonFace="AP_TechReactor" State="Restricted" Requirements="AP_UseTechReactor"/>
@@ -3395,7 +3397,6 @@
         <Name value="Abil/Name/AP_FactoryLiftOff"/>
     </CAbilMorph>
     <CAbilMorphPlacement id="AP_FactoryMengskLand" parent="TerranBuildingLand" unit="AP_FactoryMengsk">
-        <Name value="Abil/Name/AP_FactoryMengskLand"/>
         <InfoArray index="0" Unit="AP_FactoryMengsk" CollideRange="0">
             <SectionArray index="Abils">
                 <DurationArray index="Delay" value="2"/>
@@ -5281,7 +5282,6 @@
         <Name value="Abil/Name/AP_StarportLiftOff"/>
     </CAbilMorph>
     <CAbilMorphPlacement id="AP_StarportMengskLand" parent="TerranBuildingLand" unit="AP_StarportMengsk">
-        <Name value="Abil/Name/AP_StarportMengskLand"/>
         <InfoArray index="0" Unit="AP_StarportMengsk" CollideRange="0">
             <SectionArray index="Abils">
                 <DurationArray index="Delay" value="2"/>
@@ -5289,7 +5289,6 @@
         </InfoArray>
     </CAbilMorphPlacement>
     <CAbilMorph id="AP_StarportMengskLiftOff" parent="TerranBuildingLiftOff" unit="AP_StarportMengskFlying">
-        <Name value="Abil/Name/AP_StarportMengskLiftOff"/>
     </CAbilMorph>
     <CAbilArmMagazine id="AP_HeroArmNuke">
         <EditorCategories value="Race:Terran,AbilityorEffectType:Structures"/>
@@ -5805,7 +5804,7 @@
     <CAbilMorph id="AP_MorphToHellion">
         <AbilSetId value="HellionMode"/>
         <EditorCategories value="Race:Terran,AbilityorEffectType:MorphsandBurrows"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MorphToHellion" Requirements="AP_Hellion">
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MorphToHellion" Requirements="AP_UnlockHellion">
             <Flags index="ToSelection" value="1"/>
         </CmdButtonArray>
         <Flags index="IgnoreFacing" value="1"/>
@@ -6385,7 +6384,7 @@
     </CAbilEffectTarget>
     <CAbilMorph id="AP_MorphToBroodLord">
         <EditorCategories value="Race:Zerg,AbilityorEffectType:MorphsandBurrows"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="BroodLord" State="Restricted" Requirements="AP_UnlockBroodLord"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_BroodLord" State="Restricted" Requirements="AP_UnlockBroodLord"/>
         <CmdButtonArray index="Cancel" DefaultButtonFace="Cancel"/>
         <ActorKey value="GuardianAspect"/>
         <Flags index="BestUnit" value="1"/>
@@ -6430,7 +6429,7 @@
         <MorphUnit value="AP_BroodLordCocoon"/>
         <Range value="10"/>
         <InfoArray index="Train1" Time="15" Alert="MorphComplete_Zerg">
-            <Button DefaultButtonFace="BroodLord" State="Restricted" Requirements="AP_UnlockBroodLord">
+            <Button DefaultButtonFace="AP_BroodLord" State="Restricted" Requirements="AP_UnlockBroodLord">
                 <Flags index="ShowInGlossary" value="1"/>
             </Button>
             <Unit value="AP_BroodLord"/>
@@ -6453,7 +6452,7 @@
         <MorphUnit value="AP_BroodLordCocoon"/>
         <Range value="10"/>
         <InfoArray index="Train1" Time="69" Alert="MorphComplete_Zerg">
-            <Button DefaultButtonFace="BroodLord" State="Restricted" Requirements="AP_UnlockBroodLord">
+            <Button DefaultButtonFace="AP_BroodLord" State="Restricted" Requirements="AP_UnlockBroodLord">
                 <Flags index="ShowInGlossary" value="1"/>
             </Button>
             <Unit value="AP_BroodLord"/>
@@ -6476,7 +6475,7 @@
         <MorphUnit value="AP_ViperCocoon"/>
         <Range value="10"/>
         <InfoArray index="Train1" Time="15" Alert="MorphComplete_Zerg">
-            <Button DefaultButtonFace="BroodLord" State="Restricted" Requirements="AP_UnlockViper">
+            <Button DefaultButtonFace="AP_Viper" State="Restricted" Requirements="AP_UnlockViper">
                 <Flags index="ShowInGlossary" value="1"/>
             </Button>
             <Unit value="AP_Viper"/>
@@ -6499,7 +6498,7 @@
         <MorphUnit value="AP_ViperCocoon"/>
         <Range value="10"/>
         <InfoArray index="Train1" Time="50" Alert="MorphComplete_Zerg">
-            <Button DefaultButtonFace="BroodLord" State="Restricted" Requirements="AP_UnlockViper">
+            <Button DefaultButtonFace="AP_Viper" State="Restricted" Requirements="AP_UnlockViper">
                 <Flags index="ShowInGlossary" value="1"/>
             </Button>
             <Unit value="AP_Viper"/>
@@ -6952,7 +6951,7 @@
                 <TimeUse value="48"/>
                 <Flags index="EnableChargeTimeQueuing" value="1"/>
             </Charge>
-            <Button DefaultButtonFace="AP_ScoutPurifier" State="Restricted" Requirements="AP_UnlockOppressor"/>
+            <Button DefaultButtonFace="AP_ScoutTaldarim" State="Restricted" Requirements="AP_UnlockOppressor"/>
         </InfoArray>
         <InfoArray index="Train18" Time="5" Unit="AP_ScoutPurifier">
             <Charge>
@@ -7013,7 +7012,7 @@
             <Unit value="AP_WarpPrism"/>
         </InfoArray>
         <InfoArray index="Train2" Time="30" Effect="WarpInEffect15">
-            <Button DefaultButtonFace="Observer" State="Restricted" Requirements="AP_UnlockObserver"/>
+            <Button DefaultButtonFace="AP_Observer" State="Restricted" Requirements="AP_UnlockObserver"/>
             <Unit value="AP_Observer"/>
         </InfoArray>
         <InfoArray index="Train3" Time="75">
@@ -7073,7 +7072,7 @@
                 <TimeUse value="30"/>
                 <Flags index="EnableChargeTimeQueuing" value="1"/>
             </Charge>
-            <Button DefaultButtonFace="Observer" State="Restricted" Requirements="AP_UnlockObserver"/>
+            <Button DefaultButtonFace="AP_Observer" State="Restricted" Requirements="AP_UnlockObserver"/>
         </InfoArray>
         <InfoArray index="Train3" Time="5" Unit="AP_ColossusPurifier">
             <Charge Location="Unit">
@@ -10223,7 +10222,7 @@
                 <TimeStart value="300"/>
                 <TimeUse value="300"/>
             </Cooldown>
-            <Button DefaultButtonFace="AP_HireMercWraith" State="Restricted" Requirements="AP_UnlockWingedNightmares"/>
+            <Button DefaultButtonFace="AP_HireMercWraith" State="Restricted" Requirements="AP_UnlockPhantomSquadron"/>
             <Unit value="AP_MercWraith"/>
             <Unit value="AP_MercWraith"/>
         </InfoArray>
@@ -10395,13 +10394,13 @@
             <Button DefaultButtonFace="AP_BuildDevastatorTurret" State="Restricted" Requirements="AP_UnlockDevastatorTurret"/>
         </InfoArray>
         <InfoArray index="Build26" Unit="AP_StarportMengsk" Time="50">
-            <Button DefaultButtonFace="AP_StarportMengsk" State="Restricted" Requirements="AP_UnlockEliteStarport"/>
+            <Button DefaultButtonFace="AP_StarportMengsk" State="Restricted" Requirements="AP_BuildEliteStarportPaid"/>
         </InfoArray>
         <InfoArray index="Build27" Unit="AP_FactoryMengsk" Time="60">
-            <Button DefaultButtonFace="AP_FactoryMengsk" State="Restricted" Requirements="AP_UnlockEliteFactory"/>
+            <Button DefaultButtonFace="AP_FactoryMengsk" State="Restricted" Requirements="AP_BuildEliteFactoryPaid"/>
         </InfoArray>
         <InfoArray index="Build28" Unit="AP_BarracksMengsk" Time="60">
-            <Button DefaultButtonFace="AP_BarracksMengsk" State="Restricted" Requirements="AP_UnlockEliteBarracks"/>
+            <Button DefaultButtonFace="AP_BarracksMengsk" State="Restricted" Requirements="AP_BuildEliteBarracksPaid"/>
         </InfoArray>
         <InfoArray index="Build29" Unit="AP_TradeStructure" Time="40">
             <Button DefaultButtonFace="AP_TradeStructure" State="Restricted" Requirements="AP_NotHaveTradeStructure"/>
@@ -10409,6 +10408,52 @@
         <FidgetDelayMin value="5"/>
         <FidgetDelayMax value="10"/>
         <ConstructionMover value="Construction"/>
+    </CAbilBuild>
+    <CAbilBuild id="AP_TerranBuildEliteFirstFree">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <FlagArray index="IgnoreUnitCost" value="1"/>
+        <FlagArray index="Interruptible" value="1"/>
+        <FlagArray index="PeonDisableCollision" value="1"/>
+        <InfoArray index="Build1" Unit="AP_BarracksMengsk" Time="30">
+            <Charge>
+                <CountMax value="1"/>
+                <CountStart value="1"/>
+                <CountUse value="1"/>
+                <HideCount value="1"/>
+                <Link value="AP_EliteBarracksFirstBuildFree"/>
+                <Location value="Player"/>
+            </Charge>
+            <Button DefaultButtonFace="AP_BarracksMengskFirstBuildFree" State="Restricted" Requirements="AP_BuildEliteBarracksFirstFree"/>
+            <ValidatorArray value="AP_ValidateEliteBarracksFirstFree"/>
+        </InfoArray>
+        <InfoArray index="Build2" Unit="AP_FactoryMengsk" Time="30">
+            <Charge>
+                <CountMax value="1"/>
+                <CountStart value="1"/>
+                <CountUse value="1"/>
+                <HideCount value="1"/>
+                <Link value="AP_EliteFactoryFirstBuildFree"/>
+                <Location value="Player"/>
+            </Charge>
+            <Button DefaultButtonFace="AP_FactoryMengskFirstBuildFree" State="Restricted" Requirements="AP_BuildEliteFactoryFirstFree"/>
+            <ValidatorArray value="AP_ValidateEliteFactoryFirstFree"/>
+        </InfoArray>
+        <InfoArray index="Build3" Unit="AP_StarportMengsk" Time="25">
+            <Charge>
+                <CountMax value="1"/>
+                <CountStart value="1"/>
+                <CountUse value="1"/>
+                <HideCount value="1"/>
+                <Link value="AP_EliteStarportFirstBuildFree"/>
+                <Location value="Player"/>
+            </Charge>
+            <Button DefaultButtonFace="AP_StarportMengskFirstBuildFree" State="Restricted" Requirements="AP_BuildEliteStarportFirstFree"/>
+            <ValidatorArray value="AP_ValidateEliteStarportFirstFree"/>
+        </InfoArray>
+        <FidgetDelayMin value="5"/>
+        <FidgetDelayMax value="10"/>
+        <ConstructionMover value="Construction"/>
+        <EffectArray index="Start" value="AP_EliteFirstBuildFreeMarkAB"/>
     </CAbilBuild>
     <CAbilBuild id="AP_TerranBuildDrop">
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
@@ -13721,25 +13766,25 @@
         <CursorEffect value="AP_HunterlingLeapImpactDamageSearch"/>
     </CAbilEffectTarget>
     <CAbilEffectTarget id="AP_BattlecruiserMengskYamato">
-        <AbilSetId value="AP_BattlecruiserMengskYamato"/>
+        <AbilSetId value="yamato"/>
         <Alignment value="Negative"/>
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
         <Effect index="0" value="AP_BattlecruiserMengskYamatoLevelSwitch"/>
         <Flags index="AllowMovement" value="1"/>
         <Flags index="NoDeceleration" value="1"/>
         <Cost>
-            <Charge>
+            <Charge Link="Abil/AP_BattlecruiserMengskYamato">
                 <CountMax value="1"/>
                 <CountStart value="1"/>
                 <CountUse value="1"/>
                 <Location value="Unit"/>
                 <TimeUse value="120"/>
             </Charge>
-            <Cooldown Link="Yamato" Location="Unit"/>
+            <Cooldown Link="Abil/AP_BattlecruiserMengskYamato" Location="Unit"/>
         </Cost>
         <InterruptCost>
-            <Charge Link="Abil/Yamato"/>
-            <Cooldown Link="Abil/Yamato"/>
+            <Charge Link="Abil/AP_BattlecruiserMengskYamato"/>
+            <Cooldown Link="Abil/AP_BattlecruiserMengskYamato"/>
         </InterruptCost>
         <TargetFilters value="-;Player,Ally"/>
         <Range value="10"/>
@@ -13755,29 +13800,30 @@
         <AINotifyEffect value="Yamato"/>
         <ProgressButtonArray index="Prep" value="AP_YamatoGunMengsk"/>
         <EffectRange value="0,500"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_YamatoGunMengsk" Requirements="AP_HaveMengskVeterancyBattlecruiserMengskLevel1"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_YamatoGunMengsk" Requirements="AP_HaveMengskVeterancyBattlecruiserMengskLevel1">
+            <Flags index="ToSelection" value="1"/>
+        </CmdButtonArray>
     </CAbilEffectTarget>
     <CAbilEffectTarget id="AP_BattlecruiserMengskYamatoTwoCharges">
-        <AbilSetId value="AP_BattlecruiserMengskYamato"/>
+        <AbilSetId value="yamato"/>
         <Alignment value="Negative"/>
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
         <Effect index="0" value="AP_BattlecruiserMengskYamatoLevelSwitch"/>
         <Flags index="AllowMovement" value="1"/>
         <Flags index="NoDeceleration" value="1"/>
         <Cost>
-            <Charge>
+            <Charge Link="Abil/AP_BattlecruiserMengskYamato">
                 <CountMax value="2"/>
                 <CountStart value="2"/>
                 <CountUse value="1"/>
-                <Link value="Abil/BattlecruiserMengskYamato"/>
                 <Location value="Unit"/>
                 <TimeUse value="120"/>
             </Charge>
-            <Cooldown Link="Yamato" Location="Unit"/>
+            <Cooldown Link="Abil/AP_BattlecruiserMengskYamato" Location="Unit"/>
         </Cost>
         <InterruptCost>
-            <Charge Link="Abil/Yamato"/>
-            <Cooldown Link="Abil/Yamato"/>
+            <Charge Link="Abil/AP_BattlecruiserMengskYamato"/>
+            <Cooldown Link="Abil/AP_BattlecruiserMengskYamato"/>
         </InterruptCost>
         <TargetFilters value="-;Player,Ally"/>
         <Range value="10"/>
@@ -13793,7 +13839,9 @@
         <AINotifyEffect value="Yamato"/>
         <ProgressButtonArray index="Prep" value="AP_YamatoGunMengsk"/>
         <EffectRange value="0,500"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_YamatoGunMengsk" Requirements="AP_HaveMengskVeterancyBattlecruiserMengskGELevel2"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_YamatoGunMengsk" Requirements="AP_HaveMengskVeterancyBattlecruiserMengskGELevel2">
+            <Flags index="ToSelection" value="1"/>
+        </CmdButtonArray>
     </CAbilEffectTarget>
     <CAbilEffectTarget id="AP_BattlecruiserMengskHyperjump">
         <AbilSetId value="FleetwideJump"/>
@@ -13804,15 +13852,14 @@
         <Flags index="NoDeceleration" value="1"/>
         <Flags index="RequireTargetVision" value="0"/>
         <Cost>
-            <Charge>
+            <Charge Link="Abil/AP_BattlecruiserMengskHyperjump">
                 <CountMax value="1"/>
                 <CountStart value="1"/>
                 <CountUse value="1"/>
-                <Link value="Abil/HyperjumpNoVision"/>
                 <Location value="Unit"/>
                 <TimeUse value="60"/>
             </Charge>
-            <Cooldown Link="Abil/HyperjumpNoVision" Location="Unit"/>
+            <Cooldown Link="Abil/AP_BattlecruiserMengskHyperjump" Location="Unit"/>
         </Cost>
         <Range value="500"/>
         <CastIntroTime value="0"/>
@@ -13833,15 +13880,14 @@
         <Flags index="NoDeceleration" value="1"/>
         <Flags index="RequireTargetVision" value="0"/>
         <Cost>
-            <Charge>
+            <Charge Link="Abil/AP_BattlecruiserMengskHyperjump">
                 <CountMax value="2"/>
                 <CountStart value="2"/>
                 <CountUse value="1"/>
-                <Link value="Abil/HyperjumpNoVision"/>
                 <Location value="Unit"/>
                 <TimeUse value="60"/>
             </Charge>
-            <Cooldown Link="Abil/HyperjumpNoVision" Location="Unit"/>
+            <Cooldown Link="Abil/AP_BattlecruiserMengskHyperjump" Location="Unit"/>
         </Cost>
         <Range value="500"/>
         <CastIntroTime value="0"/>
@@ -13878,11 +13924,11 @@
             <Unit value="AP_VikingMengskFighter"/>
         </InfoArray>
         <InfoArray index="Train3" Time="60">
-            <Button DefaultButtonFace="AP_LiberatorMengsk" State="Restricted" Requirements="AP_UnlockEmperorsGuardian"/>
+            <Button DefaultButtonFace="AP_LiberatorMengsk" State="Restricted" Requirements="AP_UnlockCrimsonSeraph"/>
             <Unit value="AP_LiberatorMengsk"/>
         </InfoArray>
         <InfoArray index="Train4" Time="50">
-            <Button DefaultButtonFace="AP_WraithMengsk" State="Restricted" Requirements="AP_UnlockNightHawk"/>
+            <Button DefaultButtonFace="AP_WraithMengsk" State="Restricted" Requirements="AP_UnlockWingedNightmare"/>
             <Unit value="AP_WraithMengsk"/>
         </InfoArray>
         <InfoArray index="Train5" Time="60">
@@ -15056,7 +15102,7 @@
         <UseMarkerArray index="Approach" value="0"/>
         <UseMarkerArray index="Prep" value="0"/>
         <DefaultError value="RequiresHealTarget"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MedicHeal" Requirements="AP_MedicMengskHealRank0"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_HealMengskRank0" Requirements="AP_MedicMengskHealRank0"/>
         <AcquireAttackers value="1"/>
         <FollowRange value="1.5"/>
     </CAbilEffectTarget>
@@ -15091,7 +15137,7 @@
         <UseMarkerArray index="Approach" value="0"/>
         <UseMarkerArray index="Prep" value="0"/>
         <DefaultError value="RequiresHealTarget"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MedicHeal" Requirements="AP_MedicMengskHealRank1"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_HealMengskRank1" Requirements="AP_MedicMengskHealRank1"/>
         <AcquireAttackers value="1"/>
         <FollowRange value="1.5"/>
     </CAbilEffectTarget>
@@ -15126,7 +15172,7 @@
         <UseMarkerArray index="Approach" value="0"/>
         <UseMarkerArray index="Prep" value="0"/>
         <DefaultError value="RequiresHealTarget"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MedicHeal" Requirements="AP_MedicMengskHealRank2"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_HealMengskRank2" Requirements="AP_MedicMengskHealRank2"/>
         <AcquireAttackers value="1"/>
         <FollowRange value="3.5"/>
     </CAbilEffectTarget>
@@ -15162,53 +15208,9 @@
         <UseMarkerArray index="Approach" value="0"/>
         <UseMarkerArray index="Prep" value="0"/>
         <DefaultError value="RequiresHealTarget"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_MedicHeal" Requirements="AP_HaveMedicMengskDoubleBeamHeal"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_HealMengskRank3" Requirements="AP_HaveMedicMengskDoubleBeamHeal"/>
         <AcquireAttackers value="1"/>
         <FollowRange value="3.5"/>
-    </CAbilEffectTarget>
-    <CAbilEffectTarget id="AP_WraithMengskResonatingFeedbackInterference">
-        <Alignment value="Negative"/>
-        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
-        <InfoTooltipPriority value="1"/>
-        <Effect index="0" value="AP_WraithMengskResonatingFeedbackInterferenceSwitchInitial"/>
-        <Flags index="AllowMovement" value="1"/>
-        <Flags index="ChannelingMinimum" value="0"/>
-        <Flags index="AutoCast" value="1"/>
-        <Cost>
-            <Vital index="Energy" value="75"/>
-        </Cost>
-        <TargetFilters value="CanHaveEnergy,Visible,HasEnergy;Self,Player,Ally,Neutral,Missile,Stasis,Dead,Hidden,Invulnerable"/>
-        <Range value="5"/>
-        <AutoCastRange value="5"/>
-        <AutoCastValidatorArray value="AP_TargetHasGE40Energy"/>
-        <UninterruptibleArray index="Prep" value="1"/>
-        <UninterruptibleArray index="Cast" value="1"/>
-        <UninterruptibleArray index="Channel" value="1"/>
-        <UninterruptibleArray index="Finish" value="1"/>
-        <ValidatedArray index="Wait" value="1"/>
-        <ValidatedArray index="Channel" value="0"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_WraithMengskResonatingFeedbackInterference" Requirements="AP_HaveWraithMengskVeterancyLevel2"/>
-    </CAbilEffectTarget>
-    <CAbilEffectTarget id="AP_WraithMengskDisruptionWeb">
-        <AbilSetId value="AP_CorsairMPDisruptionWeb"/>
-        <EditorCategories value="AbilityorEffectType:Units"/>
-        <Effect index="0" value="AP_WraithMengskDisruptionWebCreatePersistentSet"/>
-        <Flags index="AllowMovement" value="1"/>
-        <Flags index="AutoCast" value="1"/>
-        <Flags index="NoDeceleration" value="1"/>
-        <Cost>
-            <Vital index="Energy" value="125"/>
-        </Cost>
-        <Range value="9"/>
-        <AutoCastFilters value="Visible;Player,Ally,Neutral"/>
-        <AutoCastRange value="9"/>
-        <AutoCastValidatorArray value="noMarkers"/>
-        <AutoCastValidatorArray value="AP_IsNotDisruptionWebbed"/>
-        <AutoCastValidatorArray value="TargetIsGround"/>
-        <AutoCastValidatorArray value="TargetCanAttack"/>
-        <AutoCastValidatorArray value="AP_DisruptionWebFilters"/>
-        <CursorEffect value="AP_WraithMengskDisruptionWebSearch"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_WraithMengskDisruptionWeb" Requirements="AP_HaveWraithMengskVeterancyLevel4"/>
     </CAbilEffectTarget>
     <CAbilEffectTarget id="AP_GuardianExplosiveSpores">
         <Alignment value="Negative"/>
@@ -17075,4 +17077,129 @@
         <CmdButtonArray index="Execute" DefaultButtonFace="AP_PsiSpireStorm"/>
         <AutoCastValidatorArray value="AP_PsiSpireAutocast"/>
     </CAbilEffectTarget>
+    <CAbilEffectInstant id="AP_VikingMengskUnlockRank3">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Flags index="Transient" value="1"/>
+        <Effect index="0" value="AP_VikingMengskUnlockRank3Set"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_PromotionGranted" Requirements="AP_VikingMengskUnlockRank3"/>
+    </CAbilEffectInstant>
+    <CAbilEffectInstant id="AP_WraithMengskUnlockRank3">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Flags index="Transient" value="1"/>
+        <Effect index="0" value="AP_WraithMengskUnlockRank3Set"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_PromotionGranted" Requirements="AP_WraithMengskUnlockRank3"/>
+    </CAbilEffectInstant>
+    <CAbilBehavior id="AP_WraithMengskCloak">
+        <AbilSetId value="Clok"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <CmdButtonArray index="On" DefaultButtonFace="AP_WraithMengskCloakOn">
+            <Flags index="ToSelection" value="1"/>
+        </CmdButtonArray>
+        <CmdButtonArray index="Off" DefaultButtonFace="AP_WraithMengskCloakOff">
+            <Flags index="ToSelection" value="1"/>
+        </CmdButtonArray>
+        <Flags index="Toggle" value="1"/>
+        <Flags index="Transient" value="1"/>
+        <Cost>
+            <Vital index="Energy" value="25"/>
+        </Cost>
+        <BehaviorArray value="AP_WraithMengskCloak"/>
+    </CAbilBehavior>
+    <CAbilEffectTarget id="AP_WraithMengskToxicCanister">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Effect index="0" value="AP_WraithMengskToxicLaunch"/>
+        <Flags index="AllowMovement" value="1"/>
+        <Flags index="NoDeceleration" value="1"/>
+        <Flags index="AutoCast" value="1"/>
+        <Flags index="AutoCastOn" value="1"/>
+        <Cost>
+            <Cooldown Link="Abil/AP_WraithMengskToxicCanister" Location="Unit" TimeUse="2"/>
+            <Charge Link="Abil/AP_WraithMengskToxicCanister" Location="Unit">
+                <CountMax value="1"/>
+                <CountStart value="1"/>
+                <CountUse value="1"/>
+                <TimeUse value="30"/>
+                <HideCount value="1"/>
+            </Charge>
+        </Cost>
+        <Range value="8"/>
+        <AutoCastRange value="8"/>
+        <AutoCastFilters value="Visible;Self,Player,Ally,Neutral,Structure,Missile,Item,Stasis,Dead,Hidden,Invulnerable"/>
+        <AutoCastValidatorArray value="AP_WraithMengskToxicNotPoisoned"/>
+        <TargetFilters value="-;Self,Player,Ally,Neutral,Missile,Item,Stasis,Dead,Hidden,Invulnerable"/>
+        <CursorEffect value="AP_WraithMengskToxicPoisonSearch"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_WraithMengskToxicCanister" Requirements="AP_HaveWraithMengskVeterancyLevel2"/>
+    </CAbilEffectTarget>
+    <CAbilEffectInstant id="AP_LiberatorMengskUnlockRank3">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Flags index="Transient" value="1"/>
+        <Effect index="0" value="AP_LiberatorMengskUnlockRank3Set"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_PromotionGranted" Requirements="AP_LiberatorMengskUnlockRank3"/>
+    </CAbilEffectInstant>
+    <CAbilEffectInstant id="AP_BattlecruiserMengskUnlockRank3">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Flags index="Transient" value="1"/>
+        <Effect index="0" value="AP_BattlecruiserMengskUnlockRank3Set"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_PromotionGranted" Requirements="AP_BattlecruiserMengskUnlockRank3"/>
+    </CAbilEffectInstant>
+    <CAbilEffectTarget id="AP_BattlecruiserMengskTacticalMissileArray" parent="AP_GhostMengskNuke">
+        <Flags index="Transient" value="1"/>
+        <Arc value="360"/>
+        <PrepTime index="0" value="0"/>
+        <CastIntroTime index="0" value="0"/>
+        <CastOutroTime index="0" value="0"/>
+        <FinishTime index="0" value="0"/>
+        <CancelableArray index="Channel" value="0"/>
+        <UninterruptibleArray index="Channel" value="0"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_BattlecruiserMengskTacticalMissileArray" Requirements="AP_BattlecruiserMengskTacticalMissileArray"/>
+    </CAbilEffectTarget>
+    <CAbilEffectTarget id="AP_RoyalGuardStationHeal">
+        <Alignment value="Positive"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Structures"/>
+        <Flags index="AutoCast" value="1"/>
+        <Flags index="AutoCastOn" value="1"/>
+        <Flags index="ReExecutable" value="1"/>
+        <Flags index="Smart" value="1"/>
+        <Effect index="0" value="AP_RoyalGuardStationHealSwitch"/>
+        <TargetFilters value="Visible;Self,Ally,Enemy,Neutral,Structure,Missile,UnderConstruction,Uncommandable,Dead,Hidden,Invulnerable,Stasis"/>
+        <TargetSorts RequestCount="1">
+            <SortArray value="TSLifeFraction"/>
+            <SortArray value="TSDistance"/>
+        </TargetSorts>
+        <Range value="5"/>
+        <Arc value="360"/>
+        <AutoCastAcquireLevel value="Defensive"/>
+        <AutoCastFilters value="Visible;Self,Ally,Enemy,Neutral,Structure,Missile,UnderConstruction,Uncommandable,Dead,Hidden,Invulnerable,Stasis"/>
+        <AutoCastRange value="5"/>
+        <AutoCastValidatorArray value="AP_RoyalGuardStationHealValid"/>
+        <AutoCastValidatorArray value="AP_RoyalGuardStationHealHasEnergy"/>
+        <SmartValidatorArray value="AP_RoyalGuardStationHealValid"/>
+        <Marker Link="Abil/AP_RoyalGuardStationHeal"/>
+        <UseMarkerArray index="Approach" value="0"/>
+        <UseMarkerArray index="Prep" value="0"/>
+        <DefaultError value="RequiresHealTarget"/>
+        <AcquireAttackers value="1"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_RoyalGuardStationHeal" Requirements="AP_RoyalGuardStationRequireParent"/>
+    </CAbilEffectTarget>
+    <CAbilBuild default="1" id="AP_MengskProductionAddOns" parent="TerranAddOns">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Structures"/>
+        <InfoArray index="Build1" Unit="AP_RoyalGuardAcademy" Time="25">
+            <Button DefaultButtonFace="AP_RoyalGuardAcademyBuild" State="Restricted" Requirements="AP_BuildRoyalIndoctrinator"/>
+        </InfoArray>
+        <InfoArray index="Build2" Unit="AP_RoyalGuardHealingStation" Time="25">
+            <Button DefaultButtonFace="AP_RoyalGuardHealingStationBuild" State="Restricted"/>
+        </InfoArray>
+    </CAbilBuild>
+    <CAbilBuild id="AP_BarracksMengskAcademyAddOns" parent="AP_MengskProductionAddOns">
+        <Name value="Abil/Name/AP_BarracksMengskAcademyAddOns"/>
+        <BuildMorphAbil value="AP_BarracksMengskLiftOff"/>
+    </CAbilBuild>
+    <CAbilBuild id="AP_FactoryMengskAcademyAddOns" parent="AP_MengskProductionAddOns">
+        <Name value="Abil/Name/AP_FactoryMengskAcademyAddOns"/>
+        <BuildMorphAbil value="AP_FactoryMengskLiftOff"/>
+    </CAbilBuild>
+    <CAbilBuild id="AP_StarportMengskAcademyAddOns" parent="AP_MengskProductionAddOns">
+        <Name value="Abil/Name/AP_StarportMengskAcademyAddOns"/>
+        <BuildMorphAbil value="AP_StarportMengskLiftOff"/>
+    </CAbilBuild>
 </Catalog>

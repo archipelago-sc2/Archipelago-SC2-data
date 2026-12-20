@@ -26,6 +26,9 @@ void lib5BD4895D_InitVariables () {
 
     lib5BD4895D_InitVariables_completed = true;
 
+    for (init_i = 0; init_i <= lib5BD4895D_gv_aP_Core_LOCATIONS_PER_MAP; init_i += 1) {
+        lib5BD4895D_gv_aP_Core_locationName[init_i] = "";
+    }
     lib5BD4895D_gv_aP_Core_affectedPlayers = PlayerGroupSingle(lib5BD4895D_gf_AP_Core_getUser());
     for (init_i = 0; init_i <= 20; init_i += 1) {
         lib5BD4895D_gv_aP_Core_playerFactions[init_i] = "";
@@ -44,6 +47,12 @@ void lib5BD4895D_InitVariables () {
     lib5BD4895D_gv_aP_Core_Faction_NOVA = "nova";
     lib5BD4895D_gv_aP_Core_blackScreen_dialog = c_invalidDialogId;
     lib5BD4895D_gv_aP_Core_blackScreen = c_invalidDialogControlId;
+    for (init_i = 0; init_i <= lib5BD4895D_gv_aP_Core_NEXT_MAP_MAX_COUNT; init_i += 1) {
+        lib5BD4895D_gv_aP_Core_NextMapNames[init_i] = "";
+    }
+    for (init_i = 0; init_i <= lib5BD4895D_gv_aP_Core_NEXT_MAP_MAX_COUNT; init_i += 1) {
+        lib5BD4895D_gv_aP_Core_NextMapPaths[init_i] = "";
+    }
     for (init_i = 0; init_i <= lib5BD4895D_gv_aP_Core_BANK_MESSAGES_KEY_LIMIT; init_i += 1) {
         lib5BD4895D_gv_aP_Core_bankMessageBuffer[init_i] = "";
     }
@@ -59,6 +68,7 @@ void lib5BD4895D_InitVariables () {
     for (init_i = 0; init_i <= 7; init_i += 1) {
         lib5BD4895D_gv_aP_Core_rainbowColors[init_i] = 1;
     }
+    lib5BD4895D_gv_aP_Core_PreviousVespeneBuildingLocation = RegionGetCenter(RegionEntireMap());
     lib5BD4895D_gv_aP_Core_tradeFlavorName = "Void Trade";
     lib5BD4895D_gv_aP_Core_objectiveUsedCategories = 4;
     lib5BD4895D_gv_aP_Core_objectiveDefaultTimer = TimerCreate();
@@ -200,6 +210,16 @@ string lib5BD4895D_gf_AP_Core_getUserFaction () {
     return lib5BD4895D_gv_aP_Core_playerFactions[lib5BD4895D_gf_AP_Core_getUser()];
 }
 
+void lib5BD4895D_gf_AP_Core_StartNextMap (string lp_path) {
+    // Automatic Variable Declarations
+    // Implementation
+    TextExpressionSetToken("Param/Expression/lib_5BD4895D_4A4A4771", "A", StringToText(lp_path));
+    TriggerDebugOutput(1, TextExpressionAssemble("Param/Expression/lib_5BD4895D_4A4A4771"), false);
+    GameSetNextMap(lp_path);
+    lib5BD4895D_gf_AP_Core_bankUpdate(lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_NEXT);
+    GameOver(lib5BD4895D_gf_AP_Core_getUser(), c_gameOverVictory, false, false);
+}
+
 int lib5BD4895D_gf_AP_Core_bankGetOldestBankBackupId (bank lp_bank) {
     // Variable Declarations
     int lv_id;
@@ -257,17 +277,38 @@ bool auto_lib5BD4895D_gf_AP_Core_bankCoreOptionsRead_TriggerFunc (bool testConds
     bool lv_loadFinishReceived;
 
     // Automatic Variable Declarations
+    const int autoCC1E01A0_ae = lib5BD4895D_gv_aP_Core_LOCATIONS_PER_MAP;
+    const int autoCC1E01A0_ai = 1;
+    const int auto52FA54C7_ae = lib5BD4895D_gv_aP_Core_NEXT_MAP_MAX_COUNT;
+    const int auto52FA54C7_ai = 1;
+
     // Variable Initialization
     lv_section = "";
     lv_key = "";
     lv_value = "";
 
     // Implementation
+    lv_section = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_SECTION_LOCATION_NAMES;
+    lv_index = 0;
+    for ( ; ( (autoCC1E01A0_ai >= 0 && lv_index <= autoCC1E01A0_ae) || (autoCC1E01A0_ai < 0 && lv_index >= autoCC1E01A0_ae) ) ; lv_index += autoCC1E01A0_ai ) {
+        lv_key = (lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_LOCATION_NAME + IntToString(lv_index));
+        if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
+            lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
+            lib5BD4895D_gv_aP_Core_locationName[lv_index] = lv_value;
+        }
+
+    }
     lv_section = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_SECTION_CORE_OPTIONS;
     lv_key = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_STARTING_RESOURCES;
     if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
         lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
         lib5BD4895D_gf_AP_Core_giveStartingResources(lv_value);
+    }
+
+    lv_key = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_BIGGER_RESOURCE_FIELDS;
+    if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
+        lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
+        lib5BD4895D_gf_AP_Core_giveBiggerResourceFields(lv_value);
     }
 
     lv_key = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_FACTION_COLORS;
@@ -282,6 +323,33 @@ bool auto_lib5BD4895D_gf_AP_Core_bankCoreOptionsRead_TriggerFunc (bool testConds
         lib5BD4895D_gf_AP_Core_uncollectedLocations(lv_value);
     }
 
+    lv_key = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_NEXT_MAP;
+    if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
+        lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
+        lib5BD4895D_gf_AP_Core_StartNextMap(lv_value);
+    }
+
+    lv_key = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_NEXT_MAP_UNFINISHED_COUNT;
+    if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
+        lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
+        lib5BD4895D_gv_aP_Core_NextMapUnfinishedCount = StringToInt(lv_value);
+    }
+
+    lv_index = 1;
+    for ( ; ( (auto52FA54C7_ai >= 0 && lv_index <= auto52FA54C7_ae) || (auto52FA54C7_ai < 0 && lv_index >= auto52FA54C7_ae) ) ; lv_index += auto52FA54C7_ai ) {
+        lv_key = (lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_NEXT_MAP_NAME + IntToString(lv_index));
+        if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
+            lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
+            lib5BD4895D_gv_aP_Core_NextMapNames[(lv_index-1)] = lv_value;
+        }
+
+        lv_key = (lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_NEXT_MAP_PATH + IntToString(lv_index));
+        if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
+            lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
+            lib5BD4895D_gv_aP_Core_NextMapPaths[(lv_index-1)] = lv_value;
+        }
+
+    }
     AP_Core_SaveLoad_OnCoreOptionsRead();
     lv_key = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_LOAD_FINISHED;
     if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
@@ -522,9 +590,21 @@ void lib5BD4895D_gf_AP_Core_bankVoidTradeSendReceiveRequest (unit lp_voidTrainUn
     BankSectionRemove(lib5BD4895D_gv_aP_Core_bankVoidTradeSend, lv_section);
 }
 
-void lib5BD4895D_gf_AP_Core_bankUpdatePrompt () {
+void lib5BD4895D_gf_AP_Core_bankUpdate (string lp_value) {
+    // Variable Declarations
+    string lv_section;
+    string lv_key;
+
     // Automatic Variable Declarations
+    // Variable Initialization
+    lv_section = "";
+    lv_key = "";
+
     // Implementation
+    lv_section = lib5BD4895D_gv_aP_Core_BANK_UPDATE_SECTION_UPDATES;
+    lv_key = lib5BD4895D_gv_aP_Core_BANK_UPDATE_KEY_UPDATE;
+    BankSectionRemove(lib5BD4895D_gv_aP_Core_bankUpdate, lv_section);
+    BankValueSetFromString(lib5BD4895D_gv_aP_Core_bankUpdate, lv_section, lv_key, lp_value);
     BankSave(lib5BD4895D_gv_aP_Core_bankUpdate);
 }
 
@@ -723,7 +803,17 @@ void lib5BD4895D_gf_AP_Core_setFactionColor (string lp_faction, int lp_colorInde
     }
 }
 
+trigger auto_lib5BD4895D_gf_AP_Core_onLoadFinished_Trigger = null;
+
 void lib5BD4895D_gf_AP_Core_onLoadFinished () {
+    if (auto_lib5BD4895D_gf_AP_Core_onLoadFinished_Trigger == null) {
+        auto_lib5BD4895D_gf_AP_Core_onLoadFinished_Trigger = TriggerCreate("auto_lib5BD4895D_gf_AP_Core_onLoadFinished_TriggerFunc");
+    }
+
+    TriggerExecute(auto_lib5BD4895D_gf_AP_Core_onLoadFinished_Trigger, false, false);
+}
+
+bool auto_lib5BD4895D_gf_AP_Core_onLoadFinished_TriggerFunc (bool testConds, bool runActions) {
     // Variable Declarations
     int lv_currentPlayer;
 
@@ -745,8 +835,100 @@ void lib5BD4895D_gf_AP_Core_onLoadFinished () {
     lib5BD4895D_gv_aP_Core_initFinished = true;
     lib5BD4895D_gf_AP_Core_sendLocationLocal(lib5BD4895D_gv_aP_Core_locationInit);
     TriggerExecute(lib5BD4895D_gv_aP_Core_mapInit, true, false);
-    AP_Core_SaveLoad_SyncLocations();
     TriggerSendEvent(lib5BD4895D_gv_aP_Core_LOAD_FINISHED_EVENT);
+    Wait(0.125, c_timeGame);
+    AP_Core_SaveLoad_SyncLocations();
+    return true;
+}
+
+bool lib5BD4895D_gf_AP_Core_IsMineralField (unit lp_u) {
+    // Variable Declarations
+    string lv_type;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_type = "";
+
+    // Implementation
+    lv_type = UnitGetType(lp_u);
+    return (
+        lv_type == "MineralField"
+        || lv_type == "RichMineralField"
+        || lv_type == "UmojanLabMineralField"
+        || lv_type == "BattleStationMineralField"
+        || lv_type == "PurifierMineralField"
+        || lv_type == "PurifierRichMineralField"
+    );
+}
+
+bool lib5BD4895D_gf_AP_Core_IsVespeneGeyser (unit lp_u) {
+    // Variable Declarations
+    string lv_type;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_type = "";
+
+    // Implementation
+    lv_type = UnitGetType(lp_u);
+    return (
+        lv_type == "VespeneGeyser"
+        || lv_type == "RichVespeneGeyser"
+        || lv_type == "SpacePlatformGeyser"
+        || lv_type == "ProtossVespeneGeyser"
+        || lv_type == "PurifierVespeneGeyser"
+        || lv_type == "ShakurasVespeneGeyser"
+        || lv_type == "Refinery"
+        || lv_type == "Extractor"
+        || lv_type == "Assimilator"
+        || lv_type == "AP_Refinery"
+        || lv_type == "AP_Extractor"
+        || lv_type == "AP_Assimilator"
+        || lv_type == "AP_AssimilatorProtossGeyser"
+        || lv_type == "AP_AssimilatorPurifierGeyser"
+        || lv_type == "AP_AssimilatorShakurasGeyser"
+        || lv_type == "AP_RefineryRich"
+        || lv_type == "AP_ExtractorRich"
+        || lv_type == "AP_AssimilatorRich"
+        || lv_type == "AP_AutomatedRefinery"
+        || lv_type == "AP_AutomatedExtractor"
+        || lv_type == "AP_AutomatedAssimilator"
+        || lv_type == "AP_AutomatedRefineryRich"
+        || lv_type == "AP_AutomatedExtractorRich"
+        || lv_type == "AP_AutomatedAssimilatorRich"
+    );
+}
+
+bool lib5BD4895D_gf_AP_Core_IsVespeneBuilding (unit lp_u) {
+    // Variable Declarations
+    string lv_type;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_type = "";
+
+    // Implementation
+    lv_type = UnitGetType(lp_u);
+    return (
+        lv_type == "Refinery"
+        || lv_type == "Extractor"
+        || lv_type == "Assimilator"
+        || lv_type == "AP_Refinery"
+        || lv_type == "AP_Extractor"
+        || lv_type == "AP_Assimilator"
+        || lv_type == "AP_AssimilatorProtossGeyser"
+        || lv_type == "AP_AssimilatorPurifierGeyser"
+        || lv_type == "AP_AssimilatorShakurasGeyser"
+        || lv_type == "AP_RefineryRich"
+        || lv_type == "AP_ExtractorRich"
+        || lv_type == "AP_AssimilatorRich"
+        || lv_type == "AP_AutomatedRefinery"
+        || lv_type == "AP_AutomatedExtractor"
+        || lv_type == "AP_AutomatedAssimilator"
+        || lv_type == "AP_AutomatedRefineryRich"
+        || lv_type == "AP_AutomatedExtractorRich"
+        || lv_type == "AP_AutomatedAssimilatorRich"
+    );
 }
 
 void lib5BD4895D_gf_AP_Core_giveStartingResources (string lp_inputString) {
@@ -780,6 +962,85 @@ void lib5BD4895D_gf_AP_Core_giveStartingResources (string lp_inputString) {
         lib5BD4895D_gf_AP_Core_giveBonusSupplies(lv_currentPlayer, lv_supplyAmount);
         PlayerModifyPropertyInt(lv_currentPlayer, c_playerPropSuppliesLimit, c_playerPropOperAdd, (lib5BD4895D_gv_aP_Core_BonusMaxSupply - lv_oldBonusMaxSupply));
     }
+}
+
+trigger auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_Trigger = null;
+string auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_lp_inputString;
+
+void lib5BD4895D_gf_AP_Core_giveBiggerResourceFields (string lp_inputString) {
+    auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_lp_inputString = lp_inputString;
+
+    if (auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_Trigger == null) {
+        auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_Trigger = TriggerCreate("auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_TriggerFunc");
+    }
+
+    TriggerExecute(auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_Trigger, false, false);
+}
+
+bool auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_TriggerFunc (bool testConds, bool runActions) {
+    string lp_inputString = auto_lib5BD4895D_gf_AP_Core_giveBiggerResourceFields_lp_inputString;
+
+    // Variable Declarations
+    int lv_biggerMineralFields;
+    int lv_biggerVespeneGeysers;
+    fixed lv_mineralFactor;
+    fixed lv_vespeneFactor;
+    int lv_old;
+    int lv_new;
+    unitgroup lv_g;
+
+    // Automatic Variable Declarations
+    fixed auto1852CC6F_at;
+    unitgroup autoDD576E87_g;
+    int autoDD576E87_u;
+    unit autoDD576E87_var;
+
+    // Variable Initialization
+    lv_biggerMineralFields = StringToInt(StringWord(lp_inputString, 1));
+    lv_biggerVespeneGeysers = StringToInt(StringWord(lp_inputString, 2));
+    lv_mineralFactor = (0.01 * (100 + 1 * lv_biggerMineralFields));
+    lv_vespeneFactor = (0.01 * (100 + 1 * lv_biggerVespeneGeysers));
+    lv_g = UnitGroupEmpty();
+
+    // Implementation
+    lib5BD4895D_gv_aP_Core_MineralFieldFactor = MaxF(lv_mineralFactor, 1.0);
+    lib5BD4895D_gv_aP_Core_VespeneGeyserFactor = MaxF(lv_vespeneFactor, 1.0);
+    auto1852CC6F_at = 0;
+    while (!((lib5BD4895D_gv_aP_Core_initFinished == true)) && auto1852CC6F_at <= 10.0) {
+        Wait(0.0625, c_timeGame);
+        auto1852CC6F_at = auto1852CC6F_at + 0.0625;
+    }
+    Wait(0.25, c_timeGame);
+    TriggerEnable(lib5BD4895D_gt_AP_Core_fixResourceFields, true);
+    TriggerEnable(lib5BD4895D_gt_AP_Core_fixResourceFieldChanges, true);
+    UnitGroupAddUnitGroup(lv_g, UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilter((1 << c_targetFilterRawResource), 0, 0, 0), 0));
+    UnitGroupAddUnitGroup(lv_g, UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilter((1 << c_targetFilterHarvestableResource), 0, 0, 0), 0));
+    UnitGroupAddUnitGroup(lv_g, UnitGroup(null, c_playerAny, RegionEntireMap(), UnitFilter((1 << c_targetFilterGround) | (1 << c_targetFilterStructure), 0, 0, 0), 0));
+    autoDD576E87_g = lv_g;
+    autoDD576E87_u = UnitGroupCount(autoDD576E87_g, c_unitCountAll);
+    for (;; autoDD576E87_u -= 1) {
+        autoDD576E87_var = UnitGroupUnitFromEnd(autoDD576E87_g, autoDD576E87_u);
+        if (autoDD576E87_var == null) { break; }
+        if ((DataTableGetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(autoDD576E87_var)))) > 0)) {
+            continue;
+        }
+
+        if ((lib5BD4895D_gf_AP_Core_IsMineralField(autoDD576E87_var) == true)) {
+            lv_old = UnitGetPropertyInt(autoDD576E87_var, c_unitPropResources, c_unitPropCurrent);
+            lv_new = FixedToInt((lib5BD4895D_gv_aP_Core_MineralFieldFactor*lv_old));
+            UnitSetPropertyFixed(autoDD576E87_var, c_unitPropResources, lv_new);
+            DataTableSetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(autoDD576E87_var))), lv_new);
+        }
+
+        if ((lib5BD4895D_gf_AP_Core_IsVespeneGeyser(autoDD576E87_var) == true)) {
+            lv_old = UnitGetPropertyInt(autoDD576E87_var, c_unitPropResources, c_unitPropCurrent);
+            lv_new = FixedToInt((lib5BD4895D_gv_aP_Core_VespeneGeyserFactor*lv_old));
+            UnitSetPropertyFixed(autoDD576E87_var, c_unitPropResources, lv_new);
+            DataTableSetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(autoDD576E87_var))), lv_new);
+        }
+
+    }
+    return true;
 }
 
 trigger auto_lib5BD4895D_gf_AP_Core_setFactionColorHandler_Trigger = null;
@@ -1080,6 +1341,7 @@ void lib5BD4895D_gf_AP_Core_initObjectivePanel () {
     DialogControlHookup(lib5BD4895D_gv_aP_Core_objectivePanel.lv_dialogPanel, c_triggerControlTypePanel, "AP_MasteryObjectiveListBox");
     DialogControlSetVisible(DialogControlLastCreated(), PlayerGroupAll(), false);
     lib5BD4895D_gv_aP_Core_objectivePanel.lv_categories[lib5BD4895D_gf_AP_Core_objectiveCategoryToInteger(lib5BD4895D_ge_APObjectiveCategory_Mastery)].lv_listPanel = DialogControlLastCreated();
+    lib5BD4895D_gv_aP_Core_objectivePanelInitialized = true;
 }
 
 void lib5BD4895D_gf_AP_Core_addObjective (int lp_objective, int lp_category, bool lp_hasCounter, string lp_counterSuffix, int lp_counterValue, int lp_counterMax, bool lp_hasTimer, timer lp_timer, bool lp_hideIfNoLocs) {
@@ -1533,6 +1795,15 @@ void lib5BD4895D_gf_AP_Core_setObjectiveVisibility (int lp_objective, bool lp_vi
         lib5BD4895D_gf_AP_Core_objectiveThreadedWriteout(lv_categoryindex, lv_objectiveindex, false);
     }
     lib5BD4895D_gf_AP_Core_resizeObjectivePanel();
+}
+
+void lib5BD4895D_gf_AP_Core_showHideObjectivePanel (bool lp_visibility) {
+    // Automatic Variable Declarations
+    // Implementation
+    if (true) {
+    }
+
+    DialogControlSetVisible(lib5BD4895D_gv_aP_Core_objectivePanel.lv_dialogPanel, PlayerGroupAll(), lp_visibility);
 }
 
 trigger auto_lib5BD4895D_gf_AP_Core_objectiveThreadedWriteout_Trigger = null;
@@ -2452,6 +2723,7 @@ bool lib5BD4895D_gt_AP_Core_bankUpdateInit_Func (bool testConds, bool runActions
     lv_user = lib5BD4895D_gf_AP_Core_getUser();
     BankLoad(lib5BD4895D_gv_aP_Core_BANK_UPDATE_FILE_NAME, lv_user);
     lib5BD4895D_gv_aP_Core_bankUpdate = BankLastCreated();
+    BankSave(BankLastCreated());
     return true;
 }
 
@@ -2528,12 +2800,22 @@ bool lib5BD4895D_gt_AP_Core_bankStartLoop_Func (bool testConds, bool runActions)
         Wait(0.0625, c_timeGame);
     }
     while (true) {
+        if ((lib5BD4895D_gv_aP_Core_gameOver == true)) {
+            break;
+        }
+
         lib5BD4895D_gf_AP_Core_bankMessageLoop();
         Wait(0.5, c_timeGame);
         lib5BD4895D_gf_AP_Core_bankVoidTradeReceiveLoop();
         Wait(0.5, c_timeGame);
         lib5BD4895D_gf_AP_Core_bankCoreOptionsLoop();
         Wait(0.5, c_timeGame);
+    }
+    while (true) {
+        lib5BD4895D_gf_AP_Core_bankCoreOptionsLoop();
+        lib5BD4895D_gf_AP_Core_bankMessageLoop();
+        lib5BD4895D_gf_AP_Core_bankVoidTradeReceiveLoop();
+        Wait(0.0625, c_timeGame);
     }
     return true;
 }
@@ -2689,6 +2971,127 @@ void lib5BD4895D_gt_AP_Core_rainbowColorsInit_Init () {
 }
 
 //--------------------------------------------------------------------------------------------------
+// Trigger: AP_Core_fixResourceFields
+//--------------------------------------------------------------------------------------------------
+bool lib5BD4895D_gt_AP_Core_fixResourceFields_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_old;
+    int lv_new;
+    unitgroup lv_stackedGeysers;
+
+    // Automatic Variable Declarations
+    unitgroup auto2D433E24_g;
+    int auto2D433E24_u;
+    unit auto2D433E24_var;
+    unitgroup auto1340744E_g;
+    int auto1340744E_u;
+    unit auto1340744E_var;
+
+    // Variable Initialization
+    lv_stackedGeysers = UnitGroupEmpty();
+
+    // Conditions
+    if (testConds) {
+        if (!(((lib5BD4895D_gf_AP_Core_IsMineralField(EventUnit()) == true) || (lib5BD4895D_gf_AP_Core_IsVespeneGeyser(EventUnit()) == true)))) {
+            return false;
+        }
+
+        if (!((DataTableGetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(EventUnit())))) == 0))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    if ((lib5BD4895D_gf_AP_Core_IsVespeneGeyser(EventUnit()) == true)) {
+        auto2D433E24_g = UnitGroup(null, c_playerAny, RegionCircle(UnitGetPosition(EventUnit()), 1.0), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+        auto2D433E24_u = UnitGroupCount(auto2D433E24_g, c_unitCountAll);
+        for (;; auto2D433E24_u -= 1) {
+            auto2D433E24_var = UnitGroupUnitFromEnd(auto2D433E24_g, auto2D433E24_u);
+            if (auto2D433E24_var == null) { break; }
+            if ((lib5BD4895D_gf_AP_Core_IsVespeneGeyser(auto2D433E24_var) == true)) {
+                UnitGroupAdd(lv_stackedGeysers, auto2D433E24_var);
+                lv_new = MaxI(DataTableGetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(auto2D433E24_var)))), lv_new);
+            }
+
+        }
+        if ((lv_new > 0)) {
+            auto1340744E_g = lv_stackedGeysers;
+            auto1340744E_u = UnitGroupCount(auto1340744E_g, c_unitCountAll);
+            for (;; auto1340744E_u -= 1) {
+                auto1340744E_var = UnitGroupUnitFromEnd(auto1340744E_g, auto1340744E_u);
+                if (auto1340744E_var == null) { break; }
+                UnitSetPropertyFixed(auto1340744E_var, c_unitPropResources, lv_new);
+                DataTableSetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(auto1340744E_var))), lv_new);
+            }
+            return true;
+        }
+
+    }
+
+    lv_old = UnitGetPropertyInt(EventUnit(), c_unitPropResources, c_unitPropCurrent);
+    if ((lib5BD4895D_gf_AP_Core_IsMineralField(EventUnit()) == true)) {
+        lv_new = FixedToInt((lib5BD4895D_gv_aP_Core_MineralFieldFactor*lv_old));
+    }
+    else {
+        lv_new = FixedToInt((lib5BD4895D_gv_aP_Core_VespeneGeyserFactor*lv_old));
+    }
+    UnitSetPropertyFixed(EventUnit(), c_unitPropResources, lv_new);
+    DataTableSetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(EventUnit()))), lv_new);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void lib5BD4895D_gt_AP_Core_fixResourceFields_Init () {
+    lib5BD4895D_gt_AP_Core_fixResourceFields = TriggerCreate("lib5BD4895D_gt_AP_Core_fixResourceFields_Func");
+    TriggerEnable(lib5BD4895D_gt_AP_Core_fixResourceFields, false);
+    TriggerAddEventUnitRegion(lib5BD4895D_gt_AP_Core_fixResourceFields, null, RegionEntireMap(), true);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: AP_Core_fixResourceFieldChanges
+//--------------------------------------------------------------------------------------------------
+bool lib5BD4895D_gt_AP_Core_fixResourceFieldChanges_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_old;
+    int lv_new;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Conditions
+    if (testConds) {
+        if (!((EventUnitPropertyChangeInt() < -20))) {
+            return false;
+        }
+
+        if (!(((lib5BD4895D_gf_AP_Core_IsMineralField(EventUnit()) == true) || (lib5BD4895D_gf_AP_Core_IsVespeneGeyser(EventUnit()) == true)))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    lv_old = UnitGetPropertyInt(EventUnit(), c_unitPropResources, c_unitPropCurrent);
+    lv_new = DataTableGetInt(true, ("BiggerResourcesHandled" + IntToString(UnitGetTag(EventUnit()))));
+    UnitSetPropertyFixed(EventUnit(), c_unitPropResources, lv_new);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void lib5BD4895D_gt_AP_Core_fixResourceFieldChanges_Init () {
+    lib5BD4895D_gt_AP_Core_fixResourceFieldChanges = TriggerCreate("lib5BD4895D_gt_AP_Core_fixResourceFieldChanges_Func");
+    TriggerEnable(lib5BD4895D_gt_AP_Core_fixResourceFieldChanges, false);
+    TriggerAddEventUnitProperty(lib5BD4895D_gt_AP_Core_fixResourceFieldChanges, null, c_unitPropResources);
+}
+
+//--------------------------------------------------------------------------------------------------
 // Trigger: AP_Core_tradeStart
 //--------------------------------------------------------------------------------------------------
 bool lib5BD4895D_gt_AP_Core_tradeStart_Func (bool testConds, bool runActions) {
@@ -2791,6 +3194,8 @@ void lib5BD4895D_InitTriggers () {
     lib5BD4895D_gt_AP_Core_onShowButtonChatbox_Init();
     lib5BD4895D_gt_AP_Core_updateChatbox_Init();
     lib5BD4895D_gt_AP_Core_rainbowColorsInit_Init();
+    lib5BD4895D_gt_AP_Core_fixResourceFields_Init();
+    lib5BD4895D_gt_AP_Core_fixResourceFieldChanges_Init();
     lib5BD4895D_gt_AP_Core_tradeStart_Init();
     lib5BD4895D_gt_AP_Core_objectiveTimerUpdate_Init();
 }

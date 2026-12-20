@@ -1,9 +1,9 @@
 //==================================================================================================
-//
+// 
 // Generated Map Script
-//
+// 
 // Name:   A Sinister Turn
-//
+// 
 //==================================================================================================
 include "TriggerLibs/NativeLib"
 include "TriggerLibs/LibertyLib"
@@ -1968,6 +1968,7 @@ bool gt_HybridAllWaves_Func (bool testConds, bool runActions) {
         return true;
     }
 
+    AIAttackWaveSetTargetPlayer(gv_p10_HYBRID_MANIFESTATIONS, PlayerGroupSingle(gv_p1_USER));
     if ((gv_hybridWaves == 1) && (gv_hybridPrisonsAllAlive == true)) {
         AIAttackWaveAddWaypoint(gv_p10_HYBRID_MANIFESTATIONS, PointFromId(36), false);
         TriggerExecute(gt_HybridPrepforWave, true, true);
@@ -2079,7 +2080,6 @@ bool gt_HybridPrepforWave_Func (bool testConds, bool runActions) {
 
     UnitSetPropertyFixed(gv_hybridPhysical, c_unitPropMovementSpeed, gv_hybridMovementSpeed);
     AIAttackWaveUseUnit(gv_p10_HYBRID_MANIFESTATIONS, gv_hybridPhysical);
-    AIAttackWaveSetTargetPlayer(gv_p10_HYBRID_MANIFESTATIONS, PlayerGroupSingle(gv_p1_USER));
     AIAttackWaveSend(gv_p10_HYBRID_MANIFESTATIONS, 0, false);
     BoardShowAll(false, PlayerGroupAll());
     TimerWindowShow(gv_timerWindow, PlayerGroupAll(), false);
@@ -6479,7 +6479,7 @@ bool gt_Victory_Func (bool testConds, bool runActions) {
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/D46EC28D"), (IntToText(gv_obejctivePowerSecondaryBaseUpdate) + StringExternal("Param/Value/1BBFCC0E") + IntToText(gv_obejctivePowerSecondaryBaseTotal)));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/54855580"), IntToText(gv_obejctivePowerSecondaryBaseUpdate));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/82BCFB17"), StringExternal("Param/Value/F2B82ED1"));
-    libCamp_gf_EndCampaignMission(gv_p1_USER, c_gameOverVictory);
+    AP_VictoryScreenOpen();
     return true;
 }
 
