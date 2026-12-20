@@ -12,6 +12,7 @@ include "TriggerLibs/VoidLib"
 include "TriggerLibs/VoidCampaignLib"
 include "TriggerLibs/VoidCampaignMissionLib"
 include "TriggerLibs/VoidCampaignUILib"
+include "Lib15EF4C78"
 include "Lib30B9E51A"
 include "Lib5BD4895D"
 include "LibABFE498B"
@@ -27,6 +28,7 @@ void InitLibs () {
     libVoiC_InitLib();
     libVCMI_InitLib();
     libVCUI_InitLib();
+    lib15EF4C78_InitLib();
     lib30B9E51A_InitLib();
     lib5BD4895D_InitLib();
     libABFE498B_InitLib();
@@ -7047,9 +7049,10 @@ bool gt_CavernsStartingSequence_Func (bool testConds, bool runActions) {
     UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeSupply, false);
     UIAlertClear(gv_pLAYER_01_USER);
     libABFE498B_gf_AP_GrantShadowWalk(gv_artanis);
-    if (UnitGetType(gv_artanis) == "AP_ArtanisHero") {
+    if ((UnitGetType(gv_artanis) == "AP_ArtanisHero")) {
         HelpPanelAddTip(PlayerGroupSingle(gv_pLAYER_01_USER), libNtve_gf_FormatTipTitle(StringExternal("Tip/Name/AP_ArchipelagoChanges"), libNtve_ge_TipType_MissionStrategy), StringExternal("Tip/Description/AP_ArtanisShadowWalk"), StringExternal("Tip/Name/AP_ArchipelagoChanges"), "AP\\Assets\\Textures\\AP_icon.dds");
     }
+
     lib5BD4895D_gf_AP_Core_setObjectiveVisibility(gv_objective_AssembleArmy, false);
     lib5BD4895D_gf_AP_Core_setObjectiveVisibility(gv_objective_TemplePowerStructure, false);
     lib5BD4895D_gf_AP_Core_setObjectiveVisibility(gv_objective_KaraxAndFenixMustSurvive, false);
@@ -7263,6 +7266,10 @@ bool gt_ArtanisHealReminderQ_Func (bool testConds, bool runActions) {
 
     // Actions
     if (!runActions) {
+        return true;
+    }
+
+    if (((UnitGetType(gv_artanis) == "AP_ArtanisHero") && (TechTreeUpgradeCount(gv_pLAYER_01_USER, "AP_ArtanisAstralWind", c_techCountCompleteOnly) == 0))) {
         return true;
     }
 
@@ -10851,9 +10858,9 @@ bool gt_MidTempleCavernsSetup_Func (bool testConds, bool runActions) {
     ActorSend(ActorFromDoodad(DoodadFromId(1463)), "SetOpacity 1.000000");
     ActorSend(ActorFromDoodad(DoodadFromId(58)), "SetOpacity 1.000000");
     gv_artanis = libABFE498B_gf_AP_CreateStoryArtanis(gv_pLAYER_01_USER, PointFromId(57));
-    if (UnitGetType(gv_artanis) == "AP_ArtanisHero") {
+    if ((UnitGetType(gv_artanis) == "AP_ArtanisHero")) {
         libVCUI_gf_SetHeroPanelUnit(1, null);
-        lib15EF4C78_gf_SetHeroPanelUnit(1, gv_artanis, gv_pLAYER_01_USER);
+        lib15EF4C78_gf_SetHeroPanelUnitOverride(1, gv_artanis, gv_pLAYER_01_USER);
     }
     else {
         libVCUI_gf_SetHeroPanelUnit(1, gv_artanis);
