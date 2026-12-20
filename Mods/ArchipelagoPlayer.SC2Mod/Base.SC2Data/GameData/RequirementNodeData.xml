@@ -5038,6 +5038,20 @@
     <CRequirementNot id="AP_NotCountBehaviorWormholeModuleInstalledCompleteOnlyAtUnit">
         <OperandArray index="0" value="AP_CountBehaviorWormholeModuleInstalledCompleteOnlyAtUnit"/>
     </CRequirementNot>
+    <CRequirementCountUpgrade id="AP_CountUpgradeCanInstallMothershipAiurBlackHoleCompleteOnly">
+        <Count Link="AP_CanInstallMothershipAiurBlackHole" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementAnd id="AP_AndCanInstallMothershipAiurBlackHoleCompleteOnly">
+        <OperandArray value="AP_CountUpgradeCanInstallMothershipAiurBlackHoleCompleteOnly"/>
+        <OperandArray value="AP_NotCountBehaviorBlackHoleInstalledCompleteOnlyAtUnit"/>
+    </CRequirementAnd>
+    <CRequirementCountUpgrade id="AP_CountUpgradeCanInstallMothershipPurifierBlackHoleCompleteOnly">
+        <Count Link="AP_CanInstallMothershipPurifierBlackHole" State="CompleteOnly"/>
+    </CRequirementCountUpgrade>
+    <CRequirementAnd id="AP_AndCanInstallMothershipPurifierBlackHoleCompleteOnly">
+        <OperandArray value="AP_CountUpgradeCanInstallMothershipPurifierBlackHoleCompleteOnly"/>
+        <OperandArray value="AP_NotCountBehaviorBlackHoleInstalledCompleteOnlyAtUnit"/>
+    </CRequirementAnd>
     <CRequirementAnd id="AP_AndCanInstallWormholeModuleCompleteOnly">
         <OperandArray value="AP_CountUpgradeCanInstallWormholeModuleCompleteOnly"/>
         <OperandArray value="AP_NotCountBehaviorWormholeModuleInstalledCompleteOnlyAtUnit"/>
