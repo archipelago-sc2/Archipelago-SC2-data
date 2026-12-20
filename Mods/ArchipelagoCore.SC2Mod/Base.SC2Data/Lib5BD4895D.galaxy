@@ -26,6 +26,9 @@ void lib5BD4895D_InitVariables () {
 
     lib5BD4895D_InitVariables_completed = true;
 
+    for (init_i = 0; init_i <= lib5BD4895D_gv_aP_Core_LOCATIONS_PER_MAP; init_i += 1) {
+        lib5BD4895D_gv_aP_Core_locationName[init_i] = "";
+    }
     lib5BD4895D_gv_aP_Core_affectedPlayers = PlayerGroupSingle(lib5BD4895D_gf_AP_Core_getUser());
     for (init_i = 0; init_i <= 20; init_i += 1) {
         lib5BD4895D_gv_aP_Core_playerFactions[init_i] = "";
@@ -44,6 +47,12 @@ void lib5BD4895D_InitVariables () {
     lib5BD4895D_gv_aP_Core_Faction_NOVA = "nova";
     lib5BD4895D_gv_aP_Core_blackScreen_dialog = c_invalidDialogId;
     lib5BD4895D_gv_aP_Core_blackScreen = c_invalidDialogControlId;
+    for (init_i = 0; init_i <= lib5BD4895D_gv_aP_Core_NEXT_MAP_MAX_COUNT; init_i += 1) {
+        lib5BD4895D_gv_aP_Core_NextMapNames[init_i] = "";
+    }
+    for (init_i = 0; init_i <= lib5BD4895D_gv_aP_Core_NEXT_MAP_MAX_COUNT; init_i += 1) {
+        lib5BD4895D_gv_aP_Core_NextMapPaths[init_i] = "";
+    }
     for (init_i = 0; init_i <= lib5BD4895D_gv_aP_Core_BANK_MESSAGES_KEY_LIMIT; init_i += 1) {
         lib5BD4895D_gv_aP_Core_bankMessageBuffer[init_i] = "";
     }
@@ -201,6 +210,16 @@ string lib5BD4895D_gf_AP_Core_getUserFaction () {
     return lib5BD4895D_gv_aP_Core_playerFactions[lib5BD4895D_gf_AP_Core_getUser()];
 }
 
+void lib5BD4895D_gf_AP_Core_StartNextMap (string lp_path) {
+    // Automatic Variable Declarations
+    // Implementation
+    TextExpressionSetToken("Param/Expression/lib_5BD4895D_4A4A4771", "A", StringToText(lp_path));
+    TriggerDebugOutput(1, TextExpressionAssemble("Param/Expression/lib_5BD4895D_4A4A4771"), false);
+    GameSetNextMap(lp_path);
+    lib5BD4895D_gf_AP_Core_bankUpdate(lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_NEXT);
+    GameOver(lib5BD4895D_gf_AP_Core_getUser(), c_gameOverVictory, false, false);
+}
+
 int lib5BD4895D_gf_AP_Core_bankGetOldestBankBackupId (bank lp_bank) {
     // Variable Declarations
     int lv_id;
@@ -258,12 +277,27 @@ bool auto_lib5BD4895D_gf_AP_Core_bankCoreOptionsRead_TriggerFunc (bool testConds
     bool lv_loadFinishReceived;
 
     // Automatic Variable Declarations
+    const int autoCC1E01A0_ae = lib5BD4895D_gv_aP_Core_LOCATIONS_PER_MAP;
+    const int autoCC1E01A0_ai = 1;
+    const int auto52FA54C7_ae = lib5BD4895D_gv_aP_Core_NEXT_MAP_MAX_COUNT;
+    const int auto52FA54C7_ai = 1;
+
     // Variable Initialization
     lv_section = "";
     lv_key = "";
     lv_value = "";
 
     // Implementation
+    lv_section = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_SECTION_LOCATION_NAMES;
+    lv_index = 0;
+    for ( ; ( (autoCC1E01A0_ai >= 0 && lv_index <= autoCC1E01A0_ae) || (autoCC1E01A0_ai < 0 && lv_index >= autoCC1E01A0_ae) ) ; lv_index += autoCC1E01A0_ai ) {
+        lv_key = (lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_LOCATION_NAME + IntToString(lv_index));
+        if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
+            lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
+            lib5BD4895D_gv_aP_Core_locationName[lv_index] = lv_value;
+        }
+
+    }
     lv_section = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_SECTION_CORE_OPTIONS;
     lv_key = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_STARTING_RESOURCES;
     if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
@@ -289,6 +323,33 @@ bool auto_lib5BD4895D_gf_AP_Core_bankCoreOptionsRead_TriggerFunc (bool testConds
         lib5BD4895D_gf_AP_Core_uncollectedLocations(lv_value);
     }
 
+    lv_key = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_NEXT_MAP;
+    if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
+        lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
+        lib5BD4895D_gf_AP_Core_StartNextMap(lv_value);
+    }
+
+    lv_key = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_NEXT_MAP_UNFINISHED_COUNT;
+    if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
+        lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
+        lib5BD4895D_gv_aP_Core_NextMapUnfinishedCount = StringToInt(lv_value);
+    }
+
+    lv_index = 1;
+    for ( ; ( (auto52FA54C7_ai >= 0 && lv_index <= auto52FA54C7_ae) || (auto52FA54C7_ai < 0 && lv_index >= auto52FA54C7_ae) ) ; lv_index += auto52FA54C7_ai ) {
+        lv_key = (lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_NEXT_MAP_NAME + IntToString(lv_index));
+        if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
+            lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
+            lib5BD4895D_gv_aP_Core_NextMapNames[(lv_index-1)] = lv_value;
+        }
+
+        lv_key = (lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_NEXT_MAP_PATH + IntToString(lv_index));
+        if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
+            lv_value = BankValueGetAsString(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key);
+            lib5BD4895D_gv_aP_Core_NextMapPaths[(lv_index-1)] = lv_value;
+        }
+
+    }
     AP_Core_SaveLoad_OnCoreOptionsRead();
     lv_key = lib5BD4895D_gv_aP_Core_BANK_CORE_OPTIONS_KEY_LOAD_FINISHED;
     if ((BankKeyExists(lib5BD4895D_gv_aP_Core_bankCoreOptions, lv_section, lv_key) == true)) {
@@ -529,9 +590,21 @@ void lib5BD4895D_gf_AP_Core_bankVoidTradeSendReceiveRequest (unit lp_voidTrainUn
     BankSectionRemove(lib5BD4895D_gv_aP_Core_bankVoidTradeSend, lv_section);
 }
 
-void lib5BD4895D_gf_AP_Core_bankUpdatePrompt () {
+void lib5BD4895D_gf_AP_Core_bankUpdate (string lp_value) {
+    // Variable Declarations
+    string lv_section;
+    string lv_key;
+
     // Automatic Variable Declarations
+    // Variable Initialization
+    lv_section = "";
+    lv_key = "";
+
     // Implementation
+    lv_section = lib5BD4895D_gv_aP_Core_BANK_UPDATE_SECTION_UPDATES;
+    lv_key = lib5BD4895D_gv_aP_Core_BANK_UPDATE_KEY_UPDATE;
+    BankSectionRemove(lib5BD4895D_gv_aP_Core_bankUpdate, lv_section);
+    BankValueSetFromString(lib5BD4895D_gv_aP_Core_bankUpdate, lv_section, lv_key, lp_value);
     BankSave(lib5BD4895D_gv_aP_Core_bankUpdate);
 }
 
@@ -730,7 +803,17 @@ void lib5BD4895D_gf_AP_Core_setFactionColor (string lp_faction, int lp_colorInde
     }
 }
 
+trigger auto_lib5BD4895D_gf_AP_Core_onLoadFinished_Trigger = null;
+
 void lib5BD4895D_gf_AP_Core_onLoadFinished () {
+    if (auto_lib5BD4895D_gf_AP_Core_onLoadFinished_Trigger == null) {
+        auto_lib5BD4895D_gf_AP_Core_onLoadFinished_Trigger = TriggerCreate("auto_lib5BD4895D_gf_AP_Core_onLoadFinished_TriggerFunc");
+    }
+
+    TriggerExecute(auto_lib5BD4895D_gf_AP_Core_onLoadFinished_Trigger, false, false);
+}
+
+bool auto_lib5BD4895D_gf_AP_Core_onLoadFinished_TriggerFunc (bool testConds, bool runActions) {
     // Variable Declarations
     int lv_currentPlayer;
 
@@ -752,8 +835,10 @@ void lib5BD4895D_gf_AP_Core_onLoadFinished () {
     lib5BD4895D_gv_aP_Core_initFinished = true;
     lib5BD4895D_gf_AP_Core_sendLocationLocal(lib5BD4895D_gv_aP_Core_locationInit);
     TriggerExecute(lib5BD4895D_gv_aP_Core_mapInit, true, false);
-    AP_Core_SaveLoad_SyncLocations();
     TriggerSendEvent(lib5BD4895D_gv_aP_Core_LOAD_FINISHED_EVENT);
+    Wait(0.125, c_timeGame);
+    AP_Core_SaveLoad_SyncLocations();
+    return true;
 }
 
 bool lib5BD4895D_gf_AP_Core_IsMineralField (unit lp_u) {
@@ -1256,6 +1341,7 @@ void lib5BD4895D_gf_AP_Core_initObjectivePanel () {
     DialogControlHookup(lib5BD4895D_gv_aP_Core_objectivePanel.lv_dialogPanel, c_triggerControlTypePanel, "AP_MasteryObjectiveListBox");
     DialogControlSetVisible(DialogControlLastCreated(), PlayerGroupAll(), false);
     lib5BD4895D_gv_aP_Core_objectivePanel.lv_categories[lib5BD4895D_gf_AP_Core_objectiveCategoryToInteger(lib5BD4895D_ge_APObjectiveCategory_Mastery)].lv_listPanel = DialogControlLastCreated();
+    lib5BD4895D_gv_aP_Core_objectivePanelInitialized = true;
 }
 
 void lib5BD4895D_gf_AP_Core_addObjective (int lp_objective, int lp_category, bool lp_hasCounter, string lp_counterSuffix, int lp_counterValue, int lp_counterMax, bool lp_hasTimer, timer lp_timer, bool lp_hideIfNoLocs) {
@@ -1709,6 +1795,15 @@ void lib5BD4895D_gf_AP_Core_setObjectiveVisibility (int lp_objective, bool lp_vi
         lib5BD4895D_gf_AP_Core_objectiveThreadedWriteout(lv_categoryindex, lv_objectiveindex, false);
     }
     lib5BD4895D_gf_AP_Core_resizeObjectivePanel();
+}
+
+void lib5BD4895D_gf_AP_Core_showHideObjectivePanel (bool lp_visibility) {
+    // Automatic Variable Declarations
+    // Implementation
+    if (true) {
+    }
+
+    DialogControlSetVisible(lib5BD4895D_gv_aP_Core_objectivePanel.lv_dialogPanel, PlayerGroupAll(), lp_visibility);
 }
 
 trigger auto_lib5BD4895D_gf_AP_Core_objectiveThreadedWriteout_Trigger = null;
@@ -2628,6 +2723,7 @@ bool lib5BD4895D_gt_AP_Core_bankUpdateInit_Func (bool testConds, bool runActions
     lv_user = lib5BD4895D_gf_AP_Core_getUser();
     BankLoad(lib5BD4895D_gv_aP_Core_BANK_UPDATE_FILE_NAME, lv_user);
     lib5BD4895D_gv_aP_Core_bankUpdate = BankLastCreated();
+    BankSave(BankLastCreated());
     return true;
 }
 
@@ -2704,12 +2800,22 @@ bool lib5BD4895D_gt_AP_Core_bankStartLoop_Func (bool testConds, bool runActions)
         Wait(0.0625, c_timeGame);
     }
     while (true) {
+        if ((lib5BD4895D_gv_aP_Core_gameOver == true)) {
+            break;
+        }
+
         lib5BD4895D_gf_AP_Core_bankMessageLoop();
         Wait(0.5, c_timeGame);
         lib5BD4895D_gf_AP_Core_bankVoidTradeReceiveLoop();
         Wait(0.5, c_timeGame);
         lib5BD4895D_gf_AP_Core_bankCoreOptionsLoop();
         Wait(0.5, c_timeGame);
+    }
+    while (true) {
+        lib5BD4895D_gf_AP_Core_bankCoreOptionsLoop();
+        lib5BD4895D_gf_AP_Core_bankMessageLoop();
+        lib5BD4895D_gf_AP_Core_bankVoidTradeReceiveLoop();
+        Wait(0.0625, c_timeGame);
     }
     return true;
 }
