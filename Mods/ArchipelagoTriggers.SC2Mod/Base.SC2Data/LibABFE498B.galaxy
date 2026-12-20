@@ -31,7 +31,6 @@ void libABFE498B_InitVariables () {
     libABFE498B_gv_aP_Triggers_MapConfig_Mission_Protoss = libABFE498B_gv_aP_Triggers_MapConfig_MISSION_NOT_PROTOSS;
     libABFE498B_gv_aP_Triggers_MapConfig_SoAControllingPlayers = PlayerGroupSingle(lib5BD4895D_gf_AP_Core_getUser());
     libABFE498B_gv_aP_Triggers_Option_gameSpeed = c_gameSpeedNormal;
-    libABFE498B_gv_aP_Triggers_Option_enableNova = true;
     libABFE498B_gv_aP_Triggers_Option_overridePlayerRace = "Neut";
     libABFE498B_gv_aP_Triggers_HeroUnits = UnitGroupEmpty();
     libABFE498B_gv_apHeroChoiceScreen = c_invalidDialogId;
@@ -432,7 +431,6 @@ void libABFE498B_gf_AP_Triggers_setOptions (string lp_inputString) {
     libABFE498B_gv_aP_Triggers_Option_takeOverAIAllies = StringEqual(lv_takeOverAIAllies, "1", c_stringCase);
     libABFE498B_gv_aP_Triggers_Option_missionOrder = StringToInt(lv_missionOrder);
     libABFE498B_gv_aP_Triggers_Option_storyHeroReplacements = StringToInt(lv_storyHeroReplacements);
-    libABFE498B_gv_aP_Triggers_Option_enableNova = StringEqual(lv_storyHeroReplacements, "1", c_stringCase);
     libABFE498B_gv_aP_Triggers_Option_grantStoryLevels = StringToInt(lv_storyLevels);
     libABFE498B_gf_AP_Triggers_setRaceOverride(lv_overrideRace);
     libABFE498B_gf_AP_Triggers_setSoAOptions(StringToInt(lv_soaOptions));
@@ -1370,6 +1368,7 @@ unit libABFE498B_gf_AP_CreateStoryArtanis (int lp_player, point lp_position) {
             libNtve_gf_SetUpgradeLevelForPlayer(lp_player, "AP_ArtanisLightningDash", 1);
             libNtve_gf_SetUpgradeLevelForPlayer(lp_player, "AP_ArtanisAstralWind", 1);
             libNtve_gf_SetUpgradeLevelForPlayer(lp_player, "AP_ArtanisResurgence", 1);
+            libNtve_gf_SetUpgradeLevelForPlayer(lp_player, "AP_ArtanisForceOfWill", 1);
         }
 
         libNtve_gf_CreateUnitsAtPoint2(1, "AP_ArtanisHero", 0, lp_player, lp_position);
