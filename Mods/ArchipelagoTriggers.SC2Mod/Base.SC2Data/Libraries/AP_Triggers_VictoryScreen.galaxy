@@ -473,8 +473,15 @@ bool AP_VictoryScreen_triggerOnButtonPressedFunc (bool testConds, bool runAction
         DialogControlSetEnabled(FrameVictoryScreen, UserGroup, true);
     }
     if (EventDialogControl() == ButtonRestartConfirmYes) {
+        nextMap = AP_Core_SaveLoad_GetMapPath();
+        if (nextMap == "") {
+            PauseGame(false, false);
+            DialogControlSetVisible(FrameRestartConfirm, UserGroup, false);
+            DialogControlSetEnabled(FrameVictoryScreen, UserGroup, true);
+            UIDisplayMessage(UserGroup, c_messageAreaDebug, StringToText("Error restarting map. Relaunch the mission from the Archipelago client."));
+            return true;
+        }
         lib5BD4895D_gf_AP_Core_bankUpdate(lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_RESTART);
-        nextMap = GameMapPath();
     }
     if (EventDialogControl() == ButtonMissionEndConfirmNo) {
         PauseGame(false, false);
