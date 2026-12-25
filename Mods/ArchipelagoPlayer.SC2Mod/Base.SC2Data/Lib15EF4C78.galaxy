@@ -274,6 +274,7 @@ void lib15EF4C78_InitVariables () {
     for (init_i = 0; init_i <= lib15EF4C78_gv_aP_Player_MERC_COOLDOWN_LINK_SIZE; init_i += 1) {
         lib15EF4C78_gv_aP_Player_MercInstantUseIndex[init_i] = -1;
     }
+    lib15EF4C78_gv_aP_Player_AdvancedLarvaPanel = c_invalidDialogControlId;
 }
 
 // Custom Script
@@ -10971,6 +10972,73 @@ void lib15EF4C78_gt_AP_Player_GreaterSpireFixFacing_Init () {
 }
 
 //--------------------------------------------------------------------------------------------------
+// Trigger: AP_Player_OpenAdvancedLarva
+//--------------------------------------------------------------------------------------------------
+bool lib15EF4C78_gt_AP_Player_OpenAdvancedLarva_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_player;
+    unitgroup lv_selected;
+    unitgroup lv_halls;
+    unitgroup lv_larvae;
+    unitgroup lv_result;
+    unit lv_larva;
+    unit lv_hall;
+    int lv_index;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_player = EventPlayer();
+    lv_selected = UnitGroupSelected(lv_player);
+    lv_halls = UnitGroup("AP_Hatchery", lv_player, RegionEntireMap(), UnitFilter(0, 0, 0, (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    lv_larvae = UnitGroup("AP_Larva", lv_player, RegionEntireMap(), UnitFilter(0, 0, 0, (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    lv_result = UnitGroupEmpty();
+    lv_index = UnitGroupCount(lv_larvae, c_unitCountAll);
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    UnitGroupAddUnitGroup(lv_halls, UnitGroup("AP_Lair", lv_player, RegionEntireMap(), UnitFilter(0, 0, 0, (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0));
+    UnitGroupAddUnitGroup(lv_halls, UnitGroup("AP_Hive", lv_player, RegionEntireMap(), UnitFilter(0, 0, 0, (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0));
+    if ((UnitGroupCount(lv_halls, c_unitCountAll) == 0)) {
+        return true;
+    }
+    while ((lv_index > 0)) {
+        lv_larva = UnitGroupUnit(lv_larvae, lv_index);
+        lv_index = (lv_index - 1);
+        lv_hall = UnitGetOriginalCaster(lv_larva);
+        if (((lv_hall == null) || (!(UnitGroupHasUnit(lv_halls, lv_hall))))) {
+            lv_hall = UnitGroupClosestToPoint(lv_halls, UnitGetPosition(lv_larva));
+            if (((lv_hall == null) || (DistanceBetweenPoints(UnitGetPosition(lv_larva), UnitGetPosition(lv_hall)) > 5.0))) {
+                continue;
+            }
+        }
+        if (UnitGroupHasUnit(lv_selected, lv_hall)) {
+            UnitGroupAdd(lv_result, lv_larva);
+        }
+    }
+    if ((UnitGroupCount(lv_result, c_unitCountAll) == 0)) {
+        return true;
+    }
+    UnitClearSelection(lv_player);
+    UnitGroupSelect(lv_result, lv_player, true);
+    if ((lib15EF4C78_gv_aP_Player_AdvancedLarvaPanel == c_invalidDialogControlId)) {
+        DialogControlHookupStandard(c_triggerControlTypeCommandPanel, "UIContainer/ConsoleUIContainer/CommandPanel");
+        lib15EF4C78_gv_aP_Player_AdvancedLarvaPanel = DialogControlLastCreated();
+    }
+
+    libNtve_gf_SetDialogItemSubmenu(lib15EF4C78_gv_aP_Player_AdvancedLarvaPanel, "advm", PlayerGroupSingle(EventPlayer()));
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void lib15EF4C78_gt_AP_Player_OpenAdvancedLarva_Init () {
+    lib15EF4C78_gt_AP_Player_OpenAdvancedLarva = TriggerCreate("lib15EF4C78_gt_AP_Player_OpenAdvancedLarva_Func");
+    TriggerAddEventButtonPressed(lib15EF4C78_gt_AP_Player_OpenAdvancedLarva, c_playerAny, "AP_SelectAdvancedLarva");
+}
+
+//--------------------------------------------------------------------------------------------------
 // Trigger: EmitTransformerLand
 //--------------------------------------------------------------------------------------------------
 bool lib15EF4C78_gt_EmitTransformerLand_Func (bool testConds, bool runActions) {
@@ -11153,6 +11221,7 @@ void lib15EF4C78_InitTriggers () {
     lib15EF4C78_gt_AP_Player_YggdrasilDeathSafety_Init();
     lib15EF4C78_gt_AP_Player_YggdrasilBuildingDeathSafety_Init();
     lib15EF4C78_gt_AP_Player_GreaterSpireFixFacing_Init();
+    lib15EF4C78_gt_AP_Player_OpenAdvancedLarva_Init();
     lib15EF4C78_gt_EmitTransformerLand_Init();
 }
 

@@ -101,6 +101,11 @@ static void UnlockEliteFactory(int player) {
     TechTreeUpgradeAddLevel(player, "AP_UnlockEliteFactory", 1);
 }
 
+static void UnlockEliteFactoryAndArmory(int player) {
+    UnlockEliteFactory(player);
+    UnlockArmory(player);
+}
+
 static void UnlockEliteStarport(int player) {
     TechTreeUpgradeAddLevel(player, "AP_UnlockEliteStarport", 1);
 }
@@ -182,7 +187,7 @@ static void RegisterTerranUnits() {
 
     // Elite Factory
     AP_RegisterTerranUnit(27, "AP_UnlockShockDivision", UnlockEliteFactory);
-    AP_RegisterTerranUnit(28, "AP_UnlockBlackhammer", UnlockEliteFactory);
+    AP_RegisterTerranUnit(28, "AP_UnlockBlackhammer", UnlockEliteFactoryAndArmory);
     AP_RegisterTerranUnit(32, "AP_UnlockBulwarkCompany", UnlockEliteFactory);
 
     // Elite Starport
@@ -2382,6 +2387,8 @@ static void RegisterProtossItems() {
     AP_RegisterProtossItem(207, "AP_CarrierPurifierHangarUpgrade");
 
     // Mothership
+    AP_RegisterProtossItem(285, "AP_CanInstallMothershipAiurBlackHole");
+    AP_RegisterProtossItem(286, "AP_CanInstallMothershipPurifierBlackHole");
     AP_RegisterProtossItem(98, "AP_CanInstallTimeField");
     AP_RegisterProtossItem(99, "AP_CanInstallWormholeModule");
     AP_RegisterProtossItem(100, "AP_MothershipHangarInstallation");
