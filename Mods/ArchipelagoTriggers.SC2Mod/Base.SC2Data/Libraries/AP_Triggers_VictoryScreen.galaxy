@@ -457,8 +457,12 @@ void AP_VictoryScreenOpen() {
 
 bool AP_VictoryScreen_triggerOnButtonPressedFunc (bool testConds, bool runActions) {
     string nextMap = "";
+    string update = "";
     text t;
     int i;
+    if (PreventOpening) {
+        return true;
+    }
     if (EventDialogControl() == ButtonQuit) {
         lib5BD4895D_gf_AP_Core_bankUpdate("Quit");
     }
@@ -473,8 +477,15 @@ bool AP_VictoryScreen_triggerOnButtonPressedFunc (bool testConds, bool runAction
         DialogControlSetEnabled(FrameVictoryScreen, UserGroup, true);
     }
     if (EventDialogControl() == ButtonRestartConfirmYes) {
-        lib5BD4895D_gf_AP_Core_bankUpdate(lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_RESTART);
-        nextMap = GameMapPath();
+        nextMap = AP_Core_SaveLoad_GetMapPath();
+        if (nextMap == "") {
+            PauseGame(false, false);
+            DialogControlSetVisible(FrameRestartConfirm, UserGroup, false);
+            DialogControlSetEnabled(FrameVictoryScreen, UserGroup, true);
+            UIDisplayMessage(UserGroup, c_messageAreaDebug, StringToText("Error restarting map. Relaunch the mission from the Archipelago client."));
+            return true;
+        }
+        update = lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_RESTART;
     }
     if (EventDialogControl() == ButtonMissionEndConfirmNo) {
         PauseGame(false, false);
@@ -501,7 +512,7 @@ bool AP_VictoryScreen_triggerOnButtonPressedFunc (bool testConds, bool runAction
         }
     }
     if (EventDialogControl() == ButtonNextMissionConfirmYes) {
-        lib5BD4895D_gf_AP_Core_bankUpdate(lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_NEXT + IntToString(NextMapIndex));
+        update = lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_NEXT + IntToString(NextMapIndex);
         nextMap = lib5BD4895D_gv_aP_Core_NextMapPaths[NextMapIndex];
     }
     if (EventDialogControl() == ButtonNextMissionConfirmNo) {
@@ -511,7 +522,8 @@ bool AP_VictoryScreen_triggerOnButtonPressedFunc (bool testConds, bool runAction
     if (nextMap != "") {
         log("Transitioning to next mission: " + nextMap);
         PreventOpening = true; // Prevent missions from briefly opening the victory screen on map transition
-        GameSetNextMap(nextMap);
+        lib5BD4895D_gf_AP_Core_SaveLoad_SetNextMap(nextMap);
+        lib5BD4895D_gf_AP_Core_bankUpdate(update);
         GameOver(User, c_gameOverVictory, false, false);
     }
     return true;

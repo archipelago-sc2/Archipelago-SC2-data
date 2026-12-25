@@ -15,7 +15,7 @@ TARGET_LOCALIZATIONS = ["deDE"]
 
 # Files and paths
 CHECKED_FILES = ["GameStrings.txt", "GameHotkeys.txt"]
-CAMPAIGN_PATHS = ["WoL", "HotS", "LotV", "NCO"]
+CAMPAIGN_PATHS = ["WoL", "HotS", "LotV", "NCO", "Custom"]
 
 repo = Repo("./", search_parent_directories=True)
 assert not repo.bare
