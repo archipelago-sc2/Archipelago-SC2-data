@@ -210,12 +210,49 @@ string lib5BD4895D_gf_AP_Core_getUserFaction () {
     return lib5BD4895D_gv_aP_Core_playerFactions[lib5BD4895D_gf_AP_Core_getUser()];
 }
 
+void lib5BD4895D_gf_AP_Core_SaveLoad_SetNextMap (string lp_destination) {
+    // Variable Declarations
+    int lv_folder;
+    bank lv_handoff;
+    text lv_empty;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_empty = StringToText("");
+
+    // Implementation
+    if ((lib5BD4895D_gv_aP_Core_loadedFromSave == true)) {
+        lv_folder = StringFind(lp_destination, "ArchipelagoCampaign/", c_stringNoCase);
+        if ((lv_folder <= 0)) {
+            lv_folder = StringFind(lp_destination, "ArchipelagoCampaign\\", c_stringNoCase);
+        }
+
+        if ((lv_folder > 0)) {
+            BankLoad("ArchipelagoTransition", 1);
+            lv_handoff = BankLastCreated();
+        }
+
+    }
+
+    if ((lv_handoff != null) && (BankName(lv_handoff) == "ArchipelagoTransition")) {
+        BankValueSetFromString(lv_handoff, "Transition", "Destination", StringSub(lp_destination, lv_folder, StringLength(lp_destination)));
+        BankSave(lv_handoff);
+        GameSetNextMap("ArchipelagoCampaign/Custom/ArchipelagoTransition.SC2Map");
+        UISetNextLoadingScreen("AP\\Assets\\Custom\\Textures\\ui_loading_archipelago_transition.dds", lv_empty, StringExternal("UI/ArchipelagoTransition"), lv_empty, lv_empty, false);
+        UISetNextLoadingScreenImageScale(c_scaleAspect);
+        UISetNextLoadingScreenTextPosition(c_anchorCenter, 0, 360, 800, 48);
+    }
+    else {
+        GameSetNextMap(lp_destination);
+    }
+}
+
 void lib5BD4895D_gf_AP_Core_StartNextMap (string lp_path) {
     // Automatic Variable Declarations
     // Implementation
     TextExpressionSetToken("Param/Expression/lib_5BD4895D_4A4A4771", "A", StringToText(lp_path));
     TriggerDebugOutput(1, TextExpressionAssemble("Param/Expression/lib_5BD4895D_4A4A4771"), false);
-    GameSetNextMap(lp_path);
+    lib5BD4895D_gf_AP_Core_SaveLoad_SetNextMap(lp_path);
     lib5BD4895D_gf_AP_Core_bankUpdate(lib5BD4895D_gv_aP_Core_BANK_UPDATE_VALUE_NEXT);
     GameOver(lib5BD4895D_gf_AP_Core_getUser(), c_gameOverVictory, false, false);
 }
@@ -2615,6 +2652,7 @@ bool lib5BD4895D_gt_AP_Core_saveLoaded_Func (bool testConds, bool runActions) {
         return true;
     }
 
+    lib5BD4895D_gv_aP_Core_loadedFromSave = true;
     AP_Core_SaveLoad_OnSaveLoaded();
     return true;
 }

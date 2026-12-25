@@ -1,0 +1,163 @@
+//==================================================================================================
+// 
+// Generated Map Script
+// 
+// Name:   Archipelago Transition
+// 
+//==================================================================================================
+include "TriggerLibs/NativeLib"
+
+//--------------------------------------------------------------------------------------------------
+// Library Initialization
+//--------------------------------------------------------------------------------------------------
+void InitLibs () {
+    libNtve_InitLib();
+}
+
+//--------------------------------------------------------------------------------------------------
+// Global Variables
+//--------------------------------------------------------------------------------------------------
+string gv_transitionDestination;
+
+void InitGlobals () {
+    gv_transitionDestination = "";
+}
+
+//--------------------------------------------------------------------------------------------------
+// Global Function Declarations
+//--------------------------------------------------------------------------------------------------
+string gf_ReadTransitionDestination ();
+
+//--------------------------------------------------------------------------------------------------
+// Trigger Variables
+//--------------------------------------------------------------------------------------------------
+trigger gt_HideTransitionUI;
+trigger gt_ContinueToMission;
+trigger gt_TransitionTimedOut;
+
+//--------------------------------------------------------------------------------------------------
+// Global Functions
+//--------------------------------------------------------------------------------------------------
+string gf_ReadTransitionDestination () {
+    // Variable Declarations
+    bank lv_handoff;
+    string lv_destination;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_destination = "";
+
+    // Implementation
+    BankLoad("ArchipelagoTransition", 1);
+    lv_handoff = BankLastCreated();
+    if ((lv_handoff != null) && (BankName(lv_handoff) == "ArchipelagoTransition") && (BankKeyExists(lv_handoff, "Transition", "Destination") == true)) {
+        lv_destination = BankValueGetAsString(lv_handoff, "Transition", "Destination");
+        BankSectionRemove(lv_handoff, "Transition");
+        BankSave(lv_handoff);
+        if (((StringFind(lv_destination, "ArchipelagoCampaign/", c_stringNoCase) == 1) || (StringFind(lv_destination, "ArchipelagoCampaign\\", c_stringNoCase) == 1)) && (StringFind(lv_destination, "..", c_stringCase) <= 0) && (StringContains(lv_destination, ".SC2Map", c_stringEnd, c_stringNoCase) == true) && (StringContains(lv_destination, "ArchipelagoTransition.SC2Map", c_stringEnd, c_stringNoCase) == false)) {
+            return lv_destination;
+        }
+
+    }
+
+    return "";
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Hide Transition UI
+//--------------------------------------------------------------------------------------------------
+bool gt_HideTransitionUI_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    playergroup lv_players;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    lv_players = PlayerGroupAll();
+    UISetMode(lv_players, c_uiModeFullscreen, c_transitionDurationImmediate);
+    UISetFrameVisible(lv_players, c_syncFrameTypeMenuBar, false);
+    UISetFrameVisible(lv_players, c_syncFrameTypeConsolePanel, false);
+    UISetFrameVisible(lv_players, c_syncFrameTypeMinimapPanel, false);
+    UISetWorldVisible(lv_players, false);
+    UISetCursorVisible(lv_players, false);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_HideTransitionUI_Init () {
+    gt_HideTransitionUI = TriggerCreate("gt_HideTransitionUI_Func");
+    TriggerAddEventMapInit(gt_HideTransitionUI);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Continue to Mission
+//--------------------------------------------------------------------------------------------------
+bool gt_ContinueToMission_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    if ((gv_transitionDestination == "")) {
+        gv_transitionDestination = gf_ReadTransitionDestination();
+    }
+
+    if ((gv_transitionDestination != "")) {
+        GameSetNextMap(gv_transitionDestination);
+        GameOver(1, c_gameOverVictory, false, false);
+    }
+
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_ContinueToMission_Init () {
+    gt_ContinueToMission = TriggerCreate("gt_ContinueToMission_Func");
+    TriggerAddEventTimeElapsed(gt_ContinueToMission, 0.125, c_timeReal);
+    TriggerAddEventTimeElapsed(gt_ContinueToMission, 1.0, c_timeReal);
+    TriggerAddEventTimeElapsed(gt_ContinueToMission, 3.0, c_timeReal);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Transition Timed Out
+//--------------------------------------------------------------------------------------------------
+bool gt_TransitionTimedOut_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    UIDisplayMessage(PlayerGroupAll(), c_messageAreaDebug, StringExternal("Param/Value/87CBEF34"));
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_TransitionTimedOut_Init () {
+    gt_TransitionTimedOut = TriggerCreate("gt_TransitionTimedOut_Func");
+    TriggerAddEventTimeElapsed(gt_TransitionTimedOut, 5.0, c_timeReal);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger Initialization
+//--------------------------------------------------------------------------------------------------
+void InitTriggers () {
+    gt_HideTransitionUI_Init();
+    gt_ContinueToMission_Init();
+    gt_TransitionTimedOut_Init();
+}
+
+//--------------------------------------------------------------------------------------------------
+// Map Initialization
+//--------------------------------------------------------------------------------------------------
+void InitMap () {
+    InitLibs();
+    InitGlobals();
+    InitTriggers();
+}
