@@ -12524,6 +12524,10 @@
         <EditorCategories value="Race:Terran,UpgradeType:Talents"/>
     </CUpgrade>
     <CUpgrade id="AP_PredatorCharge"/>
+    <CUpgrade id="AP_PredatorBaselineHealth">
+        <EffectArray Reference="Unit,AP_Predator,LifeMax" Value="60"/>
+        <EffectArray Reference="Unit,AP_Predator,LifeStart" Value="60"/>
+    </CUpgrade>
     <CUpgrade id="AP_ThorNuke"/>
     <CUpgrade id="AP_InternalFusionModuleHercules">
         <EffectArray Operation="Set" Reference="Abil,AP_StarportTrain,InfoArray[Train6].Button.Requirements" Value="AP_UnlockHerculesInternalFusionModule"/>
@@ -14411,6 +14415,21 @@
         <AffectedUnitArray value="AP_Hatchery"/>
         <AffectedUnitArray value="AP_Lair"/>
         <AffectedUnitArray value="AP_Hive"/>
+    </CUpgrade>
+    <CUpgrade id="AP_SwarmQueenBaselineTumorCost">
+        <!-- Vanilla melee: Time 15, Energy 25 -->
+        <!-- Vanilla campaign: Time 3, CD 15 -->
+        <!-- AP cost: Time 10, Energy 15 -->
+        <EffectArray Operation="Subtract" Reference="Abil,AP_QueenBuild,InfoArray[Build1].Cooldown.TimeUse" Value="15"/>
+        <EffectArray Reference="Abil,AP_QueenBuild,InfoArray[Build1].Time" Value="7"/>
+        <EffectArray Reference="Abil,AP_QueenBuild,InfoArray[Build1].Vital[Energy]" Value="15"/>
+        <AffectedUnitArray value="AP_Queen"/>
+    </CUpgrade>
+    <CUpgrade id="AP_HiveQueenBaselineTumorCost">
+        <EffectArray Operation="Subtract" Reference="Abil,AP_HiveQueenBuild,InfoArray[Build1].Cooldown.TimeUse" Value="15"/>
+        <EffectArray Reference="Abil,AP_HiveQueenBuild,InfoArray[Build1].Time" Value="7"/>
+        <EffectArray Reference="Abil,AP_HiveQueenBuild,InfoArray[Build1].Vital[Energy]" Value="15"/>
+        <AffectedUnitArray value="AP_HiveQueen"/>
     </CUpgrade>
     <CUpgrade id="AP_ResourceEfficiencySwarmHost">
         <EffectArray Operation="Subtract" Reference="Unit,AP_SwarmHost,CostResource[Minerals]" Value="100"/>
@@ -18592,5 +18611,9 @@
         <Icon value="Assets\Textures\btn-ability-mengsk-ghost-tacticalmissilestrike.dds"/>
         <AffectedUnitArray value="AP_BattlecruiserMengsk"/>
         <AffectedUnitArray value="AP_GhostAcademy"/>
+    </CUpgrade>
+    <CUpgrade id="AP_DeployPylonBaselineCost">
+        <EffectArray Operation="Subtract" Reference="Abil,AP_SOAProxyPylon,InfoArray[Build1].Vital[Energy]" Value="50"/>
+        <EffectArray Operation="Subtract" Reference="Abil,AP_SOAProxyPylon,InfoArray[Build1].Cooldown.TimeUse" Value="30"/>
     </CUpgrade>
 </Catalog>
