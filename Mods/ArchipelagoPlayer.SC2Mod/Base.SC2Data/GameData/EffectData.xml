@@ -8089,6 +8089,34 @@
         <CaseArray Validator="IsVikingAssault" Effect="AP_YoinkStartCreatePlaceholderVikingGround"/>
         <CaseDefault value="AP_YoinkStartCreatePlaceholder"/>
     </CEffectSwitch>
+    <CEffectSet id="AP_NovaWeaponBreakNeck">
+        <EffectArray value="AP_NovaWeaponBreakNeckU"/>
+        <EffectArray value="AP_NovaWeaponBreakNeckAB"/>
+    </CEffectSet>
+    <CEffectApplyBehavior id="AP_NovaWeaponBreakNeckAB">
+        <ValidatorArray index="0" value="AP_IsMechanical"/>
+        <Behavior value="AP_NovaWeaponBreakNeckStun"/>
+    </CEffectApplyBehavior>
+    <CEffectDamage id="AP_NovaWeaponBreakNeckU">
+        <ResponseFlags index="Acquire" value="1"/>
+        <ResponseFlags index="Flee" value="1"/>
+        <AttributeBonus index="Biological" value="125"/>
+        <Flags index="Notification" value="1"/>
+        <Amount value="50"/>
+        <Death value="Silentkill"/>
+    </CEffectDamage>
+    <CEffectApplyBehavior id="AP_NovaWeaponElbowSmashAB">
+        <Behavior value="AP_NovaWeaponElbowSmash"/>
+    </CEffectApplyBehavior>
+    <CEffectRemoveBehavior id="AP_NovaWeaponElbowSmashRB">
+        <BehaviorLink value="AP_NovaWeaponElbowSmash"/>
+    </CEffectRemoveBehavior>
+    <CEffectSet id="AP_NovaWeaponElbowSmash">
+        <EffectArray value="AP_NovaWeaponElbowSmashU"/>
+    </CEffectSet>
+    <CEffectDamage id="AP_NovaWeaponElbowSmashU" parent="DU_WEAP">
+        <Amount value="15"/>
+    </CEffectDamage>
     <CEffectApplyBehavior id="AP_PersonalDefensiveMatrix">
         <EditorCategories value="Race:Terran"/>
         <WhichUnit Value="Caster"/>
@@ -8291,6 +8319,7 @@
         <CaseArray Validator="AP_HaveNovaWeaponPlasmaRifle" Effect="AP_NovaWeaponPlasmaRifleABSet"/>
         <CaseArray Validator="AP_HaveNovaWeaponBlazefireBlade" Effect="AP_NovaWeaponBlazefireBladeABSet"/>
         <CaseArray Validator="AP_HaveNovaWeaponPsiBlade" Effect="AP_NovaWeaponPsiBladeABSet"/>
+        <CaseArray Validator="AP_HaveNovaWeaponElbowSmash" Effect="AP_NovaWeaponElbowSmashABSet"/>
     </CEffectSwitch>
     <CEffectSet id="AP_NovaWeaponCanisterRifleABSet">
         <EffectArray value="AP_NovaWeaponHellfireShotgunRB"/>
@@ -8298,6 +8327,7 @@
         <EffectArray value="AP_NovaWeaponBlazefireBladeRB"/>
         <EffectArray value="AP_NovaWeaponUnarmedRB"/>
         <EffectArray value="AP_NovaWeaponPsiBladeRB"/>
+        <EffectArray value="AP_NovaWeaponElbowSmashRB"/>
         <EffectArray value="AP_NovaWeaponCanisterRifleAB"/>
     </CEffectSet>
     <CEffectSet id="AP_NovaWeaponHellfireShotgunABSet">
@@ -8306,6 +8336,7 @@
         <EffectArray value="AP_NovaWeaponCanisterRifleRB"/>
         <EffectArray value="AP_NovaWeaponUnarmedRB"/>
         <EffectArray value="AP_NovaWeaponPsiBladeRB"/>
+        <EffectArray value="AP_NovaWeaponElbowSmashRB"/>
         <EffectArray value="AP_NovaWeaponHellfireShotgunAB"/>
     </CEffectSet>
     <CEffectSet id="AP_NovaWeaponPlasmaRifleABSet">
@@ -8314,6 +8345,7 @@
         <EffectArray value="AP_NovaWeaponCanisterRifleRB"/>
         <EffectArray value="AP_NovaWeaponUnarmedRB"/>
         <EffectArray value="AP_NovaWeaponPsiBladeRB"/>
+        <EffectArray value="AP_NovaWeaponElbowSmashRB"/>
         <EffectArray value="AP_NovaWeaponPlasmaRifleAB"/>
     </CEffectSet>
     <CEffectSet id="AP_NovaWeaponBlazefireBladeABSet">
@@ -8322,6 +8354,7 @@
         <EffectArray value="AP_NovaWeaponCanisterRifleRB"/>
         <EffectArray value="AP_NovaWeaponUnarmedRB"/>
         <EffectArray value="AP_NovaWeaponPsiBladeRB"/>
+        <EffectArray value="AP_NovaWeaponElbowSmashRB"/>
         <EffectArray value="AP_NovaWeaponBlazefireBladeAB"/>
     </CEffectSet>
     <CEffectSet id="AP_NovaWeaponPsiBladeABSet">
@@ -8329,8 +8362,17 @@
         <EffectArray value="AP_NovaWeaponPlasmaRifleRB"/>
         <EffectArray value="AP_NovaWeaponBlazefireBladeRB"/>
         <EffectArray value="AP_NovaWeaponCanisterRifleRB"/>
-        <EffectArray value="AP_NovaWeaponUnarmedRB"/>
+        <EffectArray value="AP_NovaWeaponElbowSmashRB"/>
         <EffectArray value="AP_NovaWeaponPsiBladeAB"/>
+    </CEffectSet>
+    <CEffectSet id="AP_NovaWeaponElbowSmashABSet">
+        <EffectArray value="AP_NovaWeaponHellfireShotgunRB"/>
+        <EffectArray value="AP_NovaWeaponPlasmaRifleRB"/>
+        <EffectArray value="AP_NovaWeaponBlazefireBladeRB"/>
+        <EffectArray value="AP_NovaWeaponUnarmedRB"/>
+        <EffectArray value="AP_NovaWeaponPsiBladeRB"/>
+        <EffectArray value="AP_NovaWeaponCanisterRifleRB"/>
+        <EffectArray value="AP_NovaWeaponElbowSmashAB"/>
     </CEffectSet>
     <CEffectApplyBehavior id="AP_NovaWeaponPsiBladeAB">
         <Behavior value="AP_NovaWeaponPsiBlade"/>

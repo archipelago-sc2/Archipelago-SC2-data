@@ -6183,7 +6183,7 @@
         <Arc value="360"/>
         <PrepTime value="0.01"/>
         <CursorEffect value="AP_NovaPsiStrikeDummySearch"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_NovaWeaponPsiBlade" Requirements="AP_HaveNovaWeaponPsiBladeBehavior"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_NovaWeaponPsiBlade" Requirements="AP_NovaWeaponCanUseAbilityPsiBlade"/>
     </CAbilEffectTarget>
     <CAbilEffectInstant id="AP_NovaReleaseMinion">
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
@@ -6222,7 +6222,7 @@
         <UninterruptibleArray index="Finish" value="1"/>
         <UninterruptibleArray index="Bail" value="1"/>
         <CursorEffect value="AP_NovaWeaponBlazefireBladeShadowFurySearch"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_NovaWeaponBlazefireBladeShadowFury" Requirements="AP_HaveNovaWeaponBlazefireBladeBehavior"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_NovaWeaponBlazefireBladeShadowFury" Requirements="AP_NovaWeaponCanUseAbilityBlazefireBlade"/>
     </CAbilEffectTarget>
     <CAbilEffectTarget id="AP_NovaWeaponCanisterRifleSnipe">
         <EditorCategories value="AbilityorEffectType:Units,Race:Terran"/>
@@ -6232,7 +6232,7 @@
         <TargetFilters value="Visible;Self,Player,Ally,Structure,Destructible,Stasis,Dead,Hidden,Invulnerable"/>
         <Range value="10"/>
         <CastIntroTime value="0.5"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_NovaWeaponCanisterRifleSnipe" Requirements="AP_HaveNovaWeaponCanisterRifleBehavior"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_NovaWeaponCanisterRifleSnipe" Requirements="AP_NovaWeaponCanUseAbilityCanisterRifle"/>
     </CAbilEffectTarget>
     <CAbilEffectTarget id="AP_NovaWeaponHellfireShotgunBlast">
         <EditorCategories value="AbilityorEffectType:Units,Race:Terran"/>
@@ -6244,7 +6244,7 @@
         <Range value="250"/>
         <CastIntroTime value="0.125"/>
         <CursorEffect value="AP_NovaWeaponHellfireShotgunBlastSearch"/>
-        <CmdButtonArray index="Execute" DefaultButtonFace="AP_NovaWeaponHellfireShotgunBlast" Requirements="AP_HaveNovaWeaponHellfireShotgunBehavior"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_NovaWeaponHellfireShotgunBlast" Requirements="AP_NovaWeaponCanUseAbilityHellfireShotgun"/>
     </CAbilEffectTarget>
     <CAbilEffectTarget id="AP_NovaWeaponInvictusLongshotLockdown">
         <EditorCategories value="AbilityorEffectType:Units,Race:Terran"/>
@@ -6261,7 +6261,7 @@
         <Cost index="0">
             <Vital index="Energy" value="75"/>
         </Cost>
-        <CmdButtonArray index="Execute" Requirements="AP_HaveNovaWeaponPlasmaRifleBehavior"/>
+        <CmdButtonArray index="Execute" Requirements="AP_NovaWeaponCanUseAbilityPlasmaRifle"/>
     </CAbilEffectTarget>
     <CAbilEffectTarget id="AP_NovaWeaponPsiRifleAbduct">
         <EditorCategories value="AbilityorEffectType:Units,Race:Terran"/>
@@ -6270,6 +6270,19 @@
         </Cost>
         <Range value="9"/>
         <CmdButtonArray index="Execute" DefaultButtonFace="AP_NovaWeaponPsiRifleAbduct" Requirements="AP_HaveNovaWeaponPsiRifleBehavior"/>
+    </CAbilEffectTarget>
+    <CAbilEffectTarget id="AP_NovaWeaponBreakNeck">
+        <EditorCategories value="AbilityorEffectType:Units"/>
+        <Cost>
+            <Cooldown TimeUse="12"/>
+        </Cost>
+        <TargetFilters value="Ground,Visible;Player,Ally,Structure,Missile,Item,Stasis,Dead,Hidden,Invulnerable"/>
+        <Range value="0.2"/>
+        <CastIntroTime value="0.3"/>
+        <CastOutroTime value="0.2"/>
+        <UninterruptibleArray index="Cast" value="1"/>
+        <UninterruptibleArray index="Channel" value="1"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="AP_NovaWeaponBreakNeck" Requirements="AP_NovaWeaponCanUseAbilityBreakNeck"/>
     </CAbilEffectTarget>
     <CAbilEffectInstant id="AP_NovaWeaponsFree">
         <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
@@ -6297,6 +6310,9 @@
         </InfoArray>
         <InfoArray index="Specialize5" Time="0" Effect="AP_NovaWeaponBlazefireBladeABSet">
             <Button DefaultButtonFace="AP_NovaWeaponBlazefireBladeSwap" Requirements="AP_NovaWeaponCanSwapToBlazefireBlade"/>
+        </InfoArray>
+        <InfoArray index="Specialize6" Time="0" Effect="AP_NovaWeaponElbowSmashABSet">
+            <Button DefaultButtonFace="AP_NovaWeaponElbowSmashSwap" Requirements="AP_NovaWeaponCanSwapToElbowSmash"/>
         </InfoArray>
     </CAbilSpecialize>
     <!--    <CAbilEffectInstant id="AP_NovaWeaponInvictusLongshotSwap">-->
