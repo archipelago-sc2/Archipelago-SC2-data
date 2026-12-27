@@ -1,9 +1,9 @@
 //==================================================================================================
-//
+// 
 // Generated Map Script
-//
+// 
 // Name:   Harvest of Screams
-//
+// 
 //==================================================================================================
 include "TriggerLibs/NativeLib"
 include "TriggerLibs/LibertyLib"
@@ -577,6 +577,9 @@ void gf_refreshRoachActor (unit lp_roach) {
 
 void gf_HideKerrigan () {
     // Automatic Variable Declarations
+    unitgroup auto8F3DAE69_g;
+    int auto8F3DAE69_u;
+    unit auto8F3DAE69_var;
     unitgroup auto7EB898E3_g;
     int auto7EB898E3_u;
     unit auto7EB898E3_var;
@@ -603,12 +606,27 @@ void gf_HideKerrigan () {
         }
     }
     else {
-        auto7EB898E3_g = UnitGroupFromId(5);
-        auto7EB898E3_u = UnitGroupCount(auto7EB898E3_g, c_unitCountAll);
-        for (;; auto7EB898E3_u -= 1) {
-            auto7EB898E3_var = UnitGroupUnitFromEnd(auto7EB898E3_g, auto7EB898E3_u);
-            if (auto7EB898E3_var == null) { break; }
-            UnitRemove(auto7EB898E3_var);
+        if ((libABFE498B_gv_aP_Triggers_Option_heroKeepsStartingUnits == true)) {
+            auto8F3DAE69_g = UnitGroupFromId(5);
+            auto8F3DAE69_u = UnitGroupCount(auto8F3DAE69_g, c_unitCountAll);
+            for (;; auto8F3DAE69_u -= 1) {
+                auto8F3DAE69_var = UnitGroupUnitFromEnd(auto8F3DAE69_g, auto8F3DAE69_u);
+                if (auto8F3DAE69_var == null) { break; }
+                libNtve_gf_ShowHideUnit(auto8F3DAE69_var, true);
+                if ((UnitGetOwner(auto8F3DAE69_var) == gv_pLAYER_02_RESCUE_ZERG)) {
+                    UnitBehaviorAdd(auto8F3DAE69_var, "FlashFreeze", auto8F3DAE69_var, 1);
+                }
+
+            }
+        }
+        else {
+            auto7EB898E3_g = UnitGroupFromId(5);
+            auto7EB898E3_u = UnitGroupCount(auto7EB898E3_g, c_unitCountAll);
+            for (;; auto7EB898E3_u -= 1) {
+                auto7EB898E3_var = UnitGroupUnitFromEnd(auto7EB898E3_g, auto7EB898E3_u);
+                if (auto7EB898E3_var == null) { break; }
+                UnitRemove(auto7EB898E3_var);
+            }
         }
     }
 }

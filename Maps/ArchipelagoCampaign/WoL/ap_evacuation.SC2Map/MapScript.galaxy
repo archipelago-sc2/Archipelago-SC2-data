@@ -1,9 +1,9 @@
 //==================================================================================================
-//
+// 
 // Generated Map Script
-//
+// 
 // Name:   The Evacuation
-//
+// 
 //==================================================================================================
 include "TriggerLibs/NativeLib"
 include "TriggerLibs/LibertyLib"
@@ -1881,12 +1881,14 @@ bool gt_IntroSequence_Func (bool testConds, bool runActions) {
         libABFE498B_gv_aP_Triggers_Option_HeroPresence = 2;
     }
 
-    if ((libABFE498B_gv_aP_Triggers_Option_HeroPresence != 0)) {
+    if ((libABFE498B_gv_aP_Triggers_Option_HeroPresence != 0) && (libABFE498B_gv_aP_Triggers_Option_heroKeepsStartingUnits == false)) {
         libABFE498B_gf_AP_Triggers_HeroInit(gv_p1_USER, UnitGetPosition(UnitFromId(290)), libNtve_gf_ConvertUnitToUnitGroup(UnitFromId(290)));
         UnitGroupIssueOrder(libABFE498B_gv_aP_Triggers_HeroUnits, OrderTargetingPoint(AbilityCommand("move", 0), PointFromId(125)), c_orderQueueReplace);
         TriggerEnable(gt_DefeatTacticalPhase, true);
     }
     else {
+        libABFE498B_gf_AP_Triggers_HeroInit(gv_p1_USER, UnitGetPosition(UnitFromId(290)), UnitGroupEmpty());
+        UnitGroupIssueOrder(libABFE498B_gv_aP_Triggers_HeroUnits, OrderTargetingPoint(AbilityCommand("move", 0), PointFromId(125)), c_orderQueueReplace);
         auto8875A42A_val = libABFE498B_gv_aP_Triggers_Option_overridePlayerRace;
         if (auto8875A42A_val == "Zerg") {
             TriggerExecute(gt_IgniterDropPodAction, true, false);

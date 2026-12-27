@@ -1,9 +1,9 @@
 //==================================================================================================
-//
+// 
 // Generated Map Script
-//
+// 
 // Name:   The Dig
-//
+// 
 //==================================================================================================
 include "TriggerLibs/NativeLib"
 include "TriggerLibs/LibertyLib"
@@ -485,7 +485,7 @@ bool gt_FactionSwapInit_Func (bool testConds, bool runActions) {
         }
         lib5BD4895D_gf_AP_Core_Util_FixPlayerMaxSupplyAfterRaceSwap(gv_p1_USER);
     }
-    if ((libABFE498B_gv_aP_Triggers_Option_HeroPresence != 0)) {
+    if ((libABFE498B_gv_aP_Triggers_Option_HeroPresence != 0) && (libABFE498B_gv_aP_Triggers_Option_heroKeepsStartingUnits == false)) {
         auto77BEA117_g = UnitCargoGroup(UnitFromId(317));
         auto77BEA117_u = UnitGroupCount(auto77BEA117_g, c_unitCountAll);
         for (;; auto77BEA117_u -= 1) {
@@ -515,7 +515,9 @@ bool gt_FactionSwapInit_Func (bool testConds, bool runActions) {
             UnitCargoCreate(UnitFromId(317), "AP_Medic", 1);
         }
     }
-
+    else {
+        libABFE498B_gf_AP_Triggers_HeroInit(gv_p1_USER, PointFromId(463), UnitGroupEmpty());
+    }
     return true;
 }
 
