@@ -4,8 +4,7 @@ static const int ENEMY_BUFF_WEAPONS = 2;
 static const int ENEMY_BUFF_TITANS = 3;
 static const int ENEMY_BUFF_AERIAL = 4;
 static const int ENEMY_BUFF_EXPLOSIVE = 5;
-static const int ENEMY_BUFF_AURA = 6;
-static const int ENEMY_BUFF_COUNT = 7;
+static const int ENEMY_BUFF_COUNT = 6;
 static const int ENEMY_BUFF_MASK = (1 << ENEMY_BUFF_COUNT) - 1;
 static const int PLAYER_COUNT = 16;
 static const string DODGE_COUNT = "AP_EnemyBuffMutatorAerialCount";
@@ -444,11 +443,6 @@ void AP_EnemyBuffMutators_Init() {
         + "AP_HotSSplitterlingMedium AP_HotSSplitterlingMediumBurrowed "
         + "InfestedExploder InfestedExploderBurrowed "
         + "Archon AP_Archon DarkArchon AP_DarkArchon");
-    RegisterMutator(ENEMY_BUFF_AURA, "Dampening Aura", "aura", "AP_EnemyBuffMutatorDampeningAura",
-        "Queen QueenBurrowed AP_Queen AP_QueenBurrowed QueenClassic AP_SIQueen AP_HiveQueen AP_HiveQueenBurrowed "
-        + "BroodMother BroodMotherBurrowed ZaGara ZaGaraBurrowed Kerrigan KerriganChar KerriganCharBurrowed "
-        + "Medic AP_Medic MercMedic AP_MercMedic MengskMedic InfestedMedic AP_InfestedMedic Medivac AP_Medivac "
-        + "Sentry SentryPhasing SentryAiur SentryPurifier AP_SentryPhasing AP_SentryAiur AP_SentryPurifier Monitor AP_Monitor");
 
     ReconcileTrigger = TriggerCreate("AP_EnemyBuffMutators_Reconcile");
     TriggerAddEventTimePeriodic(ReconcileTrigger, 5, c_timeGame);
