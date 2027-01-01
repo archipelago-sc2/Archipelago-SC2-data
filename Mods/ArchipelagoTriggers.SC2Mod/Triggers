@@ -35,6 +35,7 @@
                 AP_Triggers_UnlockSystemInit();
                 AP_Triggers_ItemDatabaseInit();
                 AP_Triggers_MutatorUI_Init();
+                AP_EnemyBuffMutators_Init();
                 AP_Triggers_VictoryScreenInit();
             </ScriptCode>
         </Element>
@@ -67,6 +68,7 @@
                 include &quot;Mutators/AP_Triggers_GhostSpawn&quot;
                 include &quot;Mutators/AP_Triggers_NydusNetwork&quot;
                 include &quot;Mutators/AP_Triggers_MutatorUI&quot;
+                include &quot;Mutators/AP_Triggers_EnemyBuffMutators&quot;
                 include &quot;Libraries/AP_Triggers_VictoryScreen&quot;
             </ScriptCode>
         </Element>
@@ -297,6 +299,7 @@
             <FlagAction/>
             <Parameter Type="ParamDef" Library="ABFE498B" Id="3717DDB1"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="FBF9A51C"/>
+            <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="EB7A1300"/>
         </Element>
         <Element Type="ParamDef" Id="3717DDB1">
             <ParameterType>
@@ -320,6 +323,12 @@
         <Element Type="Param" Id="42B6E306">
             <ParameterDef Type="ParamDef" Library="Ntve" Id="00000220"/>
             <Parameter Type="ParamDef" Library="ABFE498B" Id="3717DDB1"/>
+        </Element>
+        <Element Type="FunctionCall" Id="EB7A1300">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+            <ScriptCode>
+                AP_EnemyBuffMutators_Refresh();
+            </ScriptCode>
         </Element>
         <Element Type="FunctionDef" Id="4D2A102F">
             <FlagAction/>
@@ -5506,6 +5515,7 @@
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="43E0853C"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="7AE42E6B"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="DBAE65A0"/>
+            <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="EB7A1301"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="5A5F85FA"/>
         </Element>
         <Element Type="ParamDef" Id="9315A713">
@@ -5670,6 +5680,12 @@
             <ParameterDef Type="ParamDef" Library="Ntve" Id="13CABA7C"/>
             <Value>4</Value>
             <ValueType Type="int"/>
+        </Element>
+        <Element Type="FunctionCall" Id="EB7A1301">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+            <ScriptCode>
+                AP_EnemyBuffMutators_SetMask(StringToInt(StringWord(lp_inputString, 5)));
+            </ScriptCode>
         </Element>
         <Element Type="FunctionCall" Id="5A5F85FA">
             <FunctionDef Type="FunctionDef" Library="Ntve" Id="B525B112"/>
@@ -27030,6 +27046,7 @@
             <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000137"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="B502CBFD"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="D6896672"/>
+            <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="EB7A1306"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="DDE67B6E"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="495EEC0F"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="03E0D60C"/>
@@ -27037,6 +27054,7 @@
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="B78483F7"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="A0DAD5BF"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="329E72B6"/>
+            <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="EB7A1305"/>
         </Element>
         <Element Type="FunctionCall" Id="B502CBFD">
             <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000118"/>
@@ -27076,6 +27094,13 @@
             <ParameterDef Type="ParamDef" Library="Ntve" Id="00000220"/>
             <Value>false</Value>
             <ValueType Type="bool"/>
+        </Element>
+        <Element Type="FunctionCall" Id="EB7A1306">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+            <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000005"/>
+            <ScriptCode>
+                AP_EnemyBuffMutators_Refresh();
+            </ScriptCode>
         </Element>
         <Element Type="FunctionCall" Id="DDE67B6E">
             <FunctionDef Type="FunctionDef" Library="5BD4895D" Id="2E78012D"/>
@@ -27198,6 +27223,13 @@
             <ParameterDef Type="ParamDef" Library="Ntve" Id="00000220"/>
             <Value>true</Value>
             <ValueType Type="bool"/>
+        </Element>
+        <Element Type="FunctionCall" Id="EB7A1305">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+            <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
+            <ScriptCode>
+                AP_EnemyBuffMutators_Refresh();
+            </ScriptCode>
         </Element>
         <Element Type="Trigger" Id="B1DABB20">
             <Internal/>
@@ -33636,6 +33668,7 @@
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="E09B454D"/>
             <FunctionCall Type="Comment" Library="ABFE498B" Id="2FB6A21F"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="C965C934"/>
+            <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="EB7A1302"/>
             <FunctionCall Type="Comment" Library="ABFE498B" Id="BF3BE680"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="739BA778"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="44B22A84"/>
@@ -33697,6 +33730,12 @@
             <ParameterDef Type="ParamDef" Library="Ntve" Id="00000220"/>
             <Value>true</Value>
             <ValueType Type="bool"/>
+        </Element>
+        <Element Type="FunctionCall" Id="EB7A1302">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+            <ScriptCode>
+                AP_EnemyBuffMutators_Refresh();
+            </ScriptCode>
         </Element>
         <Element Type="Comment" Id="BF3BE680">
             <Comment>
@@ -33851,6 +33890,7 @@
             <Parameter Type="ParamDef" Library="ABFE498B" Id="D89F0D24"/>
             <FunctionCall Type="Comment" Library="ABFE498B" Id="B23DC297"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="528F28CE"/>
+            <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="EB7A1303"/>
             <FunctionCall Type="Comment" Library="ABFE498B" Id="3908ADE8"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="C39DF2A6"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="E40F3DDE"/>
@@ -33892,6 +33932,12 @@
         <Element Type="Param" Id="9A33D065">
             <ParameterDef Type="ParamDef" Library="Ntve" Id="00000220"/>
             <Parameter Type="ParamDef" Library="ABFE498B" Id="D89F0D24"/>
+        </Element>
+        <Element Type="FunctionCall" Id="EB7A1303">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+            <ScriptCode>
+                AP_EnemyBuffMutators_Refresh();
+            </ScriptCode>
         </Element>
         <Element Type="Comment" Id="3908ADE8">
             <Comment>
@@ -34214,6 +34260,7 @@
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="DCAD3180"/>
             <FunctionCall Type="Comment" Library="ABFE498B" Id="5DDB27C1"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="FBCCF7B0"/>
+            <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="EB7A1304"/>
             <FunctionCall Type="Comment" Library="ABFE498B" Id="FA9588C8"/>
             <FunctionCall Type="FunctionCall" Library="ABFE498B" Id="B88EBEB4"/>
             <FunctionCall Type="Comment" Library="ABFE498B" Id="4276FF19"/>
@@ -34517,6 +34564,12 @@
             <ParameterDef Type="ParamDef" Library="Ntve" Id="00000220"/>
             <Value>false</Value>
             <ValueType Type="bool"/>
+        </Element>
+        <Element Type="FunctionCall" Id="EB7A1304">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>
+            <ScriptCode>
+                AP_EnemyBuffMutators_Refresh();
+            </ScriptCode>
         </Element>
         <Element Type="Comment" Id="FA9588C8">
             <Comment>
