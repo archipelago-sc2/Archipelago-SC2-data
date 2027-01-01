@@ -11930,12 +11930,17 @@
         <On Terms="Effect.AP_NovaWeaponPlasmaRifleABSet.Start; At Caster; ValidateUnit AP_NotSuppressingSwapSound" Send="Create"/>
         <Sound value="UI_NovaEquipment_PlasmaRifle"/>
     </CActorSound>
+    <CActorSound id="AP_NovaWeaponElbowSmashSwapSound" parent="SoundOneShot">
+        <On Terms="Effect.AP_NovaWeaponElbowSmashABSet.Start; At Caster; ValidateUnit AP_NotSuppressingSwapSound" Send="Create"/>
+        <Sound value="UI_NovaEquipment_Sword"/>
+    </CActorSound>
     <CActorModel id="AP_GeneralNovaPickup" parent="ModelAnimationStyleOneShotNoOrphan">
         <On Terms="Effect.AP_NovaWeaponCanisterRifleABSet.Start; At Caster" Send="Create"/>
         <On Terms="Effect.AP_NovaWeaponHellfireShotgunABSet.Start; At Caster" Send="Create"/>
         <On Terms="Effect.AP_NovaWeaponPsiBladeABSet.Start; At Caster" Send="Create"/>
         <On Terms="Effect.AP_NovaWeaponBlazefireBladeABSet.Start; At Caster" Send="Create"/>
         <On Terms="Effect.AP_NovaWeaponPlasmaRifleABSet.Start; At Caster" Send="Create"/>
+        <On Terms="Effect.AP_NovaWeaponElbowSmashABSet.Start; At Caster" Send="Create"/>
     </CActorModel>
     <CActorModel id="AP_ArtanisAiurAspectPickup" parent="ModelAnimationStyleOneShotNoOrphan">
         <On Terms="Effect.AP_ArtanisAiurAspectSet.Start; At Caster" Send="Create"/>
@@ -12282,6 +12287,9 @@
         <On Terms="Behavior.OracleSearchlightRevealed.On" Send="Create AP_DetectionConeRevealText"/>
         <On Terms="Behavior.AP_OracleSearchlightRevealed.On" Send="Create AP_DetectionConeRevealText"/>
         <On Terms="Abil.AP_NovaHelmetDomination.SourceApproachStart; ValidateUnit AP_NovaHelmetDominationRangeCheck; !ScopeContains AP_HeroNovaMP3_DominationVisorRangedVO" Send="Create AP_HeroNovaMP3_DominationVisorRangedVO"/>
+        <On Terms="WeaponStart.AP_NovaWeaponElbowSmash.AttackStart" Send="AnimBracketStart Attack Silentkill,A"/>
+        <On Terms="WeaponStop.AP_NovaWeaponElbowSmash.AttackStop" Send="AnimBracketStop Attack"/>
+        <On Terms="Abil.AP_NovaWeaponBreakNeck.SourceCastStart" Send="AnimPlay Spell Silentkill 0 -1.000000 -1.000000 1.000000 AsTimeScale"/>
         <Model value="AP_NovaHeroBase"/>
         <ModelFlags index="OutlineEmitter" value="1"/>
         <DeathArray index="Normal" SoundLink="AP_Nova_Death"/>
@@ -12663,6 +12671,8 @@
         <On Terms="Behavior.OracleSearchlightRevealed.On" Send="Create AP_DetectionConeRevealText"/>
         <On Terms="Behavior.AP_OracleSearchlightRevealed.On" Send="Create AP_DetectionConeRevealText"/>
         <On Terms="Abil.AP_NovaHelmetDomination.SourceApproachStart; ValidateUnit AP_NovaHelmetDominationRangeCheck; !ScopeContains AP_HeroNovaMP3_DominationVisorRangedVO" Send="Create AP_HeroNovaMP3_DominationVisorRangedVO"/>
+        <On Terms="WeaponStart.AP_NovaWeaponElbowSmash.AttackStart" Send="AnimBracketStart Attack Silentkill,A"/>
+        <On Terms="WeaponStop.AP_NovaWeaponElbowSmash.AttackStop" Send="AnimBracketStop Attack"/>
         <Model value="AP_Nova_Holographic_Decoy"/>
         <ModelFlags index="OutlineEmitter" value="1"/>
         <BuildModel value="AP_Nova_Holographic_Decoy"/>
@@ -13366,6 +13376,51 @@
         <ShieldFlashType value="Header"/>
         <LaunchAttachQuery Methods="Weapon 4"/>
         <LaunchSiteOps HoldPosition="1"/>
+    </CActorAction>
+    <CActorModel id="AP_NovaWeaponBreakNeckMechanical" parent="ModelAnimationStyleOneShotUNIT">
+        <On Terms="UnitBirth.*.EditorPlaced" Send="Create"/>
+        <On Terms="Effect.AP_NovaWeaponBreakNeck.Start; ValidateEffect AP_IsMechanical; At Target" Send="Create"/>
+        <AutoScaleFromSelectionFactor value="0.400000"/>
+        <HostSiteOps Ops="SOpAttachCenter"/>
+    </CActorModel>
+    <CActorSound id="AP_NovaWeaponBreakNeckSoundBio" parent="SoundOneShot">
+        <EditorCategories value=""/>
+        <On Terms="Effect.AP_NovaWeaponBreakNeck.Start; ValidateEffect AP_IsBiological" Send="Create"/>
+        <Sound value="AP_NovaWeaponBreakNeckImpactBio"/>
+    </CActorSound>
+    <CActorSound id="AP_NovaWeaponBreakNeckSoundMechanical" parent="SoundOneShot">
+        <EditorCategories value=""/>
+        <On Terms="Effect.AP_NovaWeaponBreakNeck.Start; ValidateEffect AP_IsMechanical" Send="Create"/>
+        <Sound value="AP_NovaWeaponBreakNeckImpactMechanical"/>
+    </CActorSound>
+    <CActorModelMaterial id="AP_NovaWeaponBreakNeckStun" parent="GlazeParent">
+        <On Terms="Behavior.AP_NovaWeaponBreakNeckStun.On" Send="Create"/>
+        <On Terms="ActorCreation" Send="ModelMaterialApplyTo ::Main"/>
+        <On Terms="Behavior.AP_NovaWeaponBreakNeckStun.Off" Send="ModelMaterialRemoveFrom ::Main"/>
+        <On Terms="Behavior.AP_NovaWeaponBreakNeckStun.Off" Send="Destroy"/>
+        <On Terms="ActorCreation" Target="_Selectable" Send="AnimSetTimeScaleGlobal 0.001000 AP_NovaWeaponBreakNeck"/>
+        <On Terms="ActorDestruction" Target="_Selectable" Send="AnimClearTimeScaleGlobal AP_NovaWeaponBreakNeck"/>
+        <On Terms="ActorCreation" Target="_Selectable" Send="SetTintColor 100,100,100 0.500000 OneShot AP_NovaWeaponBreakNeck"/>
+        <On Terms="ActorDestruction" Target="_Selectable" Send="ClearTintColor 0.000000 AP_NovaWeaponBreakNeck"/>
+        <Model value="AP_GhostSCBWLockdown@Glaze"/>
+    </CActorModelMaterial>
+    <CActorModel id="AP_NovaWeaponBreakNeckSlow" parent="ModelAddition">
+        <On Terms="Behavior.AP_NovaWeaponBreakNeckSlow.On" Send="Create"/>
+        <On Terms="Behavior.AP_NovaWeaponBreakNeckSlow.Off" Send="AnimBracketStop BSD"/>
+        <On Terms="ActorCreation" Send="SetTintColor 255,200,150"/>
+        <HostSiteOps Ops="SOpAttachOverhead"/>
+        <Model value="AP_FlashBangStun"/>
+    </CActorModel>
+    <CActorAction id="AP_NovaWeaponBreakNeck" parent="GenericAttack" effectAttack="AP_NovaWeaponBreakNeckU">
+        <ImpactMap index="None" Model="PhysicsImpactSparksLight" Sound="" ModelReaction="AP_NovaWeaponBaselineImpactReaction"/>
+        <ImpactMap index="Flesh" Model="PhysicsImpactFleshLight"/>
+        <ImpactMap index="Shield" Sound="" ModelReaction="AP_NovaWeaponBaselineImpactReactionShield"/>
+    </CActorAction>
+    <CActorAction id="AP_NovaWeaponElbowSmash" parent="GenericAttack" effectAttack="AP_NovaWeaponElbowSmashU">
+        <EditorCategories value=""/>
+        <LaunchAssets Sound="AP_Predator_AttackLaunch"/>
+        <ImpactMap index="None" Model="PhysicsImpactSparksLight" Sound="AP_NovaWeaponElbowSmash"/>
+        <ImpactMap index="Flesh" Model="PhysicsImpactFleshLight"/>
     </CActorAction>
     <CActorSound id="AP_ConsumptionImpactSound" parent="SoundOneShot">
         <On Terms="Effect.AP_InfestorConsumption.Start" Send="Create"/>
