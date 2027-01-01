@@ -620,7 +620,7 @@ bool gt_FactionSwapInit_Func (bool testConds, bool runActions) {
         lib15EF4C78_gf_RemoveUnusedStartingUnits(UnitGroupFromId(4), libABFE498B_gv_aP_Triggers_Option_overridePlayerRace, false);
         if ((libABFE498B_gv_aP_Triggers_Option_overridePlayerRace == "Terr")) {
             PlayerSetRace(gv_p01_USER, "Terr");
-            lib5BD4895D_gf_AP_Core_MapConfig_setPlayerFaction(gv_p02_ZERG_LOW_GROUND_AI, lib5BD4895D_gv_aP_Core_Faction_RAYNORS_RAIDERS);
+            lib5BD4895D_gf_AP_Core_MapConfig_setPlayerFaction(gv_p01_USER, lib5BD4895D_gv_aP_Core_Faction_RAYNORS_RAIDERS);
             auto582A2056_g = UnitGroup(null, gv_p10_ABANDONED_STRUCTURES, RegionFromId(21), UnitFilter((1 << c_targetFilterStructure), 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
             auto582A2056_u = UnitGroupCount(auto582A2056_g, c_unitCountAll);
             for (;; auto582A2056_u -= 1) {
@@ -5177,7 +5177,7 @@ bool gt_Victory_Func (bool testConds, bool runActions) {
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/AA8F352E"), (IntToText(gv_obelisksPowered) + StringExternal("Param/Value/4757F4D8") + StringExternal("Param/Value/BDB2696E")));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/58055980"), IntToText(gv_obelisksPowered));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/658227DE"), StringExternal("Param/Value/2A2B4FE5"));
-    libCamp_gf_EndCampaignMission(gv_p01_USER, c_gameOverVictory);
+    AP_VictoryScreenOpen();
     return true;
 }
 

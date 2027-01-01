@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Desc>
+    <!-- Train buttons use the spare Life field for fractional supply. Only take over
+         when the text starts with the empty FEFEFE color tag, preserving real Life costs. -->
+    <Frame type="CommandPanel" name="GameUI/UIContainer/ConsoleUIContainer/CommandPanel" file="GameUI">
+        <Frame type="CommandTooltip" name="CommandTooltip">
+            <Frame type="Label" name="FracSupply" template="CommandButton/ResourceLabelTemplate">
+                <Alpha val="0"/>
+                <Text val="{$parent/VitalLabel0/@Text}"/>
+                <Anchor side="Left" relative="$parent/SupplyIcon" pos="Max" offset="5"/>
+                <Anchor side="Top" relative="$parent/SupplyIcon" pos="Mid" offset="0"/>
+                <Anchor side="Bottom" relative="$parent/SupplyIcon" pos="Mid" offset="0"/>
+                <Visible val="{$parent/SupplyIcon/@Visible}"/>
+            </Frame>
+            <Frame type="Label" name="FracSupplyLow" template="CommandButton/ResourceLabelTemplate">
+                <Alpha val="0"/>
+                <Style val="AP_TooltipFracSupplyLow"/>
+                <Text val="{$parent/VitalLabel0/@Text}"/>
+                <Anchor side="Left" relative="$parent/SupplyIcon" pos="Max" offset="5"/>
+                <Anchor side="Top" relative="$parent/SupplyIcon" pos="Mid" offset="0"/>
+                <Anchor side="Bottom" relative="$parent/SupplyIcon" pos="Mid" offset="0"/>
+                <Visible val="{$parent/SupplyIcon/@Visible}"/>
+            </Frame>
+
+            <StateGroup name="FractionalSupply">
+                <DefaultState val="Stock"/>
+                <!-- Low supply starts with color markup (less-than sign sorts after the colon). -->
+                <State name="FieldLow">
+                    <When type="Property" frame="VitalLabel0" Visible="true"/>
+                    <When type="Property" frame="VitalLabel0" operator="GreaterThan" Text="&lt;c val=&quot;FEFEFE&quot;"/>
+                    <When type="Property" frame="VitalLabel0" operator="LessThan" Text="&lt;c val=&quot;FEFEFF&quot;"/>
+                    <When type="Property" frame="SupplyLabel" operator="GreaterThan" Text=":"/>
+                    <Action type="SetProperty" frame="SupplyLabel" Alpha="0"/>
+                    <Action type="SetProperty" frame="VitalIcon0" Alpha="0"/>
+                    <Action type="SetProperty" frame="VitalLabel0" Alpha="0"/>
+                    <Action type="SetAnchor" frame="TimeIcon" side="Top" relative="$parent/ResourceAnchorFrame" pos="Max" offset="10"/>
+                    <Action type="SetProperty" frame="FracSupply" Alpha="0"/>
+                    <Action type="SetProperty" frame="FracSupplyLow" Alpha="255"/>
+                </State>
+                <State name="Field">
+                    <When type="Property" frame="VitalLabel0" Visible="true"/>
+                    <When type="Property" frame="VitalLabel0" operator="GreaterThan" Text="&lt;c val=&quot;FEFEFE&quot;"/>
+                    <When type="Property" frame="VitalLabel0" operator="LessThan" Text="&lt;c val=&quot;FEFEFF&quot;"/>
+                    <Action type="SetProperty" frame="SupplyLabel" Alpha="0"/>
+                    <Action type="SetProperty" frame="VitalIcon0" Alpha="0"/>
+                    <Action type="SetProperty" frame="VitalLabel0" Alpha="0"/>
+                    <Action type="SetAnchor" frame="TimeIcon" side="Top" relative="$parent/ResourceAnchorFrame" pos="Max" offset="10"/>
+                    <Action type="SetProperty" frame="FracSupply" Alpha="255"/>
+                    <Action type="SetProperty" frame="FracSupplyLow" Alpha="0"/>
+                </State>
+                <State name="Stock">
+                    <Action type="SetProperty" frame="SupplyLabel" Alpha="255"/>
+                    <Action type="SetProperty" frame="VitalIcon0" Alpha="255"/>
+                    <Action type="SetProperty" frame="VitalLabel0" Alpha="255"/>
+                    <Action type="SetAnchor" frame="TimeIcon" side="Top" relative="$parent/VitalAnchorFrame" pos="Max" offset="10"/>
+                    <Action type="SetProperty" frame="FracSupply" Alpha="0"/>
+                    <Action type="SetProperty" frame="FracSupplyLow" Alpha="0"/>
+                </State>
+            </StateGroup>
+        </Frame>
+    </Frame>
+</Desc>

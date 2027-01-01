@@ -188,6 +188,7 @@ void InitGlobals () {
 //--------------------------------------------------------------------------------------------------
 // Global Function Declarations
 //--------------------------------------------------------------------------------------------------
+void gf_GrantStoryTech ();
 void gf_HideUnitGroup (bool lp_showHide, unitgroup lp_units);
 void gf_IssueRelativeOrders (unitgroup lp_units, abilcmd lp_abilCmd, point lp_source, point lp_target);
 void gf_ArmSilo (unit lp_silo);
@@ -222,6 +223,7 @@ trigger gt_DEBUGSection2;
 trigger gt_DEBUGSection3;
 trigger gt_DEBUGVictory;
 trigger gt_DEBUGArmNuke;
+trigger gt_DEBUGStoryTech;
 trigger gt_IntroSequence;
 trigger gt_StartGameQ;
 trigger gt_TipStoryModeQ;
@@ -369,6 +371,16 @@ trigger gt_VictoryQ;
 //--------------------------------------------------------------------------------------------------
 // Global Functions
 //--------------------------------------------------------------------------------------------------
+void gf_GrantStoryTech () {
+    // Automatic Variable Declarations
+    // Implementation
+    libNtve_gf_SetUpgradeLevelForPlayer(gv_pLAYER01_USER, "AP_NovaWeaponCanisterRifle", 1);
+    libNtve_gf_SetUpgradeLevelForPlayer(gv_pLAYER01_USER, "AP_NovaWeaponAbilitySnipe", 1);
+    libNtve_gf_SetUpgradeLevelForPlayer(gv_pLAYER01_USER, "AP_NovaHelmetDominationVisor", 1);
+    libNtve_gf_SetUpgradeLevelForPlayer(gv_pLAYER01_USER, "AP_NovaArmorStealthSuit", 1);
+    libNtve_gf_SetUpgradeLevelForPlayer(gv_pLAYER01_USER, "AP_NovaNuke", 1);
+}
+
 void gf_HideUnitGroup (bool lp_showHide, unitgroup lp_units) {
     // Variable Declarations
     unit lv_indexUnit;
@@ -847,6 +859,11 @@ bool gt_Initialization_Func (bool testConds, bool runActions) {
         return true;
     }
 
+    if ((lib5BD4895D_gv_aP_Core_testMode == true)) {
+        libABFE498B_gv_aP_Triggers_DebugMode = true;
+        libABFE498B_gv_aP_Triggers_Option_enableNova = true;
+    }
+
     TriggerExecute(gt_Init01Technology, true, true);
     TriggerExecute(gt_Init02Players, true, true);
     TriggerExecute(gt_Init03Units, true, true);
@@ -855,10 +872,7 @@ bool gt_Initialization_Func (bool testConds, bool runActions) {
     TriggerExecute(gt_Init06Difficulties, true, true);
     TriggerExecute(gt_Init07Objectives, true, true);
     if ((libABFE498B_gv_aP_Triggers_Option_grantStoryTech == true)) {
-        libNtve_gf_SetUpgradeLevelForPlayer(gv_pLAYER01_USER, "AP_NovaWeaponCanisterRifle", 1);
-        libNtve_gf_SetUpgradeLevelForPlayer(gv_pLAYER01_USER, "AP_NovaHelmetDominationVisor", 1);
-        libNtve_gf_SetUpgradeLevelForPlayer(gv_pLAYER01_USER, "AP_NovaArmorStealthSuit", 1);
-        libNtve_gf_SetUpgradeLevelForPlayer(gv_pLAYER01_USER, "AP_NovaNuke", 1);
+        gf_GrantStoryTech();
     }
 
     TriggerExecute(gt_IntroSequence, true, false);
@@ -1457,6 +1471,39 @@ bool gt_DEBUGArmNuke_Func (bool testConds, bool runActions) {
 void gt_DEBUGArmNuke_Init () {
     gt_DEBUGArmNuke = TriggerCreate("gt_DEBUGArmNuke_Func");
     TriggerAddEventChatMessage(gt_DEBUGArmNuke, gv_pLAYER01_USER, "-arm", true);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: DEBUG: Story Tech
+//--------------------------------------------------------------------------------------------------
+bool gt_DEBUGStoryTech_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Conditions
+    if (testConds) {
+        if (!((libABFE498B_gv_aP_Triggers_DebugMode == true))) {
+            return false;
+        }
+
+        if (!((TriggerIsEnabled(TriggerGetCurrent()) == true))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerEnable(TriggerGetCurrent(), false);
+    TriggerDebugOutput(1, StringExternal("Param/Value/072BF6F7"), true);
+    gf_GrantStoryTech();
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void gt_DEBUGStoryTech_Init () {
+    gt_DEBUGStoryTech = TriggerCreate("gt_DEBUGStoryTech_Func");
+    TriggerAddEventChatMessage(gt_DEBUGStoryTech, 1, "-storytech", true);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5580,7 +5627,7 @@ bool gt_Victory_Func (bool testConds, bool runActions) {
     VictoryPanelAddCustomStatisticLine(StringToText(""), StringToText(""));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/3875E800"), (IntToText(gv_objectiveKillSpectresKilled) + StringExternal("Param/Value/04556A22") + IntToText(gv_objectiveKillSpectresMax)));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/2A65CCB7"), libCamp_gf_FormatCredits(gv_bonusCreditsEarned, true));
-    libCamp_gf_EndCampaignMission(gv_pLAYER01_USER, c_gameOverVictory);
+    AP_VictoryScreenOpen();
     return true;
 }
 
@@ -7204,6 +7251,7 @@ void InitTriggers () {
     gt_DEBUGSection3_Init();
     gt_DEBUGVictory_Init();
     gt_DEBUGArmNuke_Init();
+    gt_DEBUGStoryTech_Init();
     gt_IntroSequence_Init();
     gt_StartGameQ_Init();
     gt_TipStoryModeQ_Init();

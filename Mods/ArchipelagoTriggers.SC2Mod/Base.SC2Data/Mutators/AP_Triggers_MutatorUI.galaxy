@@ -30,13 +30,18 @@ struct AP_Mutator {
 static AP_Mutator[MUTATOR_MAX_COUNT] MutatorDatabase;
 
 static void log(string s) {
-    TriggerDebugOutput(1, StringToText("Mutator UI: " + s), true);
+    TriggerDebugOutput(1, StringToText("Mutator UI: " + s), false);
 }
 
 static void VisibilityToggle(bool visible) {
     DialogControlSetVisible(FrameButtonContainer, user, visible);
     DialogControlSetVisible(ButtonToggleOff, user, visible);
     DialogControlSetVisible(ButtonToggleOn, user, visible != true);
+}
+
+void AP_MutatorUI_showHide(bool visible, bool hideButton) {
+    DialogControlSetVisible(FrameMain, user, !hideButton);
+    VisibilityToggle(visible);
 }
 
 static void UISetSlot(int mutator, int slot) {

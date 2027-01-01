@@ -521,6 +521,9 @@ void gf_UnlockStoryTech () {
     // Implementation
     AP_UnlockTerranItems(lv_p, lv_unlockString);
     AP_UnlockTerranProgressives(lv_p, "2000000");
+    TechTreeUpgradeAddLevel(1, "AP_NovaWeaponAbilitySnipe", 1);
+    TechTreeUpgradeAddLevel(1, "AP_NovaWeaponAbilityPlasma", 1);
+    TechTreeUpgradeAddLevel(1, "AP_NovaWeaponAbilityPsiBlade", 1);
 }
 
 void gf_S2TrackUnitHitBySonar (unit lp_trackedUnit) {
@@ -9351,7 +9354,7 @@ bool gt_Victory_Func (bool testConds, bool runActions) {
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/3F41B413"), IntToText(gv_achievementDominationKills));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/0BCBA2C3"), IntToText(gv_statDominationsCount));
     VictoryPanelAddCustomStatisticLine(StringExternal("Param/Value/14DB7BB6"), IntToText(gv_statGearSwapCount));
-    GameOver(gv_pLAYER_01_USER, c_gameOverVictory, false, false);
+    AP_VictoryScreenOpen();
     return true;
 }
 

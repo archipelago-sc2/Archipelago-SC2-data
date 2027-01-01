@@ -9,6 +9,7 @@ const string AP_Core_SaveLoad_BANK_CORE_OPTIONS_KEY_LOAD_FINISHED = "LoadFinishe
 const string AP_Core_SaveLoad_BANK_CORE_OPTIONS_KEY_SLOT_NAME = "SlotName";
 const string AP_Core_SaveLoad_BANK_CORE_OPTIONS_KEY_WORLD_ID = "WorldID";
 const string AP_Core_SaveLoad_BANK_CORE_OPTIONS_KEY_SAVE_WARNING = "SaveWarning";
+const string AP_Core_SaveLoad_BANK_CORE_OPTIONS_KEY_LAUNCH_PATH = "NextMapPath0";
 
 const string AP_Core_SaveLoad_BANK_LOCATIONS_FILE_NAME = "ArchipelagoLocations";
 const string AP_Core_SaveLoad_BANK_LOCATIONS_SECTION = "Locations";
@@ -20,12 +21,15 @@ const string AP_Core_SaveLoad_BANK_LOCATIONS_KEY_WORLD_ID = "WorldID";
 const string AP_Core_SaveLoad_BANK_LOCATIONS_KEY_SAVE_LOADED = "SaveLoaded";
 const string AP_Core_SaveLoad_BANK_LOCATIONS_KEY_CHECKS_OVERRIDE = "ChecksOverride";
 
+bool AP_Core_SaveLoad_missionReady = false;
 bool AP_Core_SaveLoad_saveIdentityInitialized = false;
 string AP_Core_SaveLoad_savedSlotName = "";
 string AP_Core_SaveLoad_savedWorldID = "";
 bool AP_Core_SaveLoad_saveLoadRefreshRequested = false;
 bool AP_Core_SaveLoad_checksOverrideRequested = false;
 string AP_Core_SaveLoad_currentMapFile = "";
+string AP_Core_SaveLoad_launchMapPath = "";
+bool AP_Core_SaveLoad_warnedMissingMapPath = false;
 trigger AP_Core_SaveLoad_postCoreLoadObjectiveRefresh = null;
 string AP_Core_SaveLoad_lastDisplayedWarningCode = "";
 
@@ -116,14 +120,22 @@ string AP_Core_SaveLoad_GetMissionRace () {
     return "";
 }
 
-// Communicates mission map from the game to the client
-string AP_Core_SaveLoad_GetCurrentMapFile () {
-    string mapPath;
+// The first map launched from a loaded save can have an empty native path.
+// Use the same full path for location reporting and the Restart button.
+string AP_Core_SaveLoad_GetMapPath () {
+    string mapPath = GameMapPath();
+    if (mapPath == "") {
+        return AP_Core_SaveLoad_launchMapPath;
+    }
+    return mapPath;
+}
+
+string AP_Core_SaveLoad_GetMapFile (string mapPath) {
     string mapFile;
+    string character;
     int mapFileStart;
     int cursor;
 
-    mapPath = GameMapPath();
     if (mapPath == "") {
         return "";
     }
@@ -131,7 +143,8 @@ string AP_Core_SaveLoad_GetCurrentMapFile () {
     mapFileStart = 1;
     cursor = StringLength(mapPath);
     while (cursor >= 1) {
-        if (StringSub(mapPath, cursor, cursor) == "/") {
+        character = StringSub(mapPath, cursor, cursor);
+        if (character == "/" || character == "\\") {
             mapFileStart = cursor + 1;
             break;
         }
@@ -150,14 +163,27 @@ void AP_Core_SaveLoad_SyncLocations () {
     int user;
     string missionRace;
 
+    // Map init and the initial connection bit can precede the map's faction swap.
+    // Keep accumulating checks in gameState until the first sync after LOAD_FINISHED.
+    if (!AP_Core_SaveLoad_missionReady) {
+        return;
+    }
+
+    user = lib5BD4895D_gf_AP_Core_getUser();
+    if (!AP_Core_SaveLoad_warnedMissingMapPath && GameMapPath() == "") {
+        AP_Core_SaveLoad_warnedMissingMapPath = true;
+        if (AP_Core_SaveLoad_launchMapPath == "" && AP_Core_SaveLoad_currentMapFile == "") {
+            lib5BD4895D_gf_AP_Core_sendChatMessage(user, "Warning: Map unknown. Checks are paused. Quit SC2 and relaunch the mission from the client.");
+        }
+    }
+
     if (AP_Core_SaveLoad_currentMapFile == "") {
-        AP_Core_SaveLoad_currentMapFile = AP_Core_SaveLoad_GetCurrentMapFile();
+        AP_Core_SaveLoad_currentMapFile = AP_Core_SaveLoad_GetMapFile(AP_Core_SaveLoad_GetMapPath());
         if (AP_Core_SaveLoad_currentMapFile == "") {
             return;
         }
     }
 
-    user = lib5BD4895D_gf_AP_Core_getUser();
     BankLoad(AP_Core_SaveLoad_BANK_LOCATIONS_FILE_NAME, user);
     lib5BD4895D_gv_aP_Core_bankLocations = BankLastCreated();
     BankSectionRemove(lib5BD4895D_gv_aP_Core_bankLocations, AP_Core_SaveLoad_BANK_LOCATIONS_SECTION);
@@ -226,6 +252,12 @@ void AP_Core_SaveLoad_SyncLocations () {
 }
 
 
+void AP_Core_SaveLoad_OnMissionReady () {
+    AP_Core_SaveLoad_missionReady = true;
+    AP_Core_SaveLoad_SyncLocations();
+}
+
+
 // Actual "-enablechecks" debug command in ArchipelagoTriggers
 void AP_Core_SaveLoad_EnableChecksOverride () {
     AP_Core_SaveLoad_checksOverrideRequested = true;
@@ -242,6 +274,21 @@ void AP_Core_SaveLoad_OnCoreOptionsRead () {
     // Capture the creator identity exactly once. A connected client must never overwrite the
     // identity restored from a save.
     if (!AP_Core_SaveLoad_saveIdentityInitialized) {
+        if (BankKeyExists(
+            coreOptions,
+            AP_Core_SaveLoad_BANK_CORE_OPTIONS_SECTION,
+            AP_Core_SaveLoad_BANK_CORE_OPTIONS_KEY_LOAD_FINISHED
+        ) && BankKeyExists(
+            coreOptions,
+            AP_Core_SaveLoad_BANK_CORE_OPTIONS_SECTION,
+            AP_Core_SaveLoad_BANK_CORE_OPTIONS_KEY_LAUNCH_PATH
+        )) {
+            AP_Core_SaveLoad_launchMapPath = BankValueGetAsString(
+                coreOptions,
+                AP_Core_SaveLoad_BANK_CORE_OPTIONS_SECTION,
+                AP_Core_SaveLoad_BANK_CORE_OPTIONS_KEY_LAUNCH_PATH
+            );
+        }
         if (BankKeyExists(
             coreOptions,
             AP_Core_SaveLoad_BANK_CORE_OPTIONS_SECTION,

@@ -101,6 +101,11 @@ static void UnlockEliteFactory(int player) {
     TechTreeUpgradeAddLevel(player, "AP_UnlockEliteFactory", 1);
 }
 
+static void UnlockEliteFactoryAndArmory(int player) {
+    UnlockEliteFactory(player);
+    UnlockArmory(player);
+}
+
 static void UnlockEliteStarport(int player) {
     TechTreeUpgradeAddLevel(player, "AP_UnlockEliteStarport", 1);
 }
@@ -182,7 +187,7 @@ static void RegisterTerranUnits() {
 
     // Elite Factory
     AP_RegisterTerranUnit(27, "AP_UnlockShockDivision", UnlockEliteFactory);
-    AP_RegisterTerranUnit(28, "AP_UnlockBlackhammer", UnlockEliteFactory);
+    AP_RegisterTerranUnit(28, "AP_UnlockBlackhammer", UnlockEliteFactoryAndArmory);
     AP_RegisterTerranUnit(32, "AP_UnlockBulwarkCompany", UnlockEliteFactory);
 
     // Elite Starport
@@ -756,6 +761,7 @@ static void RegisterTerranItems() {
     AP_RegisterTerranItem(73, "AP_OptimizedLogisticsPredator"); // RE
     AP_RegisterTerranItem(180, "AP_PredatorVespeneSynthesis");
     AP_RegisterTerranItemFunc(219, "AP_PredatorAdaptiveDefenses", PredatorShieldsFunc);
+    AP_RegisterTerranItem(333, "AP_PredatorBaselineHealth");
 
     // ********************** //
     // *     Starport       * //
@@ -1044,6 +1050,13 @@ static void RegisterTerranItems() {
     AP_RegisterTerranItem(282, "AP_NovaGadgetHolographicDecoy");
     AP_RegisterTerranItemFunc(283, "AP_NovaNuke", UnlockNovaNuke);
     AP_RegisterTerranProgressive(24, "AP_NovaCloak", "AP_NovaArmorStealthSuit");
+    AP_RegisterTerranItem(334, "AP_NovaWeaponElbowSmash");
+    AP_RegisterTerranItem(335, "AP_NovaWeaponBreakNeck");
+    AP_RegisterTerranItem(336, "AP_NovaWeaponAbilitySnipe");
+    AP_RegisterTerranItem(337, "AP_NovaWeaponAbilityShotgun");
+    AP_RegisterTerranItem(338, "AP_NovaWeaponAbilityPlasma");
+    AP_RegisterTerranItem(339, "AP_NovaWeaponAbilityPsiBlade");
+    AP_RegisterTerranItem(340, "AP_NovaWeaponAbilityGunblade");
 
     // ********************** //
     // *       Other        * //
@@ -1585,11 +1598,13 @@ static void RegisterZergItems() {
     AP_RegisterZergItem(71, "AP_AbathurBioMechanicalTransfusion");
     AP_RegisterZergItem(72, "AP_ResourceEfficiencyQueen");
     AP_RegisterZergItem(73, "AP_AbathurHatcheryDoubleQueue");
+    AP_RegisterZergItem(215, "AP_SwarmQueenBaselineTumorCost");
 
     // Hive Queen
     AP_RegisterZergItem(153, "AP_HiveQueenPsionicMitochondria");
     AP_RegisterZergItem(154, "AP_HiveQueenStrainInjection");
     AP_RegisterZergItem(155, "AP_HiveQueenSwelledTransfusion");
+    AP_RegisterZergItem(216, "AP_HiveQueenBaselineTumorCost");
 
     // ********************** //
     // *       Morphs       * //
@@ -2382,6 +2397,8 @@ static void RegisterProtossItems() {
     AP_RegisterProtossItem(207, "AP_CarrierPurifierHangarUpgrade");
 
     // Mothership
+    AP_RegisterProtossItem(285, "AP_CanInstallMothershipAiurBlackHole");
+    AP_RegisterProtossItem(286, "AP_CanInstallMothershipPurifierBlackHole");
     AP_RegisterProtossItem(98, "AP_CanInstallTimeField");
     AP_RegisterProtossItem(99, "AP_CanInstallWormholeModule");
     AP_RegisterProtossItem(100, "AP_MothershipHangarInstallation");
@@ -2504,6 +2521,9 @@ static void RegisterProtossItems() {
     AP_RegisterProtossItem(235, "AP_SOAHeroicShield");
     AP_RegisterProtossItem(236, "AP_SOARepairBeam");
     AP_RegisterProtossItem(237, "AP_SOAOverWatch");
+
+    // Upgrades
+    AP_RegisterProtossItem(284, "AP_DeployPylonBaselineCost");
 
     // ********************** //
     // *      Artanis       * //
