@@ -8091,11 +8091,13 @@
     </CEffectSwitch>
     <CEffectSet id="AP_NovaWeaponBreakNeck">
         <EffectArray value="AP_NovaWeaponBreakNeckU"/>
-        <EffectArray value="AP_NovaWeaponBreakNeckAB"/>
+        <EffectArray value="AP_NovaWeaponBreakNeckSwitch"/>
     </CEffectSet>
     <CEffectApplyBehavior id="AP_NovaWeaponBreakNeckAB">
-        <ValidatorArray index="0" value="AP_IsMechanical"/>
         <Behavior value="AP_NovaWeaponBreakNeckStun"/>
+    </CEffectApplyBehavior>
+    <CEffectApplyBehavior id="AP_NovaWeaponBreakNeckHeroicAB">
+        <Behavior value="AP_NovaWeaponBreakNeckSlow"/>
     </CEffectApplyBehavior>
     <CEffectDamage id="AP_NovaWeaponBreakNeckU">
         <ResponseFlags index="Acquire" value="1"/>
@@ -8105,6 +8107,11 @@
         <Amount value="50"/>
         <Death value="Silentkill"/>
     </CEffectDamage>
+    <CEffectSwitch id="AP_NovaWeaponBreakNeckSwitch">
+        <ValidatorArray value="AP_IsMechanical"/>
+        <CaseArray Validator="AP_NotHeroic" Effect="AP_NovaWeaponBreakNeckAB"/>
+        <CaseArray Validator="AP_IsHeroic" Effect="AP_NovaWeaponBreakNeckHeroicAB"/>
+    </CEffectSwitch>
     <CEffectApplyBehavior id="AP_NovaWeaponElbowSmashAB">
         <Behavior value="AP_NovaWeaponElbowSmash"/>
     </CEffectApplyBehavior>

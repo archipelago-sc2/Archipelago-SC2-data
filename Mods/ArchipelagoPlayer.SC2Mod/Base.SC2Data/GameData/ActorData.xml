@@ -13374,7 +13374,7 @@
         <ShieldFlashType value="Header"/>
         <LaunchAttachQuery Methods="Weapon 4"/>
         <LaunchSiteOps HoldPosition="1"/>
-    </CActorAction>    
+    </CActorAction>
     <CActorModel id="AP_NovaWeaponBreakNeckMechanical" parent="ModelAnimationStyleOneShotUNIT">
         <On Terms="UnitBirth.*.EditorPlaced" Send="Create"/>
         <On Terms="Effect.AP_NovaWeaponBreakNeck.Start; ValidateEffect AP_IsMechanical; At Target" Send="Create"/>
@@ -13402,6 +13402,13 @@
         <On Terms="ActorDestruction" Target="_Selectable" Send="ClearTintColor 0.000000 AP_NovaWeaponBreakNeck"/>
         <Model value="AP_GhostSCBWLockdown@Glaze"/>
     </CActorModelMaterial>
+    <CActorModel id="AP_NovaWeaponBreakNeckSlow" parent="ModelAddition">
+        <On Terms="Behavior.AP_NovaWeaponBreakNeckSlow.On" Send="Create"/>
+        <On Terms="Behavior.AP_NovaWeaponBreakNeckSlow.Off" Send="AnimBracketStop BSD"/>
+        <On Terms="ActorCreation" Send="SetTintColor 255,200,150"/>
+        <HostSiteOps Ops="SOpAttachOverhead"/>
+        <Model value="AP_FlashBangStun"/>
+    </CActorModel>
     <CActorAction id="AP_NovaWeaponBreakNeck" parent="GenericAttack" effectAttack="AP_NovaWeaponBreakNeckU">
         <ImpactMap index="None" Model="PhysicsImpactSparksLight" Sound="" ModelReaction="AP_NovaWeaponBaselineImpactReaction"/>
         <ImpactMap index="Flesh" Model="PhysicsImpactFleshLight"/>
