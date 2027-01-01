@@ -13,7 +13,7 @@ process_map() {
 }
 export -f process_map
 
-for campaign in "WoL" "HotS" "LotV" "NCO"; do
+for campaign in "WoL" "HotS" "LotV" "NCO" "Custom"; do
     export campaign
     rm -rf "$campaign"_build
     mkdir -p "$campaign"_build
