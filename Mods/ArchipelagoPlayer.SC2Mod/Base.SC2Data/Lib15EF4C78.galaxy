@@ -22,8 +22,6 @@ void lib15EF4C78_InitVariables () {
     }
 
     lib15EF4C78_InitVariables_completed = true;
-    lib15EF4C78_gv_aP_ToxicCanisterFearRunners = UnitGroupEmpty();
-    lib15EF4C78_gv_aP_WraithItemsCloakedUnits = UnitGroupEmpty();
 
     lib15EF4C78_gv_stukov_HordeGroup = UnitGroupEmpty();
     lib15EF4C78_gv_stukov_BunkerGroup = UnitGroupEmpty();
@@ -263,6 +261,8 @@ void lib15EF4C78_InitVariables () {
     lib15EF4C78_gv_zS_KerriganActualLevel = 1;
     lib15EF4C78_gv_zS_KerriganPing = c_invalidPingId;
     lib15EF4C78_gv_zS_KerriganLevelLabel = c_invalidDialogControlId;
+    lib15EF4C78_gv_aP_ToxicCanisterFearRunners = UnitGroupEmpty();
+    lib15EF4C78_gv_aP_WraithItemsCloakedUnits = UnitGroupEmpty();
     lib15EF4C78_gv_cM_Mengsk_WeaponPickups = UnitGroupEmpty();
     lib15EF4C78_gv_cM_Mengsk_WeaponPickerUppers = UnitGroupEmpty();
     lib15EF4C78_gv_armedShadowOpsNovaNuke = UnitGroupEmpty();
@@ -287,7 +287,6 @@ include "AP_Player_CinematicMode_h"
 include "AP_Player_LotVShowHideCampaignTeachingHook_h"
 include "AP_Player_CanAutoHarvest_h"
 include "AP_Player_StickyProtossBuildButtons"
-
 void AP_Player_InitCustomScripts() {
     initStickyBuildKeys();
 }
@@ -444,6 +443,9 @@ string lib15EF4C78_gf_AP_Player_findNovaWeapon (unit lp_sourceNovaUnit) {
     }
     else if ((UnitHasBehavior(lp_sourceNovaUnit, "AP_NovaWeaponBlazefireBlade") == true)) {
         return "AP_NovaWeaponBlazefireBlade";
+    }
+    else if ((UnitHasBehavior(lp_sourceNovaUnit, "AP_NovaWeaponElbowSmash") == true)) {
+        return "AP_NovaWeaponElbowSmash";
     }
     return null;
 }
@@ -3515,7 +3517,7 @@ int lib15EF4C78_gf_AP_Player_getKerriganLevel (int lp_player) {
 void lib15EF4C78_gf_CM_Mengsk_GrantRoyalAcademyXP (unit lp_unit) {
     // Automatic Variable Declarations
     // Implementation
-    if (((UnitXPGetCurrentLevel(lp_unit, null) >= 2) || (TechTreeUpgradeCount(UnitGetOwner(lp_unit), "AP_MedicMengskRoyalAcademyDegree", c_techCountCompleteOnly) < 1) || ((lp_unit == null) || (UnitGetType(lp_unit) != "AP_MedicMengsk")))) {
+    if ((((UnitXPGetCurrentLevel(lp_unit, null) >= 2) || (TechTreeUpgradeCount(UnitGetOwner(lp_unit), "AP_MedicMengskRoyalAcademyDegree", c_techCountCompleteOnly) < 1)) || ((lp_unit == null) || (UnitGetType(lp_unit) != "AP_MedicMengsk")))) {
         return ;
     }
 
@@ -3668,6 +3670,7 @@ void lib15EF4C78_gf_CM_Mengsk_ActivateRank3Veterancy (unit lp_unit) {
     if (((UnitHasBehavior(lp_unit, "AP_MengskVeterancyWraithMengskRank2") == true) && (UnitHasBehavior(lp_unit, "AP_WraithMengskRank3Unlocked") == true))) {
         lib15EF4C78_gf_CM_Mengsk_SwapVeterancy(lp_unit, "AP_MengskVeterancyWraithMengskRank2", "AP_MengskVeterancyWraithMengsk");
     }
+
     if (((UnitHasBehavior(lp_unit, "AP_MengskVeterancyLiberatorMengskRank2") == true) && (UnitHasBehavior(lp_unit, "AP_LiberatorMengskRank3Unlocked") == true))) {
         lib15EF4C78_gf_CM_Mengsk_SwapVeterancy(lp_unit, "AP_MengskVeterancyLiberatorMengskRank2", "AP_MengskVeterancyLiberatorMengsk");
     }
@@ -3675,7 +3678,6 @@ void lib15EF4C78_gf_CM_Mengsk_ActivateRank3Veterancy (unit lp_unit) {
     if (((UnitHasBehavior(lp_unit, "AP_MengskVeterancyBattlecruiserMengskRank2") == true) && (UnitHasBehavior(lp_unit, "AP_BattlecruiserMengskRank3Unlocked") == true))) {
         lib15EF4C78_gf_CM_Mengsk_SwapVeterancy(lp_unit, "AP_MengskVeterancyBattlecruiserMengskRank2", "AP_MengskVeterancyBattlecruiserMengsk");
     }
-
 
 }
 
@@ -3778,16 +3780,16 @@ void lib15EF4C78_gf_CM_Mengsk_GrantRank1XP (unit lp_unit, fixed lp_maxXP) {
 
     // Automatic Variable Declarations
     // Variable Initialization
-    lv_veterancy = "";
-    lv_behavior = "";
-    lv_index = 1;
 
     // Implementation
+    lv_veterancy = null;
+    lv_behavior = null;
+    lv_index = 1;
     if ((lp_unit == null)) {
         return ;
     }
 
-    while ((lv_veterancy == "") && (lv_index <= UnitBehaviorCountAll(lp_unit))) {
+    while ((lv_veterancy == null) && (lv_index <= UnitBehaviorCountAll(lp_unit))) {
         lv_behavior = UnitBehaviorGet(lp_unit, lv_index);
         if ((CatalogEntryClass(c_gameCatalogBehavior, lv_behavior) == CatalogEntryClass(c_gameCatalogBehavior, "AP_MengskVeterancyMarineMengsk"))) {
             lv_veterancy = lv_behavior;
@@ -3795,17 +3797,17 @@ void lib15EF4C78_gf_CM_Mengsk_GrantRank1XP (unit lp_unit, fixed lp_maxXP) {
 
         lv_index = (lv_index + 1);
     }
-    if ((lv_veterancy == "")) {
+    if ((lv_veterancy == null)) {
         return ;
     }
 
-    lv_rank1XP = libNtve_gf_CatalogFieldValueGetAsReal(c_gameCatalogBehavior, lv_veterancy, "VeterancyLevelArray[1].MinVeterancyXP", UnitGetOwner(lp_unit));
+    lv_rank1XP = libNtve_gf_CatalogFieldValueGetAsReal(c_gameCatalogBehavior, lv_veterancy, "VeterancyLevelArray.MinVeterancyXP", UnitGetOwner(lp_unit));
     if ((lp_maxXP > 0.0)) {
         lv_rank1XP = MinF(lv_rank1XP, lp_maxXP);
     }
 
     if ((lv_veterancy == lib15EF4C78_gf_CM_Mengsk_LockedVeterancy(lp_unit))) {
-        lv_rank1XP = MinF(lv_rank1XP, MaxF(0.0, (libNtve_gf_CatalogFieldValueGetAsReal(c_gameCatalogBehavior, lv_veterancy, "VeterancyLevelArray[2].MinVeterancyXP", UnitGetOwner(lp_unit)) - UnitXPGetCurrentXP(lp_unit, lv_veterancy))));
+        lv_rank1XP = MinF(lv_rank1XP, MaxF(0.0, (libNtve_gf_CatalogFieldValueGetAsReal(c_gameCatalogBehavior, lv_veterancy, "VeterancyLevelArray.MinVeterancyXP", UnitGetOwner(lp_unit)) - UnitXPGetCurrentXP(lp_unit, lv_veterancy))));
     }
 
     if ((lv_rank1XP > 0.0)) {
@@ -9173,9 +9175,8 @@ bool lib15EF4C78_gt_AP_Player_ToxicCanisterFear_Func (bool testConds, bool runAc
     unit lv_scaredUnit;
     point lv_firstDestination;
 
+    // Automatic Variable Declarations
     // Variable Initialization
-    lv_scaredUnit = null;
-    lv_firstDestination = null;
 
     // Actions
     if (!runActions) {
@@ -9186,6 +9187,7 @@ bool lib15EF4C78_gt_AP_Player_ToxicCanisterFear_Func (bool testConds, bool runAc
     if (((lv_scaredUnit == null) || (UnitIsAlive(lv_scaredUnit) == false) || (UnitHasBehavior2(lv_scaredUnit, "AP_WraithMengskToxicFear") == false) || (UnitGroupHasUnit(lib15EF4C78_gv_aP_ToxicCanisterFearRunners, lv_scaredUnit) == true))) {
         return true;
     }
+
     UnitGroupAdd(lib15EF4C78_gv_aP_ToxicCanisterFearRunners, lv_scaredUnit);
     lv_firstDestination = PointWithOffsetPolar(UnitGetPosition(lv_scaredUnit), 5.0, libNtve_gf_RandomAngle());
     UnitIssueOrder(lv_scaredUnit, OrderTargetingPoint(AbilityCommand("move", 0), lv_firstDestination), c_orderQueueReplace);
@@ -9195,10 +9197,10 @@ bool lib15EF4C78_gt_AP_Player_ToxicCanisterFear_Func (bool testConds, bool runAc
         Wait(0.5, c_timeGame);
     }
     UnitGroupRemove(lib15EF4C78_gv_aP_ToxicCanisterFearRunners, lv_scaredUnit);
-
     return true;
 }
 
+//--------------------------------------------------------------------------------------------------
 void lib15EF4C78_gt_AP_Player_ToxicCanisterFear_Init () {
     lib15EF4C78_gt_AP_Player_ToxicCanisterFear = TriggerCreate("lib15EF4C78_gt_AP_Player_ToxicCanisterFear_Func");
     TriggerAddEventUnitBehaviorChange(lib15EF4C78_gt_AP_Player_ToxicCanisterFear, null, "AP_WraithMengskToxicFear", c_unitBehaviorChangeCreate);
@@ -9211,8 +9213,8 @@ bool lib15EF4C78_gt_AP_Player_WraithItemsCloakOn_Func (bool testConds, bool runA
     // Variable Declarations
     unit lv_cloakingWraith;
 
+    // Automatic Variable Declarations
     // Variable Initialization
-    lv_cloakingWraith = null;
 
     // Actions
     if (!runActions) {
@@ -9227,6 +9229,7 @@ bool lib15EF4C78_gt_AP_Player_WraithItemsCloakOn_Func (bool testConds, bool runA
     return true;
 }
 
+//--------------------------------------------------------------------------------------------------
 void lib15EF4C78_gt_AP_Player_WraithItemsCloakOn_Init () {
     lib15EF4C78_gt_AP_Player_WraithItemsCloakOn = TriggerCreate("lib15EF4C78_gt_AP_Player_WraithItemsCloakOn_Func");
     TriggerAddEventUnitBehaviorChange(lib15EF4C78_gt_AP_Player_WraithItemsCloakOn, null, "AP_WraithMengskHorrifyingBlastCloakTracker", c_unitBehaviorChangeActivate);
@@ -9239,8 +9242,8 @@ bool lib15EF4C78_gt_AP_Player_WraithItemsCloakOff_Func (bool testConds, bool run
     // Variable Declarations
     unit lv_decloakingWraith;
 
+    // Automatic Variable Declarations
     // Variable Initialization
-    lv_decloakingWraith = null;
 
     // Actions
     if (!runActions) {
@@ -9251,17 +9254,19 @@ bool lib15EF4C78_gt_AP_Player_WraithItemsCloakOff_Func (bool testConds, bool run
     if (((lv_decloakingWraith == null) || (UnitGroupHasUnit(lib15EF4C78_gv_aP_WraithItemsCloakedUnits, lv_decloakingWraith) == false))) {
         return true;
     }
+
     UnitGroupRemove(lib15EF4C78_gv_aP_WraithItemsCloakedUnits, lv_decloakingWraith);
     Wait(0.0, c_timeGame);
     if (((UnitIsAlive(lv_decloakingWraith) == false) || (UnitGetType(lv_decloakingWraith) != "AP_WraithMengsk") || (UnitTestState(lv_decloakingWraith, c_unitStateCloaked) == true) || (TechTreeUpgradeCount(UnitGetOwner(lv_decloakingWraith), "AP_WraithMengskHorrifyingBlast", c_techCountCompleteOnly) < 1) || (UnitGetCooldown(lv_decloakingWraith, "Behavior/AP_WraithMengskHorrifyingBlastCooldown") > 0.0))) {
         return true;
     }
+
     UnitModifyCooldown(lv_decloakingWraith, "Behavior/AP_WraithMengskHorrifyingBlastCooldown", 30.0, c_cooldownOperationSet);
     UnitCreateEffectUnit(lv_decloakingWraith, "AP_WraithMengskHorrifyingBlastCast", lv_decloakingWraith);
-
     return true;
 }
 
+//--------------------------------------------------------------------------------------------------
 void lib15EF4C78_gt_AP_Player_WraithItemsCloakOff_Init () {
     lib15EF4C78_gt_AP_Player_WraithItemsCloakOff = TriggerCreate("lib15EF4C78_gt_AP_Player_WraithItemsCloakOff_Func");
     TriggerAddEventUnitBehaviorChange(lib15EF4C78_gt_AP_Player_WraithItemsCloakOff, null, "AP_WraithMengskHorrifyingBlastCloakTracker", c_unitBehaviorChangeDeactivate);
@@ -10088,12 +10093,12 @@ bool lib15EF4C78_gt_CM_Mengsk_AcademyMarkTrainedUnit_Func (bool testConds, bool 
 
     lv_producer = EventUnit();
     lv_trained = EventUnitProgressUnit();
-    if (((lv_producer == null) || (lv_trained == null) || (UnitIsAlive(lv_trained) == false) || (UnitHasBehavior(lv_trained, "AP_RoyalGuardHealingTarget") == false) || (UnitGetOwner(lv_trained) != UnitGetOwner(lv_producer)))) {
+    if ((((((lv_producer == null) || (lv_trained == null)) || (UnitIsAlive(lv_trained) == false)) || (UnitHasBehavior(lv_trained, "AP_RoyalGuardHealingTarget") == false)) || (UnitGetOwner(lv_trained) != UnitGetOwner(lv_producer)))) {
         return true;
     }
 
     lv_academy = UnitAddOnChild(lv_producer, 0);
-    if (((lv_academy == null) || (UnitGetType(lv_academy) != "AP_RoyalGuardAcademy") || (lib15EF4C78_gf_CM_Mengsk_AcademyIsAttached(lv_academy, lv_producer) == false) || (UnitFilterMatch(lv_academy, UnitGetOwner(lv_producer), UnitFilter(0, 0, 0, (1 << (c_targetFilterUnderConstruction - 32)))) == false))) {
+    if (((((lv_academy == null) || (UnitGetType(lv_academy) != "AP_RoyalGuardAcademy")) || (lib15EF4C78_gf_CM_Mengsk_AcademyIsAttached(lv_academy, lv_producer) == false)) || (UnitFilterMatch(lv_academy, UnitGetOwner(lv_producer), UnitFilter(0, 0, 0, (1 << (c_targetFilterUnderConstruction - 32)))) == false))) {
         return true;
     }
 
@@ -10156,7 +10161,6 @@ bool lib15EF4C78_gt_CM_Mengsk_EliteFreeBuildPlaced_Func (bool testConds, bool ru
 
     // Automatic Variable Declarations
     // Variable Initialization
-    lv_pendingUpgrade = "";
 
     // Actions
     if (!runActions) {
@@ -11004,6 +11008,7 @@ bool lib15EF4C78_gt_AP_Player_OpenAdvancedLarva_Func (bool testConds, bool runAc
     if ((UnitGroupCount(lv_halls, c_unitCountAll) == 0)) {
         return true;
     }
+
     while ((lv_index > 0)) {
         lv_larva = UnitGroupUnit(lv_larvae, lv_index);
         lv_index = (lv_index - 1);
@@ -11013,14 +11018,18 @@ bool lib15EF4C78_gt_AP_Player_OpenAdvancedLarva_Func (bool testConds, bool runAc
             if (((lv_hall == null) || (DistanceBetweenPoints(UnitGetPosition(lv_larva), UnitGetPosition(lv_hall)) > 5.0))) {
                 continue;
             }
+
         }
+
         if (UnitGroupHasUnit(lv_selected, lv_hall)) {
             UnitGroupAdd(lv_result, lv_larva);
         }
+
     }
     if ((UnitGroupCount(lv_result, c_unitCountAll) == 0)) {
         return true;
     }
+
     UnitClearSelection(lv_player);
     UnitGroupSelect(lv_result, lv_player, true);
     if ((lib15EF4C78_gv_aP_Player_AdvancedLarvaPanel == c_invalidDialogControlId)) {
