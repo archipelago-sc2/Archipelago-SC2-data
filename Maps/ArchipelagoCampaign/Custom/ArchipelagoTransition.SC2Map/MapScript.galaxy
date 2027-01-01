@@ -83,6 +83,8 @@ bool gt_HideTransitionUI_Func (bool testConds, bool runActions) {
     UISetFrameVisible(lv_players, c_syncFrameTypeMenuBar, false);
     UISetFrameVisible(lv_players, c_syncFrameTypeConsolePanel, false);
     UISetFrameVisible(lv_players, c_syncFrameTypeMinimapPanel, false);
+    UISetFrameVisible(lv_players, c_syncFrameTypeSupply, false);
+    UISetFrameVisible(lv_players, c_syncFrameTypeResourcePanel, false);
     UISetWorldVisible(lv_players, false);
     UISetCursorVisible(lv_players, false);
     return true;
@@ -110,6 +112,7 @@ bool gt_ContinueToMission_Func (bool testConds, bool runActions) {
 
     if ((gv_transitionDestination != "")) {
         GameSetNextMap(gv_transitionDestination);
+        TriggerEnable(TriggerGetCurrent(), false);
         GameOver(1, c_gameOverVictory, false, false);
     }
 
@@ -119,9 +122,7 @@ bool gt_ContinueToMission_Func (bool testConds, bool runActions) {
 //--------------------------------------------------------------------------------------------------
 void gt_ContinueToMission_Init () {
     gt_ContinueToMission = TriggerCreate("gt_ContinueToMission_Func");
-    TriggerAddEventTimeElapsed(gt_ContinueToMission, 0.125, c_timeReal);
-    TriggerAddEventTimeElapsed(gt_ContinueToMission, 1.0, c_timeReal);
-    TriggerAddEventTimeElapsed(gt_ContinueToMission, 3.0, c_timeReal);
+    TriggerAddEventTimePeriodic(gt_ContinueToMission, 0.125, c_timeReal);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -134,6 +135,7 @@ bool gt_TransitionTimedOut_Func (bool testConds, bool runActions) {
         return true;
     }
 
+    TriggerEnable(gt_ContinueToMission, false);
     UIDisplayMessage(PlayerGroupAll(), c_messageAreaDebug, StringExternal("Param/Value/87CBEF34"));
     return true;
 }
