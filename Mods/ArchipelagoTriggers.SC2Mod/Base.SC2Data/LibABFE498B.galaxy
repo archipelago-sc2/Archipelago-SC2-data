@@ -456,6 +456,7 @@ void libABFE498B_gf_AP_Triggers_setOptions (string lp_inputString) {
     libABFE498B_gv_aP_Triggers_Option_HeroPresence = StringToInt(lv_heroPresence);
     TextExpressionSetToken("Param/Expression/lib_ABFE498B_FCA6D672", "A", IntToText(libABFE498B_gv_aP_Triggers_Option_HeroPresence));
     TriggerDebugOutput(1, TextExpressionAssemble("Param/Expression/lib_ABFE498B_FCA6D672"), false);
+    libABFE498B_gv_aP_Triggers_Option_heroKeepsStartingUnits = StringEqual(StringWord(lp_inputString, 22), "1", c_stringCase);
 }
 
 void libABFE498B_gf_AP_Triggers_clearTerranTech (int lp_player) {
@@ -1135,6 +1136,29 @@ bool auto_libABFE498B_gf_AP_Triggers_bankItemsRead_TriggerFunc (bool testConds, 
     return true;
 }
 
+void libABFE498B_gf_AP_Triggers_HeroRemoveReplacements (unitgroup lp_replacements) {
+    // Automatic Variable Declarations
+    unitgroup autoBD254AC8_g;
+    int autoBD254AC8_u;
+    unit autoBD254AC8_var;
+
+    // Implementation
+    if ((libABFE498B_gv_aP_Triggers_Option_heroKeepsStartingUnits == true)) {
+        HelpPanelAddTip(PlayerGroupAll(), libNtve_gf_FormatTipTitle(StringExternal("Param/Value/lib_ABFE498B_62F99517"), libNtve_ge_TipType_MissionStrategy), StringExternal("Param/Value/lib_ABFE498B_FCACEA2E"), StringExternal("Param/Value/lib_ABFE498B_4F387533"), "AP\\Assets\\Textures\\AP_icon.dds");
+    }
+    else {
+        autoBD254AC8_g = lp_replacements;
+        autoBD254AC8_u = UnitGroupCount(autoBD254AC8_g, c_unitCountAll);
+        for (;; autoBD254AC8_u -= 1) {
+            autoBD254AC8_var = UnitGroupUnitFromEnd(autoBD254AC8_g, autoBD254AC8_u);
+            if (autoBD254AC8_var == null) { break; }
+            UnitBehaviorRemoveCategory(autoBD254AC8_var, c_unitBehaviorFlagPermanent);
+            UnitBehaviorRemove(autoBD254AC8_var, "AP_BanelingExplode", c_unitBehaviorCountAll);
+            UnitRemove(autoBD254AC8_var);
+        }
+    }
+}
+
 void libABFE498B_gf_AP_Triggers_HeroInit (int lp_player, point lp_location, unitgroup lp_replacements) {
     // Automatic Variable Declarations
     // Implementation
@@ -1153,9 +1177,6 @@ void libABFE498B_gf_AP_Triggers_HeroInitFacingAngle (int lp_player, point lp_loc
     // Automatic Variable Declarations
     int autoE0B86775_ae;
     const int autoE0B86775_ai = 1;
-    unitgroup autoBD254AC8_g;
-    int autoBD254AC8_u;
-    unit autoBD254AC8_var;
 
     // Variable Initialization
 
@@ -1205,15 +1226,7 @@ void libABFE498B_gf_AP_Triggers_HeroInitFacingAngle (int lp_player, point lp_loc
         }
 
     }
-    autoBD254AC8_g = lp_replacements;
-    autoBD254AC8_u = UnitGroupCount(autoBD254AC8_g, c_unitCountAll);
-    for (;; autoBD254AC8_u -= 1) {
-        autoBD254AC8_var = UnitGroupUnitFromEnd(autoBD254AC8_g, autoBD254AC8_u);
-        if (autoBD254AC8_var == null) { break; }
-        UnitBehaviorRemoveCategory(autoBD254AC8_var, c_unitBehaviorFlagPermanent);
-        UnitBehaviorRemove(autoBD254AC8_var, "AP_BanelingExplode", c_unitBehaviorCountAll);
-        UnitRemove(autoBD254AC8_var);
-    }
+    libABFE498B_gf_AP_Triggers_HeroRemoveReplacements(lp_replacements);
 }
 
 void libABFE498B_gf_AP_Triggers_HeroReplace (int lp_player, unit lp_hero, unitgroup lp_replacements) {
@@ -1228,9 +1241,6 @@ void libABFE498B_gf_AP_Triggers_HeroReplace (int lp_player, unit lp_hero, unitgr
     point lv_spawnPoint;
 
     // Automatic Variable Declarations
-    unitgroup auto93F8A4D3_g;
-    int auto93F8A4D3_u;
-    unit auto93F8A4D3_var;
     int auto4FA2ACBF_ae;
     const int auto4FA2ACBF_ai = 1;
 
@@ -1249,15 +1259,7 @@ void libABFE498B_gf_AP_Triggers_HeroReplace (int lp_player, unit lp_hero, unitgr
         return ;
     }
 
-    auto93F8A4D3_g = lp_replacements;
-    auto93F8A4D3_u = UnitGroupCount(auto93F8A4D3_g, c_unitCountAll);
-    for (;; auto93F8A4D3_u -= 1) {
-        auto93F8A4D3_var = UnitGroupUnitFromEnd(auto93F8A4D3_g, auto93F8A4D3_u);
-        if (auto93F8A4D3_var == null) { break; }
-        UnitBehaviorRemoveCategory(auto93F8A4D3_var, c_unitBehaviorFlagPermanent);
-        UnitBehaviorRemove(auto93F8A4D3_var, "AP_BanelingExplode", c_unitBehaviorCountAll);
-        UnitRemove(auto93F8A4D3_var);
-    }
+    libABFE498B_gf_AP_Triggers_HeroRemoveReplacements(lp_replacements);
     if ((libABFE498B_gv_aP_Triggers_Option_HeroPresence == 1) && (UnitGetType(lp_hero) == "AP_K5Kerrigan")) {
         libABFE498B_gv_aP_Triggers_HeroUnit[1] = lp_hero;
         UnitGroupAdd(libABFE498B_gv_aP_Triggers_HeroUnits, lp_hero);
